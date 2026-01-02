@@ -1,0 +1,31 @@
+python -m venv venv
+venv\Scripts\activate
+pip install --upgrade pip
+pip install django
+pip install psycopg2-binary
+pip install -r requirements.txt
+django-admin startproject asb_diagnostico .
+python manage.py startapp diagnostico
+python manage.py startapp marketplace
+python manage.py startapp accounts
+python manage.py startapp home
+
+python manage.py carga_preguntas
+
+python manage.py runserver
+python manage.py makemigrations
+python manage.py migrate
+
+# Comandos para subir el proyecto a GitHub
+
+git init
+git add .
+git commit -m "Primer commit del proyecto Django"
+# Crea el repositorio en GitHub y reemplaza TU_USUARIO y TU_REPO
+git remote add origin https://github.com/TU_USUARIO/TU_REPO.git
+git branch -M main
+git push -u origin main
+
+# Inicializar git y agregar el repositorio remoto
+git init
+git remote add origin https://github.com/marulandia/agrosimbiotica.git

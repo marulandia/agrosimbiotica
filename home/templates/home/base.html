@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Diagnóstico Circular{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
+                <img src="{% static 'img/logotch.png' %}" alt="Logo Circular Hub" width="40" height="40" class="me-2">
+                Fundación The Circular Hub
+            </a>
+            {% if request.path != '/' and request.path != '/index/' %}
+                <a href="{% url 'home:index' %}" class="btn btn-outline-dark ms-3">Volver al inicio</a>
+            {% endif %}
+            <div class="d-flex gap-2 align-items-center ms-auto">
+                {% if user.is_superuser %}
+                    <a href="/admin/" class="btn btn-outline-secondary">Admin</a>
+                {% endif %}
+                {% if user.is_authenticated %}
+                    <!-- <a href="{% url 'mis_matches' %}" class="btn btn-outline-warning">Mis Matches</a> -->
+                    <span class="fw-bold me-2">{{ user.username }}</span>
+                    <a href="{% url 'usuarios:perfil_empresa' %}" class="btn btn-outline-primary">Ir a mi sitio</a>
+                    <a href="{% url 'usuarios:logout' %}" class="btn btn-outline-danger btn-sm">Cerrar sesión</a>
+                {% else %}
+                    <a href="{% url 'usuarios:login' %}" class="btn btn-success">Iniciar sesión</a>
+                    <a href="{% url 'usuarios:crear_usuario' %}" class="btn btn-outline-primary">Registrarse</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    {% block content %}{% endblock %}
+
+<!-- FOOTER -->
+<footer class="bg-dark text-light pt-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <!-- Columna 1: Información -->
+            <div class="col-md-10 mb-3">
+                <h5 class="fw-bold">Fundación The Circular Hub</h5>
+                <p class="mb-1">ECONOMIA CIRCULAR EN ACCIÓN: Promovemos la sostenibilidad a través de la colaboración entre todos los sectores de la sociedad.</p>
+                <p class="small mb-0">Dirección: Av. Ejemplo 1234, Santiago, Chile</p>
+                <p class="small mb-0">contacto@circularhub.org</p>
+                <p class="small">+56 9 1234 5678</p>
+                <p class="small"><a href="https://www.thecircularhub.cl" target="_blank" class="text-light text-decoration-none">www.thecircularhub.cl</a></p>
+            </div>
+            <!-- Columna 2: Redes sociales -->
+            <div class="col-md-2 mb-3 text-md-end text-center">
+                <h5 class="fw-bold">Síguenos</h5>
+                <a href="https://www.facebook.com" target="_blank" class="text-light me-3">
+                    <i class="bi bi-facebook fs-3"></i>
+                </a>
+                <a href="https://www.twitter.com" target="_blank" class="text-light me-3">
+                    <i class="bi bi-twitter fs-3"></i>
+                </a>
+                <a href="https://www.instagram.com" target="_blank" class="text-light me-3">
+                    <i class="bi bi-instagram fs-3"></i>
+                </a>
+                <a href="https://www.linkedin.com/company/76150212/" target="_blank" class="text-light">
+                    <i class="bi bi-linkedin fs-3"></i>
+                </a>
+            </div>
+        </div>
+        <!-- Línea final -->
+        <div class="text-center border-top pt-3 mt-3">
+            <p class="small mb-0">&copy; 2025 Fundación The Circular Hub. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

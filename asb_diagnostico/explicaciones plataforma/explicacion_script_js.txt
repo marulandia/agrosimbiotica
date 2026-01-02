@@ -1,0 +1,41 @@
+Explicación del script.js de resultados históricos
+==================================================
+
+Este archivo JavaScript gestiona la visualización de los resultados históricos de diagnósticos para un usuario en la plataforma. A continuación se describe su funcionamiento y estructura:
+
+1. Carga de datos
+-----------------
+- Obtiene el usuario activo desde localStorage. Si no existe, redirige a login.
+- Obtiene los resultados históricos de diagnósticos del usuario desde localStorage (clave: "resultados_<usuario>").
+- Normaliza los nombres de establecimientos para generar IDs únicos.
+- Construye una lista de establecimientos a partir de los resultados históricos.
+
+2. Interfaz de usuario (UI)
+---------------------------
+- Llena el selector de establecimientos con los disponibles.
+- Referencia elementos de la UI para mostrar el último resultado, fecha, establecimiento y la tabla de históricos.
+- Permite volver atrás y alternar la visualización de la tabla histórica.
+
+3. Helpers
+----------
+- Función para formatear fechas.
+- Función datosPorEst(id): filtra y agrupa los resultados históricos por establecimiento, generando:
+  - labels: fechas de los diagnósticos
+  - global: resultados globales
+  - ambitos: resultados por cada uno de los 10 ámbitos/dimensiones
+
+4. Gráficos (Charts)
+--------------------
+- Usa Chart.js para graficar:
+  - La evolución del resultado global a lo largo del tiempo.
+  - La evolución de los 10 ámbitos/dimensiones a lo largo del tiempo.
+- Destruye y recrea los gráficos al cambiar de establecimiento o de orden.
+
+5. Eventos y renderizado
+------------------------
+- Al cambiar el establecimiento o el orden, se actualizan los gráficos y la tabla.
+- Al cargar la página, si hay establecimientos, se muestra el primero y se renderiza todo; si no, se muestra un mensaje invitando a realizar el primer diagnóstico.
+
+Resumen funcional
+-----------------
+Este JS permite al usuario visualizar y analizar la evolución de sus resultados de diagnóstico a lo largo del tiempo, por establecimiento, de forma interactiva y gráfica, mostrando tanto el resultado global como el de cada ámbito/dimensión.

@@ -1,0 +1,28 @@
+# Pasos para automatizar la carga de preguntas y levantar el proyecto Django en Docker
+
+1. Asegúrate de tener el management command `carga_preguntas` en diagnostico/management/commands/carga_preguntas.py
+
+2. Crea un archivo `entrypoint.sh` en la raíz del proyecto con el siguiente contenido:
+
+#!/bin/sh
+python manage.py migrate
+python manage.py carga_preguntas
+python manage.py runserver 0.0.0.0:8000
+
+3. En tu Dockerfile, agrega las siguientes líneas:
+
+# Copia el entrypoint al contenedor
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+# Usa el entrypoint para iniciar el contenedor
+ENTRYPOINT ["/entrypoint.sh"]
+
+4. Construye y levanta el contenedor normalmente:
+
+docker build -t nombre_imagen .
+docker run -p 8000:8000 nombre_imagen
+
+---
+
+Esto garantiza que, cada vez que levantes el contenedor, se ejecuten las migraciones y se carguen automáticamente las preguntas y dimensiones necesarias para el diagnóstico.

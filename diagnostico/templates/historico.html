@@ -1,0 +1,44 @@
+{% extends 'home/base.html' %}
+{% block content %}
+<h2>Histórico de Diagnósticos por Establecimiento</h2>
+<form method="get" class="mb-3">
+  <label for="establecimiento">Selecciona un establecimiento:</label>
+  <select name="establecimiento" id="establecimiento" class="form-select" onchange="this.form.submit()">
+    <option value="">-- Selecciona --</option>
+    {% for est in establecimientos %}
+      <option value="{{ est.id }}" {% if est == establecimiento_seleccionado %}selected{% endif %}>{{ est.nombre }}</option>
+    {% endfor %}
+  </select>
+</form>
+{% if establecimiento_seleccionado %}
+  <h4>Diagnósticos de: {{ establecimiento_seleccionado.nombre }}</h4>
+  {% if diagnosticos %}
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Puntaje Total</th>
+          <th>Nivel de Madurez</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for diag in diagnosticos %}
+        <tr>
+          <td>{{ diag.fecha_realizacion|date:'Y-m-d' }}</td>
+          <td>{{ diag.puntaje_total }}</td>
+          <td>{{ diag.nivel_madurez }}</td>
+          <td>
+            <a href="{% url 'diagnostico:resumen_diagnostico' diag.id %}" class="btn btn-info btn-sm">Ver resumen</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="alert alert-warning">No hay diagnósticos para este establecimiento.</div>
+  {% endif %}
+{% else %}
+  <div class="alert alert-info">Selecciona un establecimiento para ver su histórico.</div>
+{% endif %}
+{% endblock %}

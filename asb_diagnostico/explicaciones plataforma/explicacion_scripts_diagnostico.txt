@@ -1,0 +1,108 @@
+Documentación de scripts de diagnóstico
+======================================
+
+Este documento reúne y explica todos los scripts JavaScript utilizados en el flujo de diagnóstico de economía circular, tanto los embebidos en diagnostico.html como los de visualización histórica (script.js).
+
+---
+
+1. Script embebido en diagnostico.html
+--------------------------------------
+
+**Propósito:**
+Gestiona toda la experiencia interactiva del diagnóstico: desde la recolección de metadatos, navegación por el cuestionario, cálculo de resultados, recomendaciones, persistencia en localStorage y visualización de resultados.
+
+**Funciones principales:**
+- Abre un modal para ingresar metadatos (año, establecimiento, comentarios) antes de iniciar el diagnóstico.
+- Navega por los 10 bloques/ámbitos del cuestionario, mostrando preguntas y recolectando respuestas (Sí/No).
+- Calcula el porcentaje de respuestas afirmativas por bloque y global.
+- Determina el nivel alcanzado (Inicial, Medio, Alto) y muestra recomendaciones personalizadas.
+- Muestra los resultados en tarjetas, modales y un gráfico tipo gauge (Chart.js).
+- Guarda los resultados en localStorage, junto con los metadatos.
+- Gestiona la sesión del usuario (mostrar nombre, cerrar sesión, ocultar botones si no hay usuario).
+- Habilita el botón de comparador sectorial si existen históricos.
+
+**Fragmento clave:**
+```javascript
+// Guardamos aquí la metadata de ESTA corrida
+let metaDiagnostico = null;
+
+document.getElementById('btnAbrirDiagnostico')?.addEventListener('click', () => {
+  // ... abre modal de metadatos ...
+});
+
+document.getElementById('formMeta')?.addEventListener('submit', (e) => {
+  // ... guarda metadatos y abre cuestionario ...
+});
+
+function renderPaso(index) {
+  // ... renderiza preguntas del bloque actual ...
+}
+
+document.getElementById("siguiente").addEventListener("click", () => {
+  // ... valida y avanza ...
+});
+document.getElementById("anterior").addEventListener("click", () => {
+  // ... retrocede ...
+});
+
+function calcularYMostrarResultados() {
+  // ... calcula resultados, muestra recomendaciones, guarda en localStorage ...
+}
+
+function actualizarBtnComparador() {
+  // ... muestra/oculta botón de comparador sectorial ...
+}
+```
+
+**Resumen:**
+Permite que el usuario realice el diagnóstico de manera guiada, vea resultados y recomendaciones, y almacene su historial de diagnósticos en el navegador.
+
+---
+
+2. script.js (visualización histórica)
+--------------------------------------
+
+**Propósito:**
+Permite al usuario visualizar la evolución de sus resultados históricos de diagnóstico, por establecimiento, usando gráficos y tablas.
+
+**Funciones principales:**
+- Carga los resultados históricos del usuario desde localStorage.
+- Permite seleccionar un establecimiento para ver su historial.
+- Muestra el último resultado, fecha y establecimiento.
+- Renderiza dos gráficos (Chart.js): uno para el resultado global y otro para los 10 ámbitos.
+- Muestra una tabla con el historial de diagnósticos.
+- Permite alternar la visualización de la tabla y cambiar el orden de los datos (por fecha o año).
+- Si no hay datos, muestra un mensaje invitando a realizar el primer diagnóstico.
+
+**Fragmento clave:**
+```javascript
+const usuario = JSON.parse(localStorage.getItem("usuarioActivo"));
+const key = "resultados_" + usuario.usuario;
+const historicos = JSON.parse(localStorage.getItem(key)) || [];
+
+function datosPorEst(id) {
+  // ... filtra y agrupa resultados por establecimiento ...
+}
+
+function renderTodo() {
+  // ... renderiza gráficos y tabla histórica ...
+}
+
+selEst.addEventListener("change", renderTodo);
+selOrden.addEventListener("change", renderTodo);
+```
+
+**Resumen:**
+Permite al usuario analizar la evolución de sus resultados de diagnóstico a lo largo del tiempo, de forma visual e interactiva, facilitando la toma de decisiones y el seguimiento de mejoras.
+
+---
+
+Relación entre ambos scripts
+---------------------------
+- El script de diagnostico.html se encarga de la recolección, cálculo y almacenamiento de los resultados de cada diagnóstico.
+- El script.js de visualización histórica toma esos resultados almacenados y los presenta de forma gráfica y tabular, permitiendo comparar el desempeño a lo largo del tiempo y entre establecimientos.
+- Ambos scripts usan localStorage para persistir y compartir los datos del usuario.
+
+---
+
+**En conjunto, estos scripts permiten realizar el diagnóstico, obtener recomendaciones personalizadas, guardar los resultados y analizar la evolución histórica de la empresa en economía circular, todo desde el navegador y sin necesidad de backend.**

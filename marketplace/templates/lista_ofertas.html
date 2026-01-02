@@ -1,0 +1,30 @@
+{% extends 'home/base.html' %}
+{% block content %}
+<h1>Ofertas de Residuo</h1>
+<a href="{% url 'marketplace:crear_oferta' %}">Crear nueva oferta</a>
+<table>
+    <tr>
+        <th>Tipo</th>
+        <th>Cantidad</th>
+        <th>Unidad</th>
+        <th>Estado físico</th>
+        <th>Disponible</th>
+        <th>Acciones</th>
+    </tr>
+    {% for oferta in ofertas %}
+    <tr>
+        <td>{{ oferta.tipo }}</td>
+        <td>{{ oferta.cantidad }}</td>
+        <td>{{ oferta.unidad }}</td>
+        <td>{{ oferta.estado_fisico }}</td>
+        <td>{{ oferta.disponible|yesno:"Sí,No" }}</td>
+        <td>
+            <a href="{% url 'marketplace:detalle_oferta' oferta.pk %}">Ver</a> |
+            <a href="{% url 'marketplace:eliminar_oferta' oferta.pk %}">Eliminar</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">No hay ofertas registradas.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

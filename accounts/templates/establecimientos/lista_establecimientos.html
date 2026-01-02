@@ -1,0 +1,38 @@
+{% extends 'home/base.html' %}
+
+{% block content %}
+<h1>Lista de Establecimientos</h1>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Dirección</th>
+            <th>Comuna</th>
+            <th>Región</th>
+            <th>Provincia</th>
+            <th>Tipo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for establecimiento in establecimientos %}
+        <tr>
+            <td>{{ establecimiento.nombre_establecimiento }}</td>
+            <td>{{ establecimiento.direccion }}</td>
+            <td>{{ establecimiento.comuna }}</td>
+            <td>{{ establecimiento.region }}</td>
+            <td>{{ establecimiento.provincia }}</td>
+            <td>{{ establecimiento.tipo_establecimiento }}</td>
+            <td>
+                <a href="{% url 'usuarios:detalle_establecimiento' establecimiento.id %}" class="btn btn-info btn-sm">Ver</a>
+                <a href="{% url 'usuarios:editar_establecimiento' establecimiento.id %}" class="btn btn-warning btn-sm">Editar</a>
+                <a href="{% url 'usuarios:eliminar_establecimiento' establecimiento.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">No hay establecimientos registrados.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'usuarios:crear_establecimiento' %}" class="btn btn-success">Agregar Establecimiento</a>
+{% endblock %}

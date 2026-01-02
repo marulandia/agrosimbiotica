@@ -1,0 +1,111 @@
+Explicación y código del JS embebido en diagnostico.html
+========================================================
+
+Resumen funcional:
+------------------
+El JavaScript de este archivo implementa toda la lógica interactiva del diagnóstico de economía circular. Permite:
+- Iniciar el diagnóstico y recolectar metadatos (año, establecimiento, comentarios).
+- Navegar por los 10 bloques/ámbitos del cuestionario, mostrando preguntas y recolectando respuestas.
+- Calcular resultados por ámbito y global, mostrar recomendaciones y guardar los resultados en localStorage.
+- Gestionar la sesión del usuario (mostrar nombre, cerrar sesión, ocultar botones si no hay usuario).
+- Mostrar el botón de comparador sectorial si existen históricos.
+
+Estructura y funciones principales:
+-----------------------------------
+1. **Inicio y metadatos**
+   - Al hacer clic en "Iniciar diagnóstico", se abre un modal para ingresar año, establecimiento y comentarios.
+   - Al enviar el formulario, se guarda la metadata y se abre el modal del cuestionario.
+
+2. **Cuestionario**
+   - El cuestionario está dividido en 10 bloques (ámbitos), cada uno con 4 preguntas.
+   - Se navega entre bloques con botones "Siguiente" y "Anterior".
+   - Las respuestas se almacenan en un array `respuestas`.
+
+3. **Resultados y recomendaciones**
+   - Al finalizar, se calcula el resultado global y por bloque.
+   - Se muestran recomendaciones personalizadas según el nivel alcanzado en cada ámbito.
+   - Los resultados se guardan en localStorage para consulta histórica.
+
+4. **Gestión de usuario**
+   - Muestra el nombre del usuario activo.
+   - Permite cerrar sesión y oculta botones si no hay usuario.
+
+5. **Comparador sectorial**
+   - Si existen resultados históricos, muestra el botón para comparar con el sector.
+
+Código JS embebido (fragmentos clave):
+--------------------------------------
+```javascript
+// Guardamos aquí la metadata de ESTA corrida
+let metaDiagnostico = null;
+
+document.getElementById('btnAbrirDiagnostico')?.addEventListener('click', () => {
+  const y = document.getElementById('anioReporte');
+  if (y && !y.value) y.value = new Date().getFullYear();
+  new bootstrap.Modal(document.getElementById('modalMeta')).show();
+});
+
+document.getElementById('formMeta')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const anio = parseInt(document.getElementById('anioReporte').value, 10);
+  const establecimiento = document.getElementById('establecimiento').value.trim();
+  const comentarios = document.getElementById('comentarios').value.trim();
+  if (!anio || !establecimiento) return;
+  metaDiagnostico = { anio, establecimiento, comentarios };
+  localStorage.setItem('metaDiagnosticoActual', JSON.stringify(metaDiagnostico));
+  bootstrap.Modal.getInstance(document.getElementById('modalMeta')).hide();
+  const md = new bootstrap.Modal(document.getElementById('modalDiagnostico'));
+  md.show();
+  if (typeof renderPaso === 'function') {
+    pasoActual = 0;
+    renderPaso(pasoActual);
+  }
+});
+
+// Mostrar usuario activo y gestionar cierre de sesión
+function mostrarUsuario(usuario) {
+  const infoUsuario = document.getElementById("infoUsuario");
+  infoUsuario.textContent = `👤 ${usuario.nombre} (${usuario.empresa})`;
+  btnCerrar.classList.remove("d-none");
+}
+const usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
+if (usuarioActivo) mostrarUsuario(usuarioActivo);
+document.getElementById("cerrarSesion").addEventListener("click", () => {
+  localStorage.removeItem("usuarioActivo");
+  alert("Has cerrado sesión correctamente.");
+  window.location.href = "/";
+});
+
+// Bloques del cuestionario (10 ámbitos)
+const bloques = [
+  { titulo: "1. Gestión organizacional...", preguntas: [/* ... */] },
+  // ... hasta 10 bloques
+];
+
+let respuestas = bloques.map(b => Array(b.preguntas.length).fill(null));
+let pasoActual = 0;
+
+function renderPaso(index) {
+  const bloque = bloques[index];
+  // Renderiza preguntas del bloque actual en el formulario
+  // ...
+}
+
+document.getElementById("siguiente").addEventListener("click", () => {/* avanzar */});
+document.getElementById("anterior").addEventListener("click", () => {/* retroceder */});
+
+function calcularYMostrarResultados() {
+  // Calcula resultados por bloque y global
+  // Muestra recomendaciones y guarda en localStorage
+  // ...
+}
+
+// Comparador sectorial
+const btnComparador = document.getElementById("btnComparador");
+function actualizarBtnComparador() {
+  // Muestra/oculta el botón según si hay históricos
+}
+document.addEventListener("DOMContentLoaded", actualizarBtnComparador);
+```
+
+En resumen: Este JS permite que el diagnóstico sea interactivo, guiado, con persistencia de resultados y recomendaciones personalizadas, todo gestionado en el navegador del usuario.

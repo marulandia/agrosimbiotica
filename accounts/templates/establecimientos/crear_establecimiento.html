@@ -1,0 +1,35 @@
+{% extends 'home/base.html' %}
+{% block content %}
+<h2>Agregar nuevo establecimiento</h2>
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        {{ form.nombre.label_tag }}
+        {{ form.nombre }}
+    </div>
+    <div class="mb-3">
+        <label for="region-select">Región</label>
+        <select id="region-select" name="region" class="form-control region-select"></select>
+    </div>
+    <div class="mb-3">
+        <label for="provincia-select">Provincia</label>
+        <select id="provincia-select" name="provincia" class="form-control provincia-select"></select>
+    </div>
+    <div class="mb-3">
+        <label for="comuna-select">Comuna</label>
+        <select id="comuna-select" name="comuna" class="form-control comuna-select"></select>
+    </div>
+    <div class="mb-3">
+        {{ form.direccion.label_tag }}
+        {{ form.direccion }}
+    </div>
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a href="{% url 'detalle_empresa' empresa_id %}" class="btn btn-secondary ms-2">Cancelar</a>
+</form>
+{% load static %}
+<script src="{% static 'accounts/js/estructura_territorial.js' %}"></script>
+<script>
+// Sobrescribe la ruta del JSON para que apunte a la carpeta de la app
+window.ESTRUCTURA_TERRITORIAL_JSON = '{% static "accounts/data/estructura_territorial.json" %}';
+</script>
+{% endblock %}

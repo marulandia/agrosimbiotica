@@ -1,0 +1,13 @@
+{% extends 'home/base.html' %}
+{% block content %}
+<h1>Detalle de Demanda</h1>
+<ul>
+    <li><strong>Tipo:</strong> {{ demanda.tipo }}</li>
+    <li><strong>Cantidad mínima:</strong> {{ demanda.cantidad_minima }} {{ demanda.unidad }}</li>
+    <li><strong>Requerimientos:</strong> {{ demanda.requerimientos }}</li>
+    <li><strong>Observaciones:</strong> {{ demanda.observaciones }}</li>
+    <li><strong>Activa:</strong> {{ demanda.activa|yesno:"Sí,No" }}</li>
+    <li><strong>Fecha de publicación:</strong> {{ demanda.fecha_publicacion }}</li>
+</ul>
+<a href="{% url 'marketplace:lista_demandas' %}">Volver a la lista</a>
+{% endblock %}

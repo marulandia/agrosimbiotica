@@ -1,0 +1,77 @@
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
+
+from .models import OfertaResiduo, DemandaResiduo
+from .forms import OfertaResiduoForm, DemandaResiduoForm
+
+
+def marketplace_publica(request):
+	ofertas = OfertaResiduo.objects.filter(disponible=True).order_by('-fecha_publicacion')[:6]
+	demandas = DemandaResiduo.objects.filter(activa=True).order_by('-fecha_publicacion')[:6]
+	return render(request, 'marketplace.html', {'ofertas': ofertas, 'demandas': demandas})
+
+
+
+# OFERTAS DE RESIDUO
+@login_required
+def lista_ofertas(request):
+	ofertas = OfertaResiduo.objects.filter(empresa__user=request.user)
+	return render(request, 'lista_ofertas.html', {'ofertas': ofertas})
+
+@login_required
+def crear_oferta(request):
+	if request.method == 'POST':
+		form = OfertaResiduoForm(request.POST)
+		if form.is_valid():
+			oferta = form.save(commit=False)
+			oferta.empresa = request.user.empresaprofile
+			oferta.save()
+			return redirect('marketplace:lista_ofertas')
+	else:
+		form = OfertaResiduoForm()
+	return render(request, 'crear_oferta.html', {'form': form})
+
+@login_required
+def detalle_oferta(request, pk):
+	oferta = get_object_or_404(OfertaResiduo, pk=pk)
+	return render(request, 'detalle_oferta.html', {'oferta': oferta})
+
+@login_required
+def eliminar_oferta(request, pk):
+	oferta = get_object_or_404(OfertaResiduo, pk=pk)
+	if request.method == 'POST':
+		oferta.delete()
+		return redirect('marketplace:lista_ofertas')
+	return render(request, 'eliminar_oferta.html', {'oferta': oferta})
+
+# DEMANDAS DE RESIDUO
+@login_required
+def lista_demandas(request):
+	demandas = DemandaResiduo.objects.filter(empresa__user=request.user)
+	return render(request, 'lista_demandas.html', {'demandas': demandas})
+
+@login_required
+def crear_demanda(request):
+	if request.method == 'POST':
+		form = DemandaResiduoForm(request.POST)
+		if form.is_valid():
+			demanda = form.save(commit=False)
+			demanda.empresa = request.user.empresaprofile
+			demanda.save()
+			return redirect('marketplace:lista_demandas')
+	else:
+		form = DemandaResiduoForm()
+	return render(request, 'crear_demanda.html', {'form': form})
+
+@login_required
+def detalle_demanda(request, pk):
+	demanda = get_object_or_404(DemandaResiduo, pk=pk)
+	return render(request, 'detalle_demanda.html', {'demanda': demanda})
+
+@login_required
+def eliminar_demanda(request, pk):
+	demanda = get_object_or_404(DemandaResiduo, pk=pk)
+	if request.method == 'POST':
+		demanda.delete()
+		return redirect('marketplace:lista_demandas')
+	return render(request, 'eliminar_demanda.html', {'demanda': demanda})

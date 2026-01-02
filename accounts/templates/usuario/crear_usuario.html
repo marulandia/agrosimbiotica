@@ -1,0 +1,162 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block title %}Registro de Usuario{% endblock %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 700px;">
+  <h2 class="mb-4">Registro de Usuario</h2>
+
+  <form method="post" id="registroForm" novalidate>
+    {% csrf_token %}
+
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">Datos de la cuenta</div>
+
+      <div class="card-body">
+        <!-- Tipo de usuario (necesario para la lógica de empresa) -->
+        <div class="mb-3">
+          <label for="tipo_usuario" class="form-label">Tipo de usuario <span class="text-danger">*</span></label>
+          <select name="tipo_usuario" id="tipo_usuario" class="form-select" required>
+            <option value="" selected disabled>Seleccione...</option>
+            <option value="natural">Persona Natural</option>
+            <option value="juridica">Persona Jurídica</option>
+          </select>
+          <div class="invalid-feedback">Selecciona un tipo de usuario.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="id_username" class="form-label">Usuario <span class="text-danger">*</span></label>
+          <input type="text" name="username" id="id_username" class="form-control" value="{{ form.username.value|default_if_none:'' }}" required>
+          {% if form.username.errors %}
+            <div class="invalid-feedback d-block">{{ form.username.errors|striptags }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_email" class="form-label">Email <span class="text-danger">*</span></label>
+          <input type="email" name="email" id="id_email" class="form-control" value="{{ form.email.value|default_if_none:'' }}" required>
+          {% if form.email.errors %}
+            <div class="invalid-feedback d-block">{{ form.email.errors|striptags }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+          <input type="text" name="first_name" id="id_nombre" class="form-control" value="{{ form.first_name.value|default_if_none:'' }}" required>
+          {% if form.first_name.errors %}
+            <div class="invalid-feedback d-block">{{ form.first_name.errors|striptags }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_apellido" class="form-label">Apellido <span class="text-danger">*</span></label>
+          <input type="text" name="last_name" id="id_apellido" class="form-control" value="{{ form.last_name.value|default_if_none:'' }}" required>
+          {% if form.last_name.errors %}
+            <div class="invalid-feedback d-block">{{ form.last_name.errors|striptags }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_password1" class="form-label">Contraseña <span class="text-danger">*</span></label>
+          <input type="password" name="password1" id="id_password1" class="form-control" required>
+          <div class="form-text small text-muted">
+            La contraseña debe tener al menos 8 caracteres, no puede ser solo numérica y no debe ser similar a tus datos personales.
+          </div>
+          {% if form.password1.errors %}
+            <div class="invalid-feedback d-block">{{ form.password1.errors|striptags }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_password2" class="form-label">Confirmar contraseña <span class="text-danger">*</span></label>
+          <input type="password" name="password2" id="id_password2" class="form-control" required>
+          {% if form.password2.errors %}
+            <div class="invalid-feedback d-block">{{ form.password2.errors|striptags }}</div>
+          {% endif %}
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="id_region" class="form-label">Región <span class="text-danger">*</span></label>
+            <select id="id_region" name="region" class="form-select" required></select>
+            <div class="invalid-feedback">Selecciona una región.</div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="id_provincia" class="form-label">Provincia <span class="text-danger">*</span></label>
+            <select id="id_provincia" name="provincia" class="form-select" required></select>
+            <div class="invalid-feedback">Selecciona una provincia.</div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="id_comuna" class="form-label">Comuna <span class="text-danger">*</span></label>
+            <select id="id_comuna" name="comuna" class="form-select" required></select>
+            <div class="invalid-feedback">Selecciona una comuna.</div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="id_calle_numero" class="form-label">Dirección (calle y n°) <span class="text-danger">*</span></label>
+            <input type="text" id="id_calle_numero" name="calle_numero" class="form-control" required />
+            <div class="invalid-feedback">Ingresa tu dirección.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mb-4" id="empresaCard" style="display:none;">
+      <div class="card-header bg-success text-white">Datos de la Empresa</div>
+      <div class="card-body">
+        <div class="mb-3">
+          <label for="id_empresa" class="form-label">Razón social o nombre comercial <span class="text-danger">*</span></label>
+          <input type="text" id="id_empresa" name="empresa" class="form-control" />
+          <div class="invalid-feedback">Ingresa el nombre de la empresa.</div>
+        </div>
+        <div class="mb-3">
+          <label for="id_rol" class="form-label">Rol <span class="text-danger">*</span></label>
+          <input type="text" id="id_rol" name="rol" class="form-control" />
+          <div class="invalid-feedback">Ingresa el rol.</div>
+        </div>
+        <div class="mb-3">
+          <label for="id_rol_otro" class="form-label">Otro rol (si aplica)</label>
+          <input type="text" id="id_rol_otro" name="rol_otro" class="form-control" />
+        </div>
+        <div class="mb-3">
+          <label for="id_macrosector" class="form-label">Macrosector <span class="text-danger">*</span></label>
+          <input type="text" id="id_macrosector" name="macrosector" class="form-control" />
+          <div class="invalid-feedback">Ingresa el macrosector.</div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="id_region_empresa" class="form-label">Región <span class="text-danger">*</span></label>
+            <select id="id_region_empresa" name="region_empresa" class="form-select" required></select>
+            <div class="invalid-feedback">Selecciona una región.</div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="id_provincia_empresa" class="form-label">Provincia <span class="text-danger">*</span></label>
+            <select id="id_provincia_empresa" name="provincia_empresa" class="form-select" required></select>
+            <div class="invalid-feedback">Selecciona una provincia.</div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="id_comuna_empresa" class="form-label">Comuna <span class="text-danger">*</span></label>
+            <select id="id_comuna_empresa" name="comuna_empresa" class="form-select" required></select>
+            <div class="invalid-feedback">Selecciona una comuna.</div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="id_calle_numero_empresa" class="form-label">Dirección (calle y n°) <span class="text-danger">*</span></label>
+            <input type="text" id="id_calle_numero_empresa" name="calle_numero_empresa" class="form-control" required />
+            <div class="invalid-feedback">Ingresa la dirección de la empresa.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">Registrarse</button>
+  </form>
+</div>
+
+<script>
+  window.ESTRUCTURA_TERRITORIAL_JSON = '{% static "data/estructura_territorial.json" %}';
+</script>
+<script src="{% static 'js/estructura_territorial.js' %}"></script>
+{% endblock %}

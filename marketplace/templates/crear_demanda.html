@@ -1,0 +1,10 @@
+{% extends 'home/base.html' %}
+{% block content %}
+<h1>Crear Demanda de Residuo</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar</button>
+    <a href="{% url 'marketplace:lista_demandas' %}">Cancelar</a>
+</form>
+{% endblock %}

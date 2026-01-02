@@ -1,0 +1,11 @@
+{% extends 'home/base.html' %}
+
+{% block content %}
+<h1>Eliminar Establecimiento</h1>
+<p>¿Estás seguro que deseas eliminar el establecimiento <strong>{{ establecimiento.nombre_establecimiento }}</strong>?</p>
+<form method="post" onsubmit="return confirm('¿Está seguro de que desea eliminar este establecimiento? Esta acción no se puede deshacer.');">
+	{% csrf_token %}
+	<button type="submit">Sí, eliminar</button>
+	<a href="{% url 'usuarios:lista_establecimientos' %}">Cancelar</a>
+</form>
+{% endblock %}

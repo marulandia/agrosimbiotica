@@ -1,0 +1,12 @@
+{% extends 'home/base.html' %}
+{% block content %}
+<div class="container mt-5" style="max-width: 400px;">
+  <h2>Iniciar sesión</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Ingresar</button>
+    <span class="ms-3">¿No tienes cuenta? <a href="{% url 'usuarios:crear_usuario' %}">Regístrate acá</a></span>
+  </form>
+</div>
+{% endblock %}

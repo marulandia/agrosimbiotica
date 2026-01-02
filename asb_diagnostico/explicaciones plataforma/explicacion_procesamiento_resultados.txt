@@ -1,0 +1,76 @@
+
+Diagrama del flujo de procesamiento de resultados
+================================================
+
+┌──────────────────────────────┐
+│ 1. Respuestas individuales  │
+│  (40 preguntas: Sí/No)      │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│ 2. Porcentajes parciales     │
+│  (10 dimensiones, 1 general) │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│ 3. Niveles por porcentaje    │
+│  (Bajo/Medio/Alto:           │
+│   10 dimensiones, 1 general) │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│ 4. Recomendaciones           │
+│  (10 por dimensión, 1 gral.) │
+└──────────────────────────────┘
+
+Resumen: 40 respuestas → 11 porcentajes → 11 niveles → 11 recomendaciones
+
+Procesamiento de resultados del diagnóstico
+===========================================
+
+1. Recolección de respuestas
+----------------------------
+- El usuario responde 10 bloques (ámbitos), cada uno con 4 preguntas (Sí/No).
+- Las respuestas se almacenan en un array bidimensional: `respuestas[bloque][pregunta]`.
+- Cada respuesta afirmativa ("Sí") se guarda como 1, negativa ("No") como 0.
+
+2. Cálculo de porcentajes
+-------------------------
+- Por cada bloque, se suman los "Sí" y se divide por el total de preguntas respondidas en ese bloque:
+  
+  $\text{Porcentaje bloque} = \frac{\text{Nº de respuestas Sí}}{\text{Nº de preguntas respondidas}} \times 100$
+
+- El resultado general se calcula sumando todos los "Sí" de todos los bloques y dividiendo por el total de preguntas respondidas:
+  
+  $\text{Porcentaje general} = \frac{\text{Total Sí en todos los bloques}}{\text{Total de preguntas respondidas}} \times 100$
+
+3. Calificación de niveles
+--------------------------
+- Tanto para cada bloque como para el resultado general, se asigna un nivel según el porcentaje obtenido:
+  - **Alto:** porcentaje > 75%
+  - **Medio:** porcentaje > 25% y ≤ 75%
+  - **Bajo:** porcentaje ≤ 25%
+
+4. Recomendaciones
+------------------
+- Para cada bloque, según el nivel alcanzado, se muestra una recomendación personalizada:
+  - Ejemplo: Si en el bloque 1 el resultado es "Medio", se muestra la recomendación correspondiente a "Medio" para ese bloque.
+- El resultado general también tiene un texto y subtexto explicativo según el nivel (Inicial, Medio, Alto).
+
+5. Visualización
+----------------
+- Los resultados por bloque se muestran en tarjetas y modales, con colores y mensajes según el nivel.
+- El resultado general se muestra en un gráfico tipo gauge y con textos explicativos.
+- Todas las recomendaciones y niveles están predefinidos en objetos JS (`recomendaciones`, `resultadosGenerales`, `niveles`).
+
+6. Almacenamiento
+-----------------
+- Los resultados (porcentaje general, porcentajes por bloque, metadatos) se guardan en localStorage bajo la clave del usuario.
+- Esto permite consultar la evolución histórica y comparar resultados en el futuro.
+
+Resumen
+-------
+El procesamiento es totalmente automático: el usuario responde, el sistema calcula los porcentajes, asigna el nivel (bajo, medio, alto) y muestra recomendaciones y visualizaciones personalizadas, todo en base a reglas simples y transparentes.

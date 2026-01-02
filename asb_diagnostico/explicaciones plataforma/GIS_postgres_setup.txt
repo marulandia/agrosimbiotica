@@ -1,0 +1,56 @@
+# Configuración y recomendaciones para manipulación de datos e interacción con mapas (GIS) en Django + PostgreSQL + PostGIS
+
+1. Instala las dependencias necesarias:
+   - En tu entorno de Python:
+     pip install psycopg2-binary
+     pip install django-postgis
+     pip install django-cors-headers
+   - En tu servidor de base de datos:
+     - Instala PostgreSQL y la extensión PostGIS.
+     - En Ubuntu: sudo apt install postgresql postgis
+
+2. Configura la base de datos en settings.py:
+   DATABASES = {
+       'default': {
+           'ENGINE': 'django.contrib.gis.db.backends.postgis',
+           'NAME': 'asb_db',
+           'USER': 'postgres',
+           'PASSWORD': 'postgres',
+           'HOST': 'localhost',
+           'PORT': '5432',
+       }
+   }
+
+3. Agrega 'django.contrib.gis' a INSTALLED_APPS en settings.py.
+
+4. Modelos:
+   - Usa campos geométricos en tus modelos, por ejemplo:
+     from django.contrib.gis.db import models as gis_models
+     class Establecimiento(models.Model):
+         ...
+         ubicacion = gis_models.PointField(null=True, blank=True, srid=4326)
+
+5. Migraciones:
+   - Ejecuta python manage.py makemigrations y python manage.py migrate para crear las tablas y campos espaciales.
+
+6. Visualización e interacción:
+   - Puedes usar librerías como Leaflet.js, OpenLayers o Mapbox en el frontend para mostrar mapas interactivos.
+   - Para exponer datos geoespaciales como GeoJSON, puedes usar Django Rest Framework + django-rest-framework-gis.
+
+7. Consultas espaciales:
+   - Django permite realizar consultas espaciales como distancia, intersección, dentro de un polígono, etc. Ejemplo:
+     Establecimiento.objects.filter(ubicacion__distance_lte=(punto, D(km=10)))
+
+8. Seguridad y rendimiento:
+   - Usa índices espaciales en los campos geométricos para mejorar el rendimiento.
+   - Configura CORS si tu frontend está en un dominio diferente.
+
+9. Documentación útil:
+   - https://docs.djangoproject.com/en/5.2/ref/contrib/gis/
+   - https://postgis.net/docs/manual.html
+   - https://django-rest-framework-gis.readthedocs.io/en/latest/
+
+# Notas
+- Asegúrate de que tu base de datos tenga habilitada la extensión PostGIS: CREATE EXTENSION postgis;
+- El SRID 4326 es el estándar para coordenadas geográficas (WGS84).
+- Puedes almacenar puntos, líneas, polígonos y realizar análisis geoespacial avanzado.

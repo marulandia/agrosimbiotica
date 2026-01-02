@@ -1,0 +1,14 @@
+{% extends 'home/base.html' %}
+{% block content %}
+<h1>Detalle de Oferta</h1>
+<ul>
+    <li><strong>Tipo:</strong> {{ oferta.tipo }}</li>
+    <li><strong>Cantidad:</strong> {{ oferta.cantidad }} {{ oferta.unidad }}</li>
+    <li><strong>Estado físico:</strong> {{ oferta.estado_fisico }}</li>
+    <li><strong>Restricciones:</strong> {{ oferta.restricciones }}</li>
+    <li><strong>Observaciones:</strong> {{ oferta.observaciones }}</li>
+    <li><strong>Disponible:</strong> {{ oferta.disponible|yesno:"Sí,No" }}</li>
+    <li><strong>Fecha de publicación:</strong> {{ oferta.fecha_publicacion }}</li>
+</ul>
+<a href="{% url 'marketplace:lista_ofertas' %}">Volver a la lista</a>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'home/base.html' %}
+{% block content %}
+<h2>Detalle de Empresa</h2>
+<ul class="list-group">
+    <li class="list-group-item"><b>ID:</b> {{ object.id }}</li>
+    <li class="list-group-item"><b>Nombre:</b> {{ object.nombre }}</li>
+    <li class="list-group-item"><b>Apellido:</b> {{ object.apellido }}</li>
+    <li class="list-group-item"><b>Usuario:</b> {{ object.user.username }}</li>
+    <li class="list-group-item"><b>Empresa:</b> {{ object.empresa }}</li>
+    <li class="list-group-item"><b>Rubro:</b> {{ object.rubro }}</li>
+        <li class="list-group-item"><b>Macrosector:</b> {{ empresa.macrosector }}</li>
+        <li class="list-group-item"><b>Email:</b> {{ empresa.correo }}</li>
+        <li class="list-group-item"><b>Región:</b> {{ empresa.region }}</li>
+        <li class="list-group-item"><b>Provincia:</b> {{ empresa.provincia }}</li>
+        <li class="list-group-item"><b>Comuna:</b> {{ empresa.comuna }}</li>
+        <li class="list-group-item"><b>Calle y N°:</b> {{ empresa.calle_numero }}</li>
+</ul>
+
+<h3 class="mt-4">Establecimientos</h3>
+<ul class="list-group mb-4">
+    {% for est in establecimientos %}
+        <li class="list-group-item">
+            <b>{{ est.nombre }}</b> - {{ est.direccion }}, {{ est.comuna }}, {{ est.provincia }}, {{ est.region }} {% if est.casa_matriz %}<span class="badge bg-info">Casa Matriz</span>{% endif %}
+        </li>
+    {% empty %}
+        <li class="list-group-item">No hay establecimientos registrados.</li>
+    {% endfor %}
+</ul>
+{% if user.is_authenticated %}
+    {% if object.user == user or es_manager or es_superuser %}
+        <a href="{% url 'crear_establecimiento' object.pk %}" class="btn btn-success">Agregar nuevo establecimiento</a>
+        <a href="{% url 'editar_empresa' object.pk %}" class="btn btn-warning ms-2">Editar empresa</a>
+    {% endif %}
+{% endif %}
+<a href="{% url 'lista_empresas' %}" class="btn btn-secondary mt-3">Volver</a>
+{% if user.is_authenticated %}
+    {% if empresa.user == user or es_manager or es_superuser %}
+        <a href="{% url 'crear_establecimiento' empresa.pk %}" class="btn btn-success">Agregar nuevo establecimiento</a>
+        <a href="{% url 'editar_empresa' empresa.pk %}" class="btn btn-warning ms-2">Editar empresa</a>
+    {% endif %}
+{% endif %}
+<a href="{% url 'lista_empresas' %}" class="btn btn-secondary mt-3">Volver</a>
+
+<h3 class="mt-4">Diagnósticos realizados</h3>
+<ul class="list-group mb-4">
+    {% for diag in diagnosticos %}
+        <li class="list-group-item">Diagnóstico #{{ diag.id }} - {{ diag.fecha_inicio|date:"d/m/Y" }} {% if diag.completado %}<span class="badge bg-success">Completado</span>{% else %}<span class="badge bg-warning">En curso</span>{% endif %}</li>
+    {% empty %}
+        <li class="list-group-item">No hay diagnósticos registrados.</li>
+    {% endfor %}
+</ul>
+
+<h3>Matches realizados</h3>
+<ul class="list-group">
+    {% for match in matches %}
+        <li class="list-group-item">
+            Match #{{ match.id }} - {{ match.fecha_match|date:"d/m/Y" }} -
+            <span class="badge 
+                {% if match.estado == 'concretado' %}bg-success
+                {% elif match.estado == 'pendiente' %}bg-warning
+                {% else %}bg-danger{% endif %}">
+                {{ match.estado|capfirst }}
+            </span>
+        </li>
+    {% empty %}
+        <li class="list-group-item">No hay matches registrados.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

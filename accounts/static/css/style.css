@@ -1,0 +1,79 @@
+/* === ESTILOS CSS PARA LA GESTIÓN DE USUARIOS (ACCOUNTS) === */
+body {
+    background: #f8f9fa;
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+.container, .container-fluid {
+    margin-left: 8vw;
+    margin-right: 8vw;
+    max-width: 1200px;
+}
+
+nav.navbar {
+    background-color: #37684a;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+nav.navbar .navbar-brand,
+nav.navbar .nav-link,
+nav.navbar .btn {
+    color: #ffffff !important;
+}
+nav.navbar .btn-success {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #37684a !important;
+    font-weight: bold;
+}
+nav.navbar .btn-success:hover {
+    background-color: #37684a;
+    border-color: #37684a;
+    color: #ffffff !important;
+}
+nav.navbar .btn-outline-primary,
+nav.navbar .btn-outline-danger {
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+nav.navbar .btn-outline-primary:hover,
+nav.navbar .btn-outline-danger:hover {
+    background-color: #ffffff !important;
+    color: #37684a !important;
+    border-color: #ffffff !important;
+}
+
+/* === BOTONES Y FORMULARIOS === */
+.btn {
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.btn:hover {
+    transform: scale(1.05);
+}
+.btn:active {
+    transform: scale(0.97);
+}
+
+#infoUsuario {
+    color: #ffffff !important;
+    font-weight: bold;
+}
+
+footer.bg-dark {
+    background-color: #37684a !important;
+    color: #ffffff !important;
+}
+footer a:hover {
+    color: #37684a !important;
+}
+
+/* === EXTRAS DE ACCOUNTS === */
+.container.mt-5 {
+    max-width: 400px;
+}
+.registro-usuario-container {
+    max-width: 500px;
+}
+#div_id_rubro_otro {
+    display: none;
+}

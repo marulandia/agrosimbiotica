@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Detalle de Dimensión</h2>
+<p><strong>Nombre:</strong> {{ dimension.nombre }}</p>
+<p><strong>Descripción:</strong> {{ dimension.descripcion }}</p>
+<h3>Preguntas asociadas</h3>
+<ul>
+    {% for pregunta in preguntas %}
+        <li>{{ pregunta.texto }}</li>
+    {% empty %}
+        <li>No hay preguntas asociadas.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'diagnostico:lista_dimensiones' %}" class="btn btn-secondary">Volver</a>
+{% endblock %}

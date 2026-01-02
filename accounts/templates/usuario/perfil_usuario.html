@@ -1,0 +1,25 @@
+{% extends 'home/base.html' %}
+{% block title %}Perfil de Usuario{% endblock %}
+{% block content %}
+<div class="container mt-5" style="max-width: 600px;">
+    <h2 class="mb-4">Perfil de Usuario</h2>
+    <div class="card mb-4">
+        <div class="card-body">
+            <h4 class="card-title">{{ user.get_full_name }}</h4>
+            <p><strong>Usuario:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            {% if user.nombre %}<p><strong>Nombre:</strong> {{ user.nombre }}</p>{% endif %}
+            {% if user.apellido %}<p><strong>Apellido:</strong> {{ user.apellido }}</p>{% endif %}
+            {% if user.region %}<p><strong>Región:</strong> {{ user.region }}</p>{% endif %}
+            {% if user.provincia %}<p><strong>Provincia:</strong> {{ user.provincia }}</p>{% endif %}
+            {% if user.comuna %}<p><strong>Comuna:</strong> {{ user.comuna }}</p>{% endif %}
+            {% if user.calle_numero %}<p><strong>Dirección:</strong> {{ user.calle_numero }}</p>{% endif %}
+            <div class="mt-3">
+                <a href="{% url 'accounts:editar_usuario' user.pk %}" class="btn btn-primary me-2">Editar información</a>
+                <a href="{% url 'accounts:eliminar_usuario' user.pk %}" class="btn btn-danger me-2">Eliminar usuario</a>
+                <a href="{% url 'accounts:cambiar_password' %}" class="btn btn-outline-secondary">Cambiar contraseña</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

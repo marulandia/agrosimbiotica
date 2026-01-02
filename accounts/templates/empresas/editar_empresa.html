@@ -1,0 +1,54 @@
+{% extends 'home/base.html' %}
+{% block content %}
+<div class="container mt-5" style="max-width: 700px;">
+	<h2 class="mb-4">Editar empresa</h2>
+	<form method="post" onsubmit="return confirm('¿Desea guardar los cambios de la empresa?');">
+		{% csrf_token %}
+		<div class="mb-3">
+			{{ form.nombre.label_tag }}
+			{{ form.nombre }}
+		</div>
+		<div class="mb-3">
+			{{ form.apellido.label_tag }}
+			{{ form.apellido }}
+		</div>
+		<div class="mb-3">
+			{{ form.empresa.label_tag }}
+			{{ form.empresa }}
+		</div>
+		<div class="mb-3">
+			{{ form.rubro.label_tag }}
+			{{ form.rubro }}
+		</div>
+		<div class="mb-3">
+			{{ form.macrosector.label_tag }}
+			{{ form.macrosector }}
+		</div>
+		<div class="mb-3">
+			{{ form.correo.label_tag }}
+			{{ form.correo }}
+		</div>
+		<div class="mb-3">
+			{{ form.region.label_tag }}
+			{{ form.region }}
+		</div>
+		<div class="mb-3">
+			{{ form.provincia.label_tag }}
+			{{ form.provincia }}
+		</div>
+		<div class="mb-3">
+			{{ form.comuna.label_tag }}
+			{{ form.comuna }}
+		</div>
+		<div class="mb-3">
+			{{ form.calle_numero.label_tag }}
+			{{ form.calle_numero }}
+		</div>
+		<button type="submit" class="btn btn-success w-100">Guardar cambios</button>
+	</form>
+</div>
+<script src="{% static 'accounts/js/estructura_territorial.js' %}"></script>
+<script>
+window.ESTRUCTURA_TERRITORIAL_JSON = '{% static "accounts/data/estructura_territorial.json" %}';
+</script>
+{% endblock %}

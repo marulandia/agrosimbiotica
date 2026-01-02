@@ -1,0 +1,42 @@
+{% extends 'home/base.html' %}
+{% block content %}
+<h2>Empresas</h2>
+<!-- Botón de nueva empresa eliminado -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Región</th>
+            <th>Rubro</th>
+            <th>Materiales ofertados</th>
+            <th>Materiales solicitados</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for empresa in empresas %}
+        <tr>
+            <td>{{ empresa.nombre }}</td>
+            <td>{{ empresa.region }}</td>
+            <td>{{ empresa.rubro }}</td>
+            <td>
+                {% if empresa.materiales_ofertados.all %}
+                    {% for material in empresa.materiales_ofertados.all %}
+                        {{ material.nombre }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                {% else %}-{% endif %}
+            </td>
+            <td>
+                {% if empresa.materiales_solicitados.all %}
+                    {% for material in empresa.materiales_solicitados.all %}
+                        {{ material.nombre }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                {% else %}-{% endif %}
+            </td>
+            <!-- Columna de acciones eliminada -->
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No hay empresas registradas.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

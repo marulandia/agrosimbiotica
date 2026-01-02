@@ -1,0 +1,15 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Detalle de Establecimiento</h1>
+<ul>
+	<li><strong>Nombre:</strong> {{ establecimiento.nombre_establecimiento }}</li>
+	<li><strong>Dirección:</strong> {{ establecimiento.direccion }}</li>
+	<li><strong>Comuna:</strong> {{ establecimiento.comuna }}</li>
+	<li><strong>Región:</strong> {{ establecimiento.region }}</li>
+	<li><strong>Provincia:</strong> {{ establecimiento.provincia }}</li>
+	<li><strong>Tipo de Establecimiento:</strong> {{ establecimiento.tipo_establecimiento }}</li>
+</ul>
+<a href="{% url 'usuarios:lista_establecimientos' %}">Volver a la lista</a>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'home/base.html' %}
+{% block content %}
+<h2>Pregunta {{ pregunta.orden }} de {{ total_preguntas }}</h2>
+<p><strong>{{ pregunta.texto }}</strong></p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Responder</button>
+</form>
+{% if respuesta %}
+    <p class="text-success">Respuesta guardada.</p>
+{% endif %}
+{% endblock %}

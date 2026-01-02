@@ -1,0 +1,68 @@
+{% extends 'home/base.html' %}
+{% load diagnostico_extras %}
+{% block content %}
+<h2>Resumen del Diagnóstico</h2>
+<div class="mb-4">
+    <strong>Puntaje total:</strong> {{ puntaje_total|floatformat:0 }}%<br>
+    <strong>Nivel de madurez:</strong> {{ nivel_madurez }}
+</div>
+
+<h3 class="mb-3">Resultados por dimensión</h3>
+<div class="row row-cols-1 row-cols-md-5 g-4" id="resultadosPorDimension">
+    {% for dim, puntaje in puntaje_dimensiones.items %}
+        <div class="col">
+            <div class="card-flip">
+                <div class="card-inner">
+                    <div class="card-front card text-white {{ puntaje|nivel_color }}">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">{{ dim }}</h5>
+                            <div class="mb-2">
+                                <span class="status-circle {{ puntaje|nivel_color }}"></span>
+                            </div>
+                            <p class="fs-4 mb-0">{{ puntaje|floatformat:0 }}%</p>
+                            <p class="mb-0">{{ puntaje|nivel_texto }}</p>
+                        </div>
+                    </div>
+                    <div class="card-back card bg-light">
+                        <div class="card-body">
+                            <h6>Recomendación</h6>
+                            <p>{{ recomendaciones_dim[dim] }}</p>
+                            <hr>
+                            <h6>Respuestas:</h6>
+                            <ul class="text-start small">
+                                {% for r in respuestas_dim[dim] %}
+                                    <li>
+                                        <strong>{{ r.pregunta.texto }}</strong>:
+                                        <span class="badge bg-{% if r.valor == 1 %}success{% elif r.valor == 0 %}danger{% else %}secondary{% endif %}">
+                                            {% if r.valor == 1 %}Sí{% elif r.valor == 0 %}No{% else %}Sin respuesta{% endif %}
+                                        </span>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<a href="{% url 'diagnostico:diagnostico' %}" class="btn btn-secondary mt-4">Volver al inicio</a>
+
+<style>
+.card-flip { perspective: 1000px; cursor: pointer; }
+.card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+.card-flip:hover .card-inner, .card-flip.flipped .card-inner { transform: rotateY(180deg); }
+.card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; }
+.card-back { transform: rotateY(180deg); }
+.status-circle { display: inline-block; width: 32px; height: 32px; border-radius: 50%; }
+.success { background: #198754!important; }
+.warning { background: #ffc107!important; }
+.danger { background: #dc3545!important; }
+</style>
+<script>
+document.querySelectorAll('.card-flip').forEach(card => {
+    card.addEventListener('click', () => card.classList.toggle('flipped'));
+});
+</script>
+{% endblock %}

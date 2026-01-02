@@ -1,0 +1,11 @@
+{% extends 'home/base.html' %}
+{% block content %}
+<div class="container mt-5" style="max-width: 500px;">
+    <h2 class="mb-4">¿Desea inscribir su empresa ahora?</h2>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" name="respuesta" value="si" class="btn btn-primary me-2">Sí, inscribir ahora</button>
+        <button type="submit" name="respuesta" value="no" class="btn btn-secondary">No, más tarde</button>
+    </form>
+</div>
+{% endblock %}

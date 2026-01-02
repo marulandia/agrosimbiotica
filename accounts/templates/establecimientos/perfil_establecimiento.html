@@ -1,0 +1,65 @@
+{% extends 'home/base.html' %}
+{% block title %}Perfil de Establecimiento{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Perfil de Establecimiento</h2>
+    <!-- Sección 1: Información del establecimiento -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h4 class="card-title">{{ establecimiento.nombre_establecimiento }}</h4>
+            <p><strong>Empresa:</strong> {{ establecimiento.empresa.empresa }}</p>
+            <p><strong>Comuna:</strong> {{ establecimiento.comuna }}</p>
+            <p><strong>Región:</strong> {{ establecimiento.region }}</p>
+            <p><strong>Dirección:</strong> {{ establecimiento.calle_numero }}</p>
+            <p><strong>Teléfono:</strong> {{ establecimiento.telefono }}</p>
+            <p><strong>Email:</strong> {{ establecimiento.email }}</p>
+            <a href="{% url 'accounts:editar_establecimiento' establecimiento.pk %}" class="btn btn-primary">Editar</a>
+            <a href="{% url 'accounts:eliminar_establecimiento' establecimiento.pk %}" class="btn btn-danger ms-2">Eliminar</a>
+        </div>
+    </div>
+
+    <!-- Sección 2: Resumen de historial de diagnósticos -->
+    <div class="card mb-4">
+        <div class="card-header bg-info text-white">Resumen de Diagnósticos</div>
+        <div class="card-body">
+            {% if establecimiento.diagnosticos.exists %}
+                <p><strong>Total diagnósticos realizados:</strong> {{ establecimiento.diagnosticos.count }}</p>
+                <p><strong>Último resultado:</strong> {{ establecimiento.diagnosticos.last.resultado_resumen|default:'Sin datos' }}</p>
+                <a href="{% url 'diagnostico:historial_establecimiento' establecimiento.pk %}" class="btn btn-outline-info">Ver historial completo</a>
+            {% else %}
+                <p>No hay diagnósticos registrados para este establecimiento.</p>
+                <a href="{% url 'diagnostico:historial_establecimiento' establecimiento.pk %}" class="btn btn-outline-info">Ir al historial</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Sección 3: Resumen de ofertas y demandas asociadas -->
+    <div class="card mb-4">
+        <div class="card-header bg-success text-white">Ofertas y Demandas Asociadas</div>
+        <div class="card-body">
+            <h5>Ofertas de Residuos</h5>
+            {% if establecimiento.ofertas_residuo.exists %}
+                <ul>
+                {% for oferta in establecimiento.ofertas_residuo.all %}
+                    <li>{{ oferta.titulo }} - {{ oferta.estado|default:'Sin estado' }}</li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>No hay ofertas asociadas.</p>
+            {% endif %}
+            <h5 class="mt-3">Demandas de Residuos</h5>
+            {% if establecimiento.demandas_residuo.exists %}
+                <ul>
+                {% for demanda in establecimiento.demandas_residuo.all %}
+                    <li>{{ demanda.titulo }} - {{ demanda.estado|default:'Sin estado' }}</li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>No hay demandas asociadas.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <a href="{% url 'accounts:perfil_empresa' %}" class="btn btn-secondary">Volver al perfil de empresa</a>
+</div>
+{% endblock %}

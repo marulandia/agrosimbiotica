@@ -1,0 +1,118 @@
+
+{% extends 'home/base.html' %}
+{% load static %}
+{% block title %}Diagnóstico Circular | AgroSimBiótica{% endblock %}
+{% block content %}
+<div class="container d-flex flex-column align-items-center justify-content-center py-5" style="min-height: 90vh;">
+    <div class="w-100" style="max-width: 900px;">
+        <h1 class="display-4 mb-4 text-center">Diagnóstico de Economía Circular</h1>
+        <p class="lead text-center mb-5">Evalúa el nivel de madurez en economía circular de tu empresa en menos de 10 minutos. Responde preguntas clave y obtén un informe visual con recomendaciones personalizadas.</p>
+        <section class="bg-light rounded-4 shadow-sm py-5 px-4 mb-5">
+            <ul class="list-unstyled mx-auto mb-4 text-center" style="font-size: 1.25rem; font-weight: 500;">
+                <li class="mb-2">📊 Un despliegue visual de tus resultados en cada ámbito</li>
+                <li class="mb-2">📈 Un indicador gráfico de tu nivel global</li>
+                <li class="mb-2">🏅 Una clasificación en nivel Inicial, Medio o Alto</li>
+                <li class="mb-2">💡 Recomendaciones para avanzar al máximo nivel a tu propio ritmo</li>
+            </ul>
+            <div class="d-flex justify-content-center">
+                <a href="{% url 'iniciar_diagnostico' %}" class="btn btn-success btn-lg px-5 py-2">Comenzar diagnóstico</a>
+            </div>
+        </section>
+        <section class="my-5">
+            <h2 class="mb-4 text-center">Áreas temáticas evaluadas</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-6">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                        <img src="{% static 'img/estrategiacircular.png' %}" class="me-4" width="64" height="64" alt="Estrategia Circular" />
+                        <div>
+                            <h5 class="fw-bold mb-1">1. Estrategia circular</h5>
+                            <p class="mb-0">Evalúa si la economía circular está integrada en la planificación, si existen responsables asignados, indicadores y hoja de ruta.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                        <img src="{% static 'img/vinculacion.png' %}" class="me-4" width="64" height="64" alt="Vinculación con el entorno" />
+                        <div>
+                            <h5 class="fw-bold mb-1">2. Vinculación con el entorno</h5>
+                            <p class="mb-0">Mide la conexión de la empresa con el territorio para generar sinergias o colaboraciones circulares.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                        <img src="{% static 'img/gestionrecursos.png' %}" class="me-4" width="64" height="64" alt="Gestión de recursos" />
+                        <div>
+                            <h5 class="fw-bold mb-1">3. Gestión de recursos</h5>
+                            <p class="mb-0">Evalúa el monitoreo del uso de materias primas, agua y energía, priorizando insumos sostenibles.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                        <img src="{% static 'img/gestionresiduos.png' %}" class="me-4" width="64" height="64" alt="Gestión de residuos" />
+                        <div>
+                            <h5 class="fw-bold mb-1">4. Gestión de residuos</h5>
+                            <p class="mb-0">Mide la identificación, trazabilidad y valorización de residuos según jerarquías circulares.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                        <img src="{% static 'img/innovacion.png' %}" class="me-4" width="64" height="64" alt="Diseño e innovación circular" />
+                        <div>
+                            <h5 class="fw-bold mb-1">5. Diseño circular e innovación</h5>
+                            <p class="mb-0">Revisa el uso de herramientas como ecodiseño, ACV y modularidad para extender la vida útil de productos.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                        <img src="{% static 'img/colaboracion.png' %}" class="me-4" width="64" height="64" alt="Colaboración industrial" />
+                        <div>
+                            <h5 class="fw-bold mb-1">6. Colaboración e intercambio industrial</h5>
+                            <p class="mb-0">Evalúa si la empresa participa en sinergias, logística compartida o simbiosis industrial.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                        <img src="{% static 'img/reparabilidad.png' %}" class="me-4" width="64" height="64" alt="Reparabilidad y ciclo de vida" />
+                        <div>
+                            <h5 class="fw-bold mb-1">7. Reparabilidad y ciclo de vida</h5>
+                            <p class="mb-0">Revisa si la empresa propone soluciones para reparar, mantener y comunicar la vida útil de sus productos.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                        <img src="{% static 'img/energiarenovable.png' %}" class="me-4" width="64" height="64" alt="Energía renovable" />
+                        <div>
+                            <h5 class="fw-bold mb-1">8. Energía renovable y eficiencia energética</h5>
+                            <p class="mb-0">Mide el conocimiento del consumo energético y el uso de energías renovables en la operación.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                        <img src="{% static 'img/socioambiental.png' %}" class="me-4" width="64" height="64" alt="Impacto ambiental y social" />
+                        <div>
+                            <h5 class="fw-bold mb-1">9. Impacto ambiental y social</h5>
+                            <p class="mb-0">Evalúa si la empresa mide impactos ambientales y realiza proyectos con valor social.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                        <img src="{% static 'img/educacion.png' %}" class="me-4" width="64" height="64" alt="Educación interna" />
+                        <div>
+                            <h5 class="fw-bold mb-1">10. Educación y sensibilización interna</h5>
+                            <p class="mb-0">Mide si el equipo está informado, participa activamente y previene desperdicios en su trabajo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+Rutas del urls asociadas sólo al diagnóstico
+===========================================
+
+A continuación se listan las rutas (URL patterns) directamente relacionadas con el proceso de diagnóstico, excluyendo las de empresa, residuos, valorizadores y otros módulos no diagnósticos.
+
+1. Diagnóstico principal
+-----------------------
+path('diagnostico/', views.diagnostico, name='diagnostico'),
+path('diagnostico/iniciar/', views.iniciar_diagnostico, name='iniciar_diagnostico'),
+
+2. Flujo de dimensiones y preguntas
+-----------------------------------
+path('diagnostico/<int:cuestionario_id>/dimension/<int:dimension_id>/', views.responder_dimension, name='responder_dimension'),
+
+3. Resumen del diagnóstico
+--------------------------
+path('diagnostico/<int:cuestionario_id>/resumen/', views.resumen_diagnostico, name='resumen_diagnostico'),
+
+4. CRUD de dimensiones
+----------------------
+path('dimensiones/', views.lista_dimensiones, name='lista_dimensiones'),
+path('dimensiones/<int:pk>/', views.detalle_dimension, name='detalle_dimension'),
+path('dimensiones/crear/', views.crear_dimension, name='crear_dimension'),
+path('dimensiones/<int:pk>/editar/', views.editar_dimension, name='editar_dimension'),
+path('dimensiones/<int:pk>/eliminar/', views.eliminar_dimension, name='eliminar_dimension'),
+
+# Nota: Las rutas de empresa, residuos, valorizadores, oportunidades y usuario no se incluyen aquí, ya que no forman parte directa del flujo de diagnóstico.

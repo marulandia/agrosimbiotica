@@ -1,0 +1,56 @@
+Explicación integral del Marketplace
+===================================
+
+1. ¿Qué es el Marketplace?
+--------------------------
+El Marketplace es el módulo de la plataforma que permite a empresas y valorizadores publicar, buscar, ofertar y demandar residuos, facilitando el intercambio y la valorización de subproductos en el sector agroindustrial.
+
+2. Modelos principales involucrados
+-----------------------------------
+- **OfertaResiduo:** Publicación de residuos disponibles para valorización. Incluye tipo, volumen, unidad, estado físico, ubicación, establecimiento, restricciones y observaciones.
+- **DemandaResiduo:** Publicación de necesidades de residuos por parte de valorizadores. Incluye tipo, requerimientos, volumen mínimo, ubicación, contacto y observaciones.
+- **Valorizador:** Representa a empresas que buscan residuos para valorización, con requerimientos y zona geográfica.
+- **Oportunidad:** Representa un "match" entre una oferta y una demanda, con fecha, estado, volumen acordado y observaciones.
+- **EmpresaProfile y Establecimiento:** Relacionan a los usuarios y empresas con sus publicaciones y ubicaciones.
+
+3. Relaciones entre modelos
+---------------------------
+- Una **EmpresaProfile** puede tener varios **Establecimientos**.
+- Un **Establecimiento** puede publicar varias **OfertaResiduo** y **DemandaResiduo**.
+- Una **OfertaResiduo** puede estar asociada a un **Establecimiento** y puede tener una **CaracterizacionResiduoAvanzada**.
+- Una **DemandaResiduo** puede estar asociada a un **Establecimiento**.
+- Un **Valorizador** está vinculado a una **EmpresaProfile**.
+- Una **Oportunidad** puede vincular una **OfertaResiduo** y una **DemandaResiduo** (match).
+
+4. Vistas y funcionalidades clave
+---------------------------------
+- Listar, crear, editar y eliminar ofertas de residuos.
+- Listar, crear, editar y eliminar demandas de residuos.
+- Listar, crear, editar y eliminar valorizadores.
+- Visualizar oportunidades (matches) y su estado.
+- Filtrar y buscar ofertas/demandas por tipo, ubicación, estado, etc.
+- Visualizar detalles de cada publicación y contactar a la empresa.
+
+5. Código relevante (resumen)
+-----------------------------
+- **models.py:** Define todos los modelos y relaciones del marketplace.
+- **views.py:** Implementa las vistas CRUD para ofertas, demandas, valorizadores y oportunidades.
+- **forms.py:** Define los formularios para crear y editar publicaciones.
+- **urls.py:** Define las rutas para acceder a las vistas del marketplace.
+- **templates/diagnostico/**: Contiene los HTML para listar, crear, editar y ver detalles de ofertas, demandas, valorizadores y oportunidades.
+
+6. Administración y permisos
+----------------------------
+- El admin permite gestionar todas las publicaciones y matches.
+- Los permisos y filtros aseguran que solo los usuarios autorizados puedan crear, editar o eliminar publicaciones propias.
+- Los managers y superusuarios pueden ver y gestionar todas las publicaciones.
+
+7. Visualización y flujo de usuario
+-----------------------------------
+- El usuario puede navegar por el marketplace, ver ofertas y demandas, y postular a oportunidades.
+- Al hacer match, se crea una oportunidad que puede ser gestionada y monitoreada.
+- El sistema permite la trazabilidad de los residuos y la interacción entre empresas y valorizadores.
+
+Resumen
+-------
+El marketplace integra modelos, vistas, formularios y plantillas para facilitar el intercambio de residuos y subproductos, promoviendo la economía circular y la colaboración entre empresas del sector. Todas las relaciones están diseñadas para asegurar trazabilidad, control de permisos y facilidad de uso.
