@@ -6,34 +6,23 @@
     <div class="card mb-4">
         <div class="card-body">
             <h4 class="card-title">{{ empresa.empresa }}</h4>
-            <p><strong>Rubro:</strong> {{ empresa.rubro }}</p>
+            <p><strong>Nombre representante:</strong> {{ empresa.nombre }} {{ empresa.apellido }}</p>
+            <p><strong>Rubro:</strong> {{ empresa.rol }}</p>
             <p><strong>Macrosector:</strong> {{ empresa.macrosector }}</p>
+            <p><strong>Sectorial:</strong> {{ empresa.sectorial }}</p>
+            <p><strong>Actividad económica:</strong> {{ empresa.actividad_economica }}</p>
+            <p><strong>Código actividad económica:</strong> {{ empresa.actividad_economica_codigo }}</p>
             <p><strong>Correo:</strong> {{ empresa.correo }}</p>
             <p><strong>Región:</strong> {{ empresa.region }}</p>
             <p><strong>Provincia:</strong> {{ empresa.provincia }}</p>
             <p><strong>Comuna:</strong> {{ empresa.comuna }}</p>
             <p><strong>Dirección:</strong> {{ empresa.calle_numero }}</p>
-            <a href="#" class="btn btn-outline-info disabled">Ver</a>
-            <a href="{% url 'accounts:editar_empresa' %}" class="btn btn-primary ms-1">Editar</a>
-            <a href="{% url 'accounts:eliminar_empresa' %}" class="btn btn-danger ms-1">Eliminar</a>
+            <a href="{% url 'usuarios:editar_empresa' %}" class="btn btn-primary ms-1">Editar</a>
+            <a href="{% url 'usuarios:eliminar_empresa' %}" class="btn btn-danger ms-1">Eliminar</a>
         </div>
     </div>
-    <h3>Establecimientos</h3>
-    <a href="{% url 'accounts:crear_establecimiento' %}" class="btn btn-success mb-3">Agregar Establecimiento</a>
-
-    <form class="mb-3" method="get" action="" onsubmit="if(this.est_pk.value) { window.location.href = this.est_pk.value; return false; } return false;">
-        <label for="selectEstablecimiento" class="form-label">Visitar perfil de establecimiento:</label>
-        <select id="selectEstablecimiento" name="est_pk" class="form-select" style="max-width: 400px; display: inline-block;">
-            <option value="">Seleccione un establecimiento...</option>
-            {% for est in empresa.establecimientos.all %}
-                <option value="{% url 'accounts:detalle_establecimiento' est.pk %}">
-                    Establecimiento n°{{ forloop.counter }}: {{ est.nombre_establecimiento }} ({{ est.comuna }}, {{ est.region }})
-                    {% if forloop.first %} (Empresa principal){% endif %}
-                </option>
-            {% endfor %}
-        </select>
-        <button type="submit" class="btn btn-outline-info ms-2">Visitar</button>
-    </form>
+    <h3>Mis Establecimientos</h3>
+    <a href="{% url 'usuarios:crear_establecimiento' %}" class="btn btn-success mb-3">Añadir Establecimiento</a>
 
     <ul class="list-group mb-4">
         {% for est in empresa.establecimientos.all %}
@@ -43,9 +32,9 @@
                 {% if forloop.first %}<span class="badge bg-primary ms-2">Empresa principal</span>{% endif %}
             </span>
             <span>
-                <a href="{% url 'accounts:detalle_establecimiento' est.pk %}" class="btn btn-sm btn-outline-info">Ver</a>
-                <a href="{% url 'accounts:editar_establecimiento' est.pk %}" class="btn btn-sm btn-outline-primary ms-1">Editar</a>
-                <a href="{% url 'accounts:eliminar_establecimiento' est.pk %}" class="btn btn-sm btn-outline-danger ms-1">Eliminar</a>
+                <a href="{% url 'usuarios:detalle_establecimiento' est.pk %}" class="btn btn-sm btn-success">IR</a>
+                <a href="{% url 'usuarios:editar_establecimiento' est.pk %}" class="btn btn-sm btn-outline-primary ms-1">Editar</a>
+                <a href="{% url 'usuarios:eliminar_establecimiento' est.pk %}" class="btn btn-sm btn-outline-danger ms-1">Eliminar</a>
             </span>
         </li>
         {% empty %}
@@ -58,9 +47,9 @@
         <li class="list-group-item d-flex justify-content-between align-items-center">
             {{ usuario.get_full_name }} ({{ usuario.email }})
             <span>
-                <a href="{% url 'accounts:perfil_usuario' %}?pk={{ usuario.pk }}" class="btn btn-sm btn-outline-info">Ver</a>
-                <a href="{% url 'accounts:editar_usuario' usuario.pk %}" class="btn btn-sm btn-outline-primary ms-1">Editar</a>
-                <a href="{% url 'accounts:eliminar_usuario' usuario.pk %}" class="btn btn-sm btn-outline-danger ms-1">Eliminar</a>
+                <a href="{% url 'usuarios:perfil_usuario' %}?pk={{ usuario.pk }}" class="btn btn-sm btn-outline-info">Ver</a>
+                <a href="{% url 'usuarios:editar_usuario' usuario.pk %}" class="btn btn-sm btn-outline-primary ms-1">Editar</a>
+                <a href="{% url 'usuarios:eliminar_usuario' usuario.pk %}" class="btn btn-sm btn-outline-danger ms-1">Eliminar</a>
             </span>
         </li>
         {% empty %}

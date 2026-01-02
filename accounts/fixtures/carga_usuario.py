@@ -14,7 +14,7 @@ def create_empresa(
     nombre: str,
     apellido: str,
     empresa: str,
-    rubro: str,
+        rol: str,
     macrosector: str,
     correo: str,
     region: str,
@@ -40,14 +40,13 @@ def create_empresa(
             "nombre": nombre,
             "apellido": apellido,
             "empresa": empresa,
-            "rubro": rubro,
+                "rol": rol,
             "macrosector": macrosector,
             "correo": correo,
             "region": region,
             "provincia": provincia,
             "comuna": comuna,
             "calle_numero": calle_numero,
-            "tipo_usuario": "juridica",
         },
     )
 
@@ -61,7 +60,7 @@ def run():
             "nombre": "Valentina",
             "apellido": "Rojas",
             "empresa": "Agrícola Valle Frutal SpA",
-            "rubro": "productor",
+                "rol": "productor",
             "macrosector": "agroindustria",
             "correo": "contacto@vallefrutal.cl",
             "region": "O’Higgins",
@@ -77,7 +76,7 @@ def run():
             "nombre": "Cristóbal",
             "apellido": "Muñoz",
             "empresa": "Packing Andino Ltda.",
-            "rubro": "packing",
+                "rol": "packing",
             "macrosector": "agroindustria",
             "correo": "operaciones@packingandino.cl",
             "region": "Maule",
@@ -93,7 +92,7 @@ def run():
             "nombre": "Camila",
             "apellido": "Soto",
             "empresa": "Exportadora SurAndes SpA",
-            "rubro": "exportadora",
+                "rol": "exportadora",
             "macrosector": "agroindustria",
             "correo": "info@exportsur.cl",
             "region": "Ñuble",
@@ -109,7 +108,7 @@ def run():
             "nombre": "Javier",
             "apellido": "Pérez",
             "empresa": "Logística Central SpA",
-            "rubro": "distribuidor",
+                "rol": "distribuidor",
             "macrosector": "otros",
             "correo": "contacto@logisticacentral.cl",
             "region": "Metropolitana",
@@ -125,7 +124,7 @@ def run():
             "nombre": "Daniela",
             "apellido": "Contreras",
             "empresa": "VinoCircular SpA",
-            "rubro": "industrial",
+                "rol": "industrial",
             "macrosector": "vinos",
             "correo": "sustentabilidad@vinocircular.cl",
             "region": "O’Higgins",
@@ -141,7 +140,7 @@ def run():
             "nombre": "Tomás",
             "apellido": "Garrido",
             "empresa": "Semillas Maule Ltda.",
-            "rubro": "industrial",
+                "rol": "industrial",
             "macrosector": "semillas",
             "correo": "contacto@semillasmaule.cl",
             "region": "Maule",
@@ -157,7 +156,7 @@ def run():
             "nombre": "Paula",
             "apellido": "Navarro",
             "empresa": "BioHarinaMar SpA",
-            "rubro": "industrial",
+                "rol": "industrial",
             "macrosector": "mar",
             "correo": "planta@bioharinamar.cl",
             "region": "Los Lagos",
@@ -173,7 +172,7 @@ def run():
             "nombre": "Ignacio",
             "apellido": "Vega",
             "empresa": "Agropecuaria Austral SpA",
-            "rubro": "productor",
+                "rol": "productor",
             "macrosector": "pecuario",
             "correo": "admin@agropecuariaaustral.cl",
             "region": "La Araucanía",
@@ -189,7 +188,7 @@ def run():
             "nombre": "Marcela",
             "apellido": "Ahumada",
             "empresa": "GestorCero SpA",
-            "rubro": "gestor",
+                "rol": "gestor",
             "macrosector": "otros",
             "correo": "operaciones@gestorcero.cl",
             "region": "Biobío",
@@ -205,7 +204,7 @@ def run():
             "nombre": "Felipe",
             "apellido": "Araya",
             "empresa": "Procesos Ñuble Ltda.",
-            "rubro": "industrial",
+                "rol": "industrial",
             "macrosector": "agroindustria",
             "correo": "contacto@procesosnuble.cl",
             "region": "Ñuble",
@@ -215,6 +214,33 @@ def run():
         },
     ]
     for emp in empresas:
-        emp["tipo_usuario"] = "juridica"
         create_empresa(**emp)
-    print(f"✅ {len(empresas)} empresas ficticias cargadas/aseguradas. Password: {DEFAULT_PASSWORD}")
+
+    # Cargar 2 usuarios persona natural
+    personas_naturales = [
+        {
+            "username": "anaruiz",
+            "email": "ana.ruiz@email.com",
+            "first_name": "Ana",
+            "last_name": "Ruiz",
+        },
+        {
+            "username": "pedroalvarez",
+            "email": "pedro.alvarez@email.com",
+            "first_name": "Pedro",
+            "last_name": "Álvarez",
+        },
+    ]
+    for p in personas_naturales:
+        user, created = User.objects.get_or_create(
+            username=p["username"],
+            defaults={
+                "email": p["email"],
+                "first_name": p["first_name"],
+                "last_name": p["last_name"],
+            },
+        )
+        if created:
+            user.set_password(DEFAULT_PASSWORD)
+            user.save()
+    print(f"✅ {len(empresas)} empresas ficticias y {len(personas_naturales)} personas naturales cargadas/aseguradas. Password: {DEFAULT_PASSWORD}")

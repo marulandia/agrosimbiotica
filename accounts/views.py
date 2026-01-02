@@ -58,7 +58,7 @@ def crear_establecimiento(request):
             return redirect('usuarios:lista_establecimientos')
     else:
         form = EstablecimientoForm()
-    return render(request, 'establecimientos/crear_establecimiento.html', {'form': form})
+    return render(request, 'establecimientos/crear_establecimiento.html', {'form': form, 'empresa_id': empresa.pk, 'empresa': empresa})
 
 
 
@@ -107,7 +107,20 @@ def crear_usuario(request):
             login(request, user)
 
             if tipo_usuario == 'juridica':
-                EmpresaProfile.objects.create(
+                contacto_mismo = request.POST.get('empresa_contacto_mismo', None)
+                telefono_usuario = request.POST.get('telefono', '')
+                if contacto_mismo:
+                    # Usar datos de usuario
+                    empresa_contacto_nombre = user.first_name or request.POST.get('first_name', '')
+                    empresa_contacto_apellido = user.last_name or request.POST.get('last_name', '')
+                    empresa_contacto_email = user.email or request.POST.get('email', '')
+                    empresa_contacto_telefono = telefono_usuario
+                else:
+                    empresa_contacto_nombre = request.POST.get('empresa_contacto_nombre', '')
+                    empresa_contacto_apellido = request.POST.get('empresa_contacto_apellido', '')
+                    empresa_contacto_email = request.POST.get('empresa_contacto_email', '')
+                    empresa_contacto_telefono = request.POST.get('empresa_contacto_telefono', '')
+                empresa = EmpresaProfile.objects.create(
                     user=user,
                     empresa=request.POST.get('empresa', ''),
                     rol=request.POST.get('rol', ''),
@@ -115,13 +128,18 @@ def crear_usuario(request):
                     macrosector=request.POST.get('macrosector', ''),
                     nombre=user.first_name or request.POST.get('first_name', ''),
                     apellido=user.last_name or request.POST.get('last_name', ''),
+                    telefono=telefono_usuario,
                     correo=user.email or request.POST.get('email', ''),
+                    empresa_contacto_nombre=empresa_contacto_nombre,
+                    empresa_contacto_apellido=empresa_contacto_apellido,
+                    empresa_contacto_email=empresa_contacto_email,
+                    empresa_contacto_telefono=empresa_contacto_telefono,
                     region=request.POST.get('region_empresa', ''),
                     provincia=request.POST.get('provincia_empresa', ''),
                     comuna=request.POST.get('comuna_empresa', ''),
                     calle_numero=request.POST.get('calle_numero_empresa', ''),
                 )
-                return redirect('usuarios:perfil_empresa')
+                return redirect('usuarios:perfil_empresa', pk=empresa.pk)
 
             return redirect('usuarios:login')
     else:
@@ -141,12 +159,6 @@ def lista_empresas(request):
 
 
 
-# DETALLE DE EMPRESA (por id)
-@login_required
-def empresa_detail(request, empresa_id):
-    empresa = get_object_or_404(EmpresaProfile, id=empresa_id)
-    establecimientos = empresa.establecimientos.all()
-    return render(request, 'empresas/detalle_empresa.html', {'empresa': empresa, 'establecimientos': establecimientos})
 
 
 
@@ -167,11 +179,9 @@ def eliminar_empresa(request):
 # Registro de empresa (solo datos de empresa y contacto)
 @login_required
 def crear_empresa(request):
-    try:
-        empresa = request.user.empresa_profile
-        return redirect('usuarios:perfil_empresa')
-    except EmpresaProfile.DoesNotExist:
-        pass
+    empresa = EmpresaProfile.objects.filter(user=request.user).first()
+    if empresa:
+        return redirect('usuarios:perfil_empresa', pk=empresa.pk)
     if request.method == 'POST':
         form = EmpresaForm(request.POST)
         if form.is_valid():
@@ -182,20 +192,28 @@ def crear_empresa(request):
             empresa.rol_otro = form.cleaned_data.get('rol_otro') if form.cleaned_data.get('rol') == 'Otro' else ''
             empresa.macrosector = form.cleaned_data.get('macrosector')
             empresa.save()
-            return redirect('usuarios:perfil_empresa')
+            messages.success(request, 'EMPRESA CREADA CON ÉXITO')
+            return redirect('usuarios:perfil_usuario')
     else:
         form = EmpresaForm()
-    return render(request, 'empresas/crear_empresa.html', {'form': form})
+    # Pasar datos del usuario autenticado para autocompletar
+    user_data = {
+        'nombre': request.user.first_name,
+        'apellido': request.user.last_name,
+        'correo': request.user.email,
+        'telefono': getattr(request.user, 'telefono', ''),
+    }
+    return render(request, 'empresas/crear_empresa.html', {'form': form, 'user_data': user_data})
 
 
 
 
 # Perfil de empresa (ahora usa detalle_empresa.html)
 @login_required
-def perfil_empresa(request):
-    empresa = get_object_or_404(EmpresaProfile, user=request.user)
+def perfil_empresa(request, pk):
+    empresa = get_object_or_404(EmpresaProfile, pk=pk)
     establecimientos = empresa.establecimientos.all()
-    return render(request, 'empresas/detalle_empresa.html', {'empresa': empresa, 'establecimientos': establecimientos})
+    return render(request, 'empresas/perfil_empresa.html', {'empresa': empresa, 'establecimientos': establecimientos})
 
 
 # Login
@@ -205,11 +223,19 @@ def login_usuario(request):
         if form.is_valid():
             user = form.get_user()
             login(request, user)
-            return redirect('usuarios:perfil_empresa')
+            # Clear all messages after successful login
+            list(messages.get_messages(request))
+            try:
+                empresa = EmpresaProfile.objects.get(user=user)
+                return redirect('usuarios:perfil_empresa', pk=empresa.pk)
+            except EmpresaProfile.DoesNotExist:
+                return redirect('usuarios:perfil_usuario')
         else:
             messages.error(request, 'Credenciales incorrectas.')
     else:
         form = AuthenticationForm()
+        # Clear any lingering messages on GET
+        list(messages.get_messages(request))
     return render(request, 'login.html', {'form': form})
 
 # Logout
@@ -228,7 +254,7 @@ def editar_empresa(request):
         form = EmpresaForm(request.POST, instance=empresa)
         if form.is_valid():
             form.save()
-            return redirect('usuarios:perfil_empresa')
+            return redirect('usuarios:perfil_empresa', pk=empresa.pk)
     else:
         form = EmpresaForm(instance=empresa)
     return render(request, 'empresas/editar_empresa.html', {'form': form})
@@ -240,7 +266,9 @@ from django.contrib.auth import update_session_auth_hash
 # Ver perfil de usuario
 @login_required
 def perfil_usuario(request):
-    return render(request, 'usuario/perfil_usuario.html', {'user': request.user})
+    # Listar todas las empresas asociadas a este usuario
+    empresas = EmpresaProfile.objects.filter(user=request.user)
+    return render(request, 'usuario/perfil_usuario.html', {'user': request.user, 'empresas': empresas})
 
 # Editar usuario
 @login_required
@@ -248,13 +276,14 @@ def editar_usuario(request, pk):
     user = get_object_or_404(User, pk=pk)
     if request.user != user:
         return redirect('usuarios:perfil_usuario')
+    from .forms import UserRegisterForm
     if request.method == 'POST':
-        form = UserChangeForm(request.POST, instance=user)
+        form = UserRegisterForm(request.POST, instance=user)
         if form.is_valid():
             form.save()
             return redirect('usuarios:perfil_usuario')
     else:
-        form = UserChangeForm(instance=user)
+        form = UserRegisterForm(instance=user)
     return render(request, 'usuario/editar_usuario.html', {'form': form, 'user': user})
 
 # Eliminar usuario

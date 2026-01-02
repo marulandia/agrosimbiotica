@@ -4,32 +4,63 @@
 <form method="post">
     {% csrf_token %}
     <div class="mb-3">
-        {{ form.nombre.label_tag }}
-        {{ form.nombre }}
+        {{ form.nombre_establecimiento.label_tag }}
+        {{ form.nombre_establecimiento }}
     </div>
     <div class="mb-3">
-        <label for="region-select">Región</label>
-        <select id="region-select" name="region" class="form-control region-select"></select>
+        {{ form.tipo_establecimiento.label_tag }}
+        {{ form.tipo_establecimiento }}
     </div>
     <div class="mb-3">
-        <label for="provincia-select">Provincia</label>
-        <select id="provincia-select" name="provincia" class="form-control provincia-select"></select>
+        {{ form.region.label_tag }}
+        {{ form.region }}
     </div>
     <div class="mb-3">
-        <label for="comuna-select">Comuna</label>
-        <select id="comuna-select" name="comuna" class="form-control comuna-select"></select>
+        {{ form.provincia.label_tag }}
+        {{ form.provincia }}
+    </div>
+    <div class="mb-3">
+        {{ form.comuna.label_tag }}
+        {{ form.comuna }}
     </div>
     <div class="mb-3">
         {{ form.direccion.label_tag }}
         {{ form.direccion }}
     </div>
-    <button type="submit" class="btn btn-success">Guardar</button>
-    <a href="{% url 'detalle_empresa' empresa_id %}" class="btn btn-secondary ms-2">Cancelar</a>
+    <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-success flex-fill">Guardar</button>
+        {% if empresa_id %}
+            <a href="{% url 'usuarios:perfil_empresa' empresa_id %}" class="btn btn-secondary flex-fill">Cancelar</a>
+        {% else %}
+            <a href="#" class="btn btn-secondary flex-fill disabled">Cancelar</a>
+        {% endif %}
+        <button type="button" class="btn btn-info flex-fill" onclick="cargarDatosEmpresa()">Cargar datos de la empresa</button>
+    </div>
 </form>
 {% load static %}
-<script src="{% static 'accounts/js/estructura_territorial.js' %}"></script>
+<script src="{% static 'accounts/js/estructura_desplegables_accounts.js' %}"></script>
 <script>
-// Sobrescribe la ruta del JSON para que apunte a la carpeta de la app
 window.ESTRUCTURA_TERRITORIAL_JSON = '{% static "accounts/data/estructura_territorial.json" %}';
+window.ESTRUCTURA_ECONOMICA_JSON = '{% static "accounts/data/estructura_economica.json" %}';
+
+function cargarDatosEmpresa() {
+    document.getElementById('id_nombre_establecimiento').value = '{{ empresa.empresa|escapejs }}';
+    document.getElementById('id_tipo_establecimiento').value = 'Casa Matriz';
+    document.getElementById('id_region').value = '{{ empresa.region|escapejs }}';
+    document.getElementById('id_provincia').value = '{{ empresa.provincia|escapejs }}';
+    document.getElementById('id_comuna').value = '{{ empresa.comuna|escapejs }}';
+    document.getElementById('id_direccion').value = '{{ empresa.calle_numero|escapejs }}';
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Inicializar selects dependientes de región, provincia, comuna
+    if (typeof window.setupTerritorialSelects === 'function') {
+        window.setupTerritorialSelects('id_region', 'id_provincia', 'id_comuna');
+    }
+    // Inicializar estructura económica si corresponde
+    if (typeof window.setupEstructuraEconomica === 'function') {
+        window.setupEstructuraEconomica();
+    }
+});
 </script>
 {% endblock %}

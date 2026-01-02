@@ -2,24 +2,68 @@
 {% block title %}Perfil de Usuario{% endblock %}
 {% block content %}
 <div class="container mt-5" style="max-width: 600px;">
-    <h2 class="mb-4">Perfil de Usuario</h2>
-    <div class="card mb-4">
-        <div class="card-body">
-            <h4 class="card-title">{{ user.get_full_name }}</h4>
-            <p><strong>Usuario:</strong> {{ user.username }}</p>
-            <p><strong>Email:</strong> {{ user.email }}</p>
-            {% if user.nombre %}<p><strong>Nombre:</strong> {{ user.nombre }}</p>{% endif %}
-            {% if user.apellido %}<p><strong>Apellido:</strong> {{ user.apellido }}</p>{% endif %}
-            {% if user.region %}<p><strong>Región:</strong> {{ user.region }}</p>{% endif %}
-            {% if user.provincia %}<p><strong>Provincia:</strong> {{ user.provincia }}</p>{% endif %}
-            {% if user.comuna %}<p><strong>Comuna:</strong> {{ user.comuna }}</p>{% endif %}
-            {% if user.calle_numero %}<p><strong>Dirección:</strong> {{ user.calle_numero }}</p>{% endif %}
-            <div class="mt-3">
-                <a href="{% url 'accounts:editar_usuario' user.pk %}" class="btn btn-primary me-2">Editar información</a>
-                <a href="{% url 'accounts:eliminar_usuario' user.pk %}" class="btn btn-danger me-2">Eliminar usuario</a>
-                <a href="{% url 'accounts:cambiar_password' %}" class="btn btn-outline-secondary">Cambiar contraseña</a>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        <h2 class="mb-4">Perfil de Usuario</h2>
+        <div class="card mb-4">
+                <div class="card-body">
+                        <h4 class="card-title">{{ user.get_full_name }}</h4>
+                        <p><strong>Usuario:</strong> {{ user.username }}</p>
+                        <p><strong>Email:</strong> {{ user.email }}</p>
+                        {% if user.nombre %}<p><strong>Nombre:</strong> {{ user.nombre }}</p>{% endif %}
+                        {% if user.apellido %}<p><strong>Apellido:</strong> {{ user.apellido }}</p>{% endif %}
+                        {% if user.region %}<p><strong>Región:</strong> {{ user.region }}</p>{% endif %}
+                        {% if user.provincia %}<p><strong>Provincia:</strong> {{ user.provincia }}</p>{% endif %}
+                        {% if user.comuna %}<p><strong>Comuna:</strong> {{ user.comuna }}</p>{% endif %}
+                        {% if user.calle_numero %}<p><strong>Dirección:</strong> {{ user.calle_numero }}</p>{% endif %}
+                        <div class="mt-3 d-flex gap-2">
+                                {% if not user.empresa_profile %}
+                                        <a href="{% url 'usuarios:crear_empresa' %}" class="btn btn-success">
+                                                <i class="bi bi-building-add"></i> Crear empresa
+                                        </a>
+                                {% endif %}
+                                        <a href="{% url 'usuarios:editar_usuario' user.pk %}" class="btn btn-primary">
+                                                <i class="bi bi-pencil-square"></i> Editar información
+                                        </a>
+                                        <a href="{% url 'usuarios:eliminar_usuario' user.pk %}" class="btn btn-danger">
+                                                <i class="bi bi-trash"></i> Eliminar usuario
+                                        </a>
+                                        <a href="{% url 'usuarios:cambiar_password' %}" class="btn btn-outline-secondary">
+                                                <i class="bi bi-key"></i> Cambiar contraseña
+                                        </a>
+                        </div>
+                </div>
+        </div>
+
+        <!-- Sección Mis Empresas -->
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">Mis Empresas</div>
+            <div class="card-body">
+                {% if empresas and empresas|length > 0 %}
+                    <ul class="list-group">
+                        {% for empresa in empresas %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>
+                                    <strong>{{ empresa.empresa }}</strong>
+                                    {% if empresa.macrosector %}<span class="badge bg-secondary ms-2">{{ empresa.macrosector }}</span>{% endif %}
+                                    {% if empresa.rol %}<span class="badge bg-success ms-2">{{ empresa.rol }}</span>{% endif %}
+                                </span>
+                                <span>
+                                    <a href="{% url 'usuarios:perfil_empresa' empresa.pk %}" class="btn btn-sm btn-success">IR</a>
+                                </span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">No tienes empresas registradas.</p>
+                {% endif %}
             </div>
         </div>
-    </div>
 </div>
 {% endblock %}

@@ -1,54 +1,188 @@
 {% extends 'home/base.html' %}
+{% load static %}
 {% block content %}
 <div class="container mt-5" style="max-width: 700px;">
-	<h2 class="mb-4">Editar empresa</h2>
-	<form method="post" onsubmit="return confirm('¿Desea guardar los cambios de la empresa?');">
-		{% csrf_token %}
-		<div class="mb-3">
-			{{ form.nombre.label_tag }}
-			{{ form.nombre }}
-		</div>
-		<div class="mb-3">
-			{{ form.apellido.label_tag }}
-			{{ form.apellido }}
-		</div>
-		<div class="mb-3">
-			{{ form.empresa.label_tag }}
-			{{ form.empresa }}
-		</div>
-		<div class="mb-3">
-			{{ form.rubro.label_tag }}
-			{{ form.rubro }}
-		</div>
-		<div class="mb-3">
-			{{ form.macrosector.label_tag }}
-			{{ form.macrosector }}
-		</div>
-		<div class="mb-3">
-			{{ form.correo.label_tag }}
-			{{ form.correo }}
-		</div>
-		<div class="mb-3">
-			{{ form.region.label_tag }}
-			{{ form.region }}
-		</div>
-		<div class="mb-3">
-			{{ form.provincia.label_tag }}
-			{{ form.provincia }}
-		</div>
-		<div class="mb-3">
-			{{ form.comuna.label_tag }}
-			{{ form.comuna }}
-		</div>
-		<div class="mb-3">
-			{{ form.calle_numero.label_tag }}
-			{{ form.calle_numero }}
-		</div>
-		<button type="submit" class="btn btn-success w-100">Guardar cambios</button>
-	</form>
+  <h2 class="mb-4">Editar empresa</h2>
+
+  <form method="post" onsubmit="return confirm('¿Desea guardar los cambios de la empresa?');">
+    {% csrf_token %}
+
+    <!-- =========================
+         DATOS BÁSICOS
+         ========================= -->
+    <div class="mb-3">
+      {{ form.nombre.label_tag }}
+      {{ form.nombre }}
+    </div>
+    <div class="mb-3">
+      {{ form.apellido.label_tag }}
+      {{ form.apellido }}
+    </div>
+    <div class="mb-3">
+      {{ form.empresa.label_tag }}
+      {{ form.empresa }}
+    </div>
+    <div class="mb-3">
+      {{ form.rubro.label_tag }}
+      {{ form.rubro }}
+    </div>
+    <div class="mb-3">
+      {{ form.correo.label_tag }}
+      {{ form.correo }}
+    </div>
+
+    <hr class="my-4">
+
+    <!-- =========================
+         ROL (arriba, como Registro)
+         ========================= -->
+    <h5 class="mb-3">Rol</h5>
+
+    <div class="mb-3">
+      {{ form.rol.label_tag }}
+      {{ form.rol }}
+    </div>
+
+    <div class="mb-3">
+      {{ form.roles_secundarios.label_tag }}
+      {{ form.roles_secundarios }}
+    </div>
+
+    <div class="mb-3">
+      {{ form.rol_otro.label_tag }}
+      {{ form.rol_otro }}
+    </div>
+
+    <hr class="my-4">
+
+    <!-- =========================
+         ESTRUCTURA ECONÓMICA
+         ========================= -->
+    <h5 class="mb-3">Actividad económica</h5>
+
+    <div class="mb-3">
+      {{ form.macrosector.label_tag }}
+      {{ form.macrosector }}
+    </div>
+
+    {# IMPORTANTE:
+       - NO agregues subsectorial aquí.
+       - El JS lo crea dinámicamente como #id_subsectorial y lo inserta antes de #id_sectorial #}
+
+    <div class="mb-3">
+      {{ form.sector_productivo.label_tag }}
+      {{ form.sector_productivo }}
+    </div>
+
+    <!-- sectorial debe ser SELECT para que el JS inyecte options -->
+    <div class="mb-3">
+      <label for="id_sectorial" class="form-label">Sectorial</label>
+      <select id="id_sectorial" name="sectorial" class="form-select">
+        {% if form.instance.sectorial %}
+          <option value="{{ form.instance.sectorial }}" selected>{{ form.instance.sectorial }}</option>
+        {% else %}
+          <option value="" selected>Selecciona un sectorial</option>
+        {% endif %}
+      </select>
+    </div>
+
+    <!-- actividad_economica debe ser SELECT para que el JS inyecte options -->
+    <div class="mb-3">
+      <label for="id_actividad_economica" class="form-label">Actividad económica</label>
+      <select id="id_actividad_economica" name="actividad_economica" class="form-select">
+        {% if form.instance.actividad_economica %}
+          <option value="{{ form.instance.actividad_economica }}" selected>
+            {{ form.instance.actividad_economica }}
+          </option>
+        {% else %}
+          <option value="" selected>Selecciona una actividad económica</option>
+        {% endif %}
+      </select>
+    </div>
+
+    <!-- Código actividad económica (hidden) -->
+    <input
+      type="hidden"
+      id="id_actividad_economica_codigo"
+      name="actividad_economica_codigo"
+      value="{{ form.instance.actividad_economica_codigo|default:'' }}"
+    >
+
+    <hr class="my-4">
+
+    <!-- =========================
+         UBICACIÓN (empresa) - SELECTS para JS territorial
+         ========================= -->
+    <h5 class="mb-3">Ubicación</h5>
+
+    <div class="mb-3">
+      <label for="id_region" class="form-label">Región</label>
+      <select id="id_region" name="region" class="form-select">
+        {% if form.instance.region %}
+          <option value="{{ form.instance.region }}" selected>{{ form.instance.region }}</option>
+        {% else %}
+          <option value="" selected>Seleccione una región</option>
+        {% endif %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="id_provincia" class="form-label">Provincia</label>
+      <select id="id_provincia" name="provincia" class="form-select">
+        {% if form.instance.provincia %}
+          <option value="{{ form.instance.provincia }}" selected>{{ form.instance.provincia }}</option>
+        {% else %}
+          <option value="" selected>Seleccione una provincia</option>
+        {% endif %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="id_comuna" class="form-label">Comuna</label>
+      <select id="id_comuna" name="comuna" class="form-select">
+        {% if form.instance.comuna %}
+          <option value="{{ form.instance.comuna }}" selected>{{ form.instance.comuna }}</option>
+        {% else %}
+          <option value="" selected>Seleccione una comuna</option>
+        {% endif %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      {{ form.calle_numero.label_tag }}
+      {{ form.calle_numero }}
+    </div>
+
+    <!-- =========================
+         BOTONES
+         ========================= -->
+    <div class="d-flex gap-2 mt-4">
+      <button type="submit" class="btn btn-success flex-fill">Guardar cambios</button>
+      {% if empresa %}
+        <a href="{% url 'usuarios:perfil_empresa' empresa.pk %}" class="btn btn-secondary flex-fill">Cancelar</a>
+      {% else %}
+        <a href="#" class="btn btn-secondary flex-fill disabled">Cancelar</a>
+      {% endif %}
+    </div>
+  </form>
 </div>
-<script src="{% static 'accounts/js/estructura_territorial.js' %}"></script>
+
+<!-- Define rutas ANTES de cargar el JS -->
 <script>
-window.ESTRUCTURA_TERRITORIAL_JSON = '{% static "accounts/data/estructura_territorial.json" %}';
+  window.ESTRUCTURA_TERRITORIAL_JSON = '{% static "accounts/data/estructura_territorial.json" %}';
+  window.ESTRUCTURA_ECONOMICA_JSON   = '{% static "accounts/data/estructura_economica.json" %}';
+</script>
+
+<script src="{% static 'accounts/js/estructura_desplegables_accounts.js' %}"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if (typeof window.setupTerritorialSelects === 'function') {
+      window.setupTerritorialSelects('id_region', 'id_provincia', 'id_comuna');
+    }
+    if (typeof window.setupEstructuraEconomica === 'function') {
+      window.setupEstructuraEconomica();
+    }
+  });
 </script>
 {% endblock %}

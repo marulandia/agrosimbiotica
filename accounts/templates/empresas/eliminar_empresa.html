@@ -4,11 +4,11 @@
 <p>¿Estás seguro de que deseas eliminar esta empresa?</p>
 <ul class="list-group">
     <li class="list-group-item"><b>ID:</b> {{ empresa.id }}</li>
-    <li class="list-group-item"><b>Nombre:</b> {{ empresa.nombre }}</li>
+    <li class="list-group-item"><b>Nombre empresa:</b> {{ empresa.empresa }}</li>
     <li class="list-group-item"><b>Usuario:</b> {{ empresa.user }}</li>
 </ul>
 <form method="post" onsubmit="return confirm('¿Está seguro de que desea eliminar la empresa? Esta acción no se puede deshacer.');">{% csrf_token %}
     <button type="submit" class="btn btn-danger">Eliminar</button>
-    <a href="{% url 'lista_empresas' %}" class="btn btn-secondary">Cancelar</a>
+    <a href="{% url 'usuarios:perfil_empresa' empresa.pk %}" class="btn btn-secondary">Cancelar</a>
 </form>
 {% endblock %}

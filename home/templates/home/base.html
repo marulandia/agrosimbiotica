@@ -25,9 +25,10 @@
                     <a href="/admin/" class="btn btn-outline-secondary">Admin</a>
                 {% endif %}
                 {% if user.is_authenticated %}
-                    <!-- <a href="{% url 'mis_matches' %}" class="btn btn-outline-warning">Mis Matches</a> -->
                     <span class="fw-bold me-2">{{ user.username }}</span>
-                    <a href="{% url 'usuarios:perfil_empresa' %}" class="btn btn-outline-primary">Ir a mi sitio</a>
+                    {% if request.path != '/accounts/usuario/perfil/' %}
+                        <a href="{% url 'usuarios:perfil_usuario' %}" class="btn btn-outline-primary">Ir a mi sitio</a>
+                    {% endif %}
                     <a href="{% url 'usuarios:logout' %}" class="btn btn-outline-danger btn-sm">Cerrar sesión</a>
                 {% else %}
                     <a href="{% url 'usuarios:login' %}" class="btn btn-success">Iniciar sesión</a>
