@@ -1,184 +1,113 @@
 {% extends 'home/base.html' %}
 {% load static %}
+
 {% block content %}
 <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
 
 <div class="container mt-5" style="max-width: 700px;">
   <h2 class="mb-4">Registro de empresa</h2>
-    {% if messages %}
-      {% for message in messages %}
-        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
-      {% endfor %}
-    {% endif %}
-    {% if form.errors %}
-      <div class="alert alert-danger">
-        {{ form.errors }}
-      </div>
-    {% endif %}
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
   <form method="post">
     {% csrf_token %}
-    <!-- Card: Datos de contacto del representante -->
-    <div class="card mb-4">
-      <div class="card-header bg-primary text-white">Datos de contacto del representante</div>
-      <div class="card-body">
-        <div class="form-check mb-3">
-          <input class="form-check-input" type="checkbox" value="1" id="id_contacto_mismo" name="contacto_mismo">
-          <label class="form-check-label" for="id_contacto_mismo">
-            Usar los mismos datos del usuario registrado
-          </label>
-        </div>
-        <div class="mb-3">{{ form.nombre.label_tag }}{{ form.nombre }}</div>
-        <div class="mb-3">{{ form.apellido.label_tag }}{{ form.apellido }}</div>
-        <div class="mb-3">{{ form.correo.label_tag }}{{ form.correo }}</div>
-        <div class="mb-3">
-          <label for="id_telefono">Teléfono de contacto</label>
-          {{ form.telefono }}
-        </div>
-        {{ user_data|json_script:"user-data-json" }}
-        <script>
-          document.addEventListener('DOMContentLoaded', function() {
-            const userData = JSON.parse(document.getElementById('user-data-json').textContent);
-            const check = document.getElementById('id_contacto_mismo');
-            const nombre = document.getElementById('id_nombre');
-            const apellido = document.getElementById('id_apellido');
-            const correo = document.getElementById('id_correo');
-            const telefono = document.getElementById('id_telefono');
-            function setContactoFields(disabled) {
-              if (disabled) {
-                nombre.value = userData.nombre || '';
-                apellido.value = userData.apellido || '';
-                correo.value = userData.correo || '';
-                telefono.value = userData.telefono || '';
-              }
-              nombre.readOnly = disabled;
-              apellido.readOnly = disabled;
-              correo.readOnly = disabled;
-              telefono.readOnly = disabled;
-            }
-            check.addEventListener('change', function() {
-              setContactoFields(this.checked);
-            });
-            // Inicialmente, los campos quedan vacíos y editables
-            setContactoFields(false);
-          });
-        </script>
-      </div>
+    <!-- Campos simples del form Django -->
+    <div class="mb-3">
+      {{ form.nombre.label_tag }}
+      {{ form.nombre }}
+    </div>
+    <div class="mb-3">
+      {{ form.apellido.label_tag }}
+      {{ form.apellido }}
+    </div>
+    <div class="mb-3">
+      {{ form.empresa.label_tag }}
+      {{ form.empresa }}
+    </div>
+    <div class="mb-3">
+      {{ form.correo.label_tag }}
+      {{ form.correo }}
+    </div>
+    <div class="mb-3">
+      {{ form.telefono.label_tag }}
+      {{ form.telefono }}
     </div>
 
-    <!-- Card: Datos económicos y de empresa -->
-    <div class="card mb-4">
-      <div class="card-header bg-success text-white">Datos económicos y de empresa</div>
-      <div class="card-body">
-        <div class="mb-3">{{ form.empresa.label_tag }}{{ form.empresa }}</div>
-
-        <!-- Rol principal -->
-        <div class="mb-3">
-          <label for="id_rol">Rol principal</label>
-          <select id="id_rol" name="rol" class="form-control" required>
-            <option value="">Selecciona un rol</option>
-            <option value="Extractor">Extractor</option>
-            <option value="Productor primario">Productor primario</option>
-            <option value="Proveedor de servicios productivos">Proveedor de servicios productivos</option>
-            <option value="Procesador primario">Procesador primario</option>
-            <option value="Industrial / Transformador">Industrial / Transformador</option>
-            <option value="Packing / Acondicionamiento">Packing / Acondicionamiento</option>
-            <option value="Centro de acopio / Almacenamiento">Centro de acopio / Almacenamiento</option>
-            <option value="Logística y distribución">Logística y distribución</option>
-            <option value="Comercializador / Exportador">Comercializador / Exportador</option>
-            <option value="Usuario final / Cliente institucional">Usuario final / Cliente institucional</option>
-            <option value="Mixto">Mixto</option>
-            <option value="Otro">Otro</option>
-          </select>
-        </div>
-        <!-- Si rol=Mixto, mostrar segunda lista -->
-        <div class="mb-3" id="rol_mixto_wrap" style="display:none;">
-          <label for="id_rol_mixto">Selecciona un segundo rol</label>
-          <select id="id_rol_mixto" name="rol_mixto" class="form-control">
-            <option value="">Selecciona un rol adicional</option>
-            <option value="Extractor">Extractor</option>
-            <option value="Productor primario">Productor primario</option>
-            <option value="Proveedor de servicios productivos">Proveedor de servicios productivos</option>
-            <option value="Procesador primario">Procesador primario</option>
-            <option value="Industrial / Transformador">Industrial / Transformador</option>
-            <option value="Packing / Acondicionamiento">Packing / Acondicionamiento</option>
-            <option value="Centro de acopio / Almacenamiento">Centro de acopio / Almacenamiento</option>
-            <option value="Logística y distribución">Logística y distribución</option>
-            <option value="Comercializador / Exportador">Comercializador / Exportador</option>
-            <option value="Usuario final / Cliente institucional">Usuario final / Cliente institucional</option>
-          </select>
-        </div>
-        <!-- Si rol=Otro, mostrar input texto -->
-        <div class="mb-3" id="rol_otro_wrap" style="display:none;">
-          <label for="id_rol_otro">Especifique otro rol</label>
-          <input type="text" id="id_rol_otro" name="rol_otro" class="form-control">
-        </div>
-
-        <div class="mb-3">
-          <label for="id_macrosector">Macrosector</label>
-          <select id="id_macrosector" name="macrosector" class="form-control" required>
-            <option value="">Selecciona un macrosector</option>
-            <!-- Opciones generadas dinámicamente por JS -->
-          </select>
-        </div>
-        <div class="mb-3">
-          <label for="id_sectorial">Sectorial</label>
-          <select id="id_sectorial" name="sectorial" class="form-control" required>
-            <option value="">Selecciona un sectorial</option>
-            <!-- Opciones generadas dinámicamente por JS -->
-          </select>
-        </div>
-        <div class="mb-3">
-          <label for="id_actividad_economica">Actividad económica</label>
-          <select id="id_actividad_economica" name="actividad_economica" class="form-control" required>
-            <option value="">Selecciona una actividad económica</option>
-            <!-- Opciones generadas dinámicamente por JS -->
-          </select>
-          <input type="hidden" id="id_actividad_economica_codigo" name="actividad_economica_codigo">
-        </div>
-        <div class="mb-3">
-          <label for="id_region">Región</label>
-          <select id="id_region" name="region" class="form-control" required></select>
-        </div>
-        <div class="mb-3">
-          <label for="id_provincia">Provincia</label>
-          <select id="id_provincia" name="provincia" class="form-control" required></select>
-        </div>
-        <div class="mb-3">
-          <label for="id_comuna">Comuna</label>
-          <select id="id_comuna" name="comuna" class="form-control" required></select>
-        </div>
-        <div class="mb-3">{{ form.calle_numero.label_tag }}{{ form.calle_numero }}</div>
-      </div>
+   
+       <!-- Rol principal -->
+    <div class="mb-3">
+      {{ form.rol.label_tag }}
+      {{ form.rol }}
     </div>
-    <button type="submit" class="btn btn-success w-100">Registrar empresa</button>
+    <!-- Rol otro -->
+    <div class="mb-3" id="rol_otro_block" style="display:none;">
+      {{ form.rol_otro.label_tag }}
+      {{ form.rol_otro }}
+    </div>
+
+    <!-- Roles secundarios -->
+    <div class="mb-3" id="rolesSecundariosBlock" style="display:none;">
+      {{ form.roles_secundarios.label_tag }}
+      {{ form.roles_secundarios }}
+    </div>
+   
+   
+    <!-- Macrosector (select dinámico) -->
+    <div class="mb-3">
+      <label for="id_macrosector" class="form-label">Macrosector</label>
+      <select id="id_macrosector" name="macrosector" class="form-select" required></select>
+    </div>
+    <!-- Sectorial (select dinámico) -->
+    <div class="mb-3">
+      <label for="id_sectorial" class="form-label">Sectorial</label>
+      <select id="id_sectorial" name="sectorial" class="form-select" required disabled></select>
+    </div>
+    <!-- Actividad económica (select dinámico) -->
+    <div class="mb-3">
+      <label for="id_actividad_economica" class="form-label">Actividad económica</label>
+      <select id="id_actividad_economica" name="actividad_economica" class="form-select" required disabled></select>
+      <input type="hidden" id="id_actividad_economica_codigo" name="actividad_economica_codigo">
+    </div>
+
+    <!-- Región (select dinámico) -->
+    <div class="mb-3">
+      <label for="id_region" class="form-label">Región</label>
+      <select id="id_region" name="region" class="form-select" required></select>
+    </div>
+    <!-- Provincia (select dinámico) -->
+    <div class="mb-3">
+      <label for="id_provincia" class="form-label">Provincia</label>
+      <select id="id_provincia" name="provincia" class="form-select" required></select>
+    </div>
+    <!-- Comuna (select dinámico) -->
+    <div class="mb-3">
+      <label for="id_comuna" class="form-label">Comuna</label>
+      <select id="id_comuna" name="comuna" class="form-select" required></select>
+    </div>
+
+    <!-- Dirección física -->
+    <div class="mb-3">
+      {{ form.calle_numero.label_tag }}
+      {{ form.calle_numero }}
+    </div>
+
+
+ 
+
+    <button type="submit" class="btn btn-success w-100">
+      Registrar empresa
+    </button>
   </form>
+  <!-- JSON paths para JS -->
+  <script>
+    window.ESTRUCTURA_TERRITORIAL_JSON = "{% static 'data/estructura_territorial.json' %}";
+    window.ESTRUCTURA_ECONOMICA_JSON = "{% static 'data/estructura_economica.json' %}";
+  </script>
+  <script src="{% static 'js/estructura_desplegables_accounts.js' %}"></script>
 </div>
 
-
-<script>
-  window.ESTRUCTURA_TERRITORIAL_JSON = '{% static "data/estructura_territorial.json" %}';
-  window.ESTRUCTURA_ECONOMICA_JSON = '{% static "data/estructura_economica.json" %}';
-
-  // Lógica para mostrar/ocultar campos según el rol
-  function updateRolFields() {
-    var rol = document.getElementById('id_rol').value;
-    var rolMixtoWrap = document.getElementById('rol_mixto_wrap');
-    var rolOtroWrap = document.getElementById('rol_otro_wrap');
-    if (rol === 'Mixto') {
-      rolMixtoWrap.style.display = '';
-      rolOtroWrap.style.display = 'none';
-    } else if (rol === 'Otro') {
-      rolMixtoWrap.style.display = 'none';
-      rolOtroWrap.style.display = '';
-    } else {
-      rolMixtoWrap.style.display = 'none';
-      rolOtroWrap.style.display = 'none';
-    }
-  }
-  document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('id_rol').addEventListener('change', updateRolFields);
-    updateRolFields();
-  });
-</script>
-<script src="{% static 'js/estructura_desplegables_accounts.js' %}"></script>
 {% endblock %}
