@@ -1,65 +1,53 @@
 {% extends 'home/base.html' %}
-{% block content %}
-<h2>Agregar nuevo establecimiento</h2>
-<form method="post">
-    {% csrf_token %}
-    <div class="mb-3">
-        {{ form.nombre_establecimiento.label_tag }}
-        {{ form.nombre_establecimiento }}
-    </div>
-    <div class="mb-3">
-        {{ form.tipo_establecimiento.label_tag }}
-        {{ form.tipo_establecimiento }}
-    </div>
-    <div class="mb-3">
-        {{ form.region.label_tag }}
-        {{ form.region }}
-    </div>
-    <div class="mb-3">
-        {{ form.provincia.label_tag }}
-        {{ form.provincia }}
-    </div>
-    <div class="mb-3">
-        {{ form.comuna.label_tag }}
-        {{ form.comuna }}
-    </div>
-    <div class="mb-3">
-        {{ form.direccion.label_tag }}
-        {{ form.direccion }}
-    </div>
-    <div class="d-flex gap-2 mt-3">
-        <button type="submit" class="btn btn-success flex-fill">Guardar</button>
-        {% if empresa_id %}
-            <a href="{% url 'usuarios:perfil_empresa' empresa_id %}" class="btn btn-secondary flex-fill">Cancelar</a>
-        {% else %}
-            <a href="#" class="btn btn-secondary flex-fill disabled">Cancelar</a>
-        {% endif %}
-        <button type="button" class="btn btn-info flex-fill" onclick="cargarDatosEmpresa()">Cargar datos de la empresa</button>
-    </div>
-</form>
 {% load static %}
-<script src="{% static 'accounts/js/estructura_desplegables_accounts.js' %}"></script>
-<script>
-window.ESTRUCTURA_TERRITORIAL_JSON = '{% static "accounts/data/estructura_territorial.json" %}';
-window.ESTRUCTURA_ECONOMICA_JSON = '{% static "accounts/data/estructura_economica.json" %}';
+{% block content %}
+<div class="container mt-4">
+    <h2>Agregar nuevo establecimiento</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="id_nombre_establecimiento" class="form-label">Nombre establecimiento:</label>
+            {{ form.nombre_establecimiento }}
+        </div>
+        <div class="mb-3">
+            <label for="id_tipo_establecimiento" class="form-label">Tipo establecimiento:</label>
+            {{ form.tipo_establecimiento }}
+        </div>
+        <div class="mb-3">
+            <label for="id_region" class="form-label">Región:</label>
+            {{ form.region }}
+        </div>
+        <div class="mb-3">
+            <label for="id_provincia" class="form-label">Provincia:</label>
+            {{ form.provincia }}
+        </div>
+        <div class="mb-3">
+            <label for="id_comuna" class="form-label">Comuna:</label>
+            {{ form.comuna }}
+        </div>
+        <div class="mb-3">
+            <label for="id_direccion" class="form-label">Dirección:</label>
+            {{ form.direccion }}
+        </div>
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-success flex-fill">Guardar</button>
+            {% if empresa_id %}
+                <a href="{% url 'usuarios:perfil_empresa' empresa_id %}" class="btn btn-secondary flex-fill">Cancelar</a>
+            {% else %}
+                <a href="#" class="btn btn-secondary flex-fill disabled">Cancelar</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
 
-function cargarDatosEmpresa() {
-    document.getElementById('id_nombre_establecimiento').value = '{{ empresa.empresa|escapejs }}';
-    document.getElementById('id_tipo_establecimiento').value = 'Casa Matriz';
-    document.getElementById('id_region').value = '{{ empresa.region|escapejs }}';
-    document.getElementById('id_provincia').value = '{{ empresa.provincia|escapejs }}';
-    document.getElementById('id_comuna').value = '{{ empresa.comuna|escapejs }}';
-    document.getElementById('id_direccion').value = '{{ empresa.calle_numero|escapejs }}';
-}
+<script src="{% static 'js/estructura_desplegables_accounts.js' %}"></script>
+<script>
+window.ESTRUCTURA_TERRITORIAL_JSON = '{% static "data/estructura_territorial.json" %}';
 
 document.addEventListener('DOMContentLoaded', function() {
     // Inicializar selects dependientes de región, provincia, comuna
     if (typeof window.setupTerritorialSelects === 'function') {
         window.setupTerritorialSelects('id_region', 'id_provincia', 'id_comuna');
-    }
-    // Inicializar estructura económica si corresponde
-    if (typeof window.setupEstructuraEconomica === 'function') {
-        window.setupEstructuraEconomica();
     }
 });
 </script>

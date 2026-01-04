@@ -79,13 +79,23 @@ class EmpresaProfile(models.Model):
         return self.empresa
 
 class Establecimiento(models.Model):
+    TIPO_ESTABLECIMIENTO_CHOICES = [
+        ("casa_matriz", "Casa Matriz"),
+        ("planta_produccion", "Planta de producción"),
+        ("planta_procesamiento", "Planta de procesamiento primario"),
+        ("bodega", "Bodega"),
+        ("centro_distribucion", "Centro de distribución"),
+        ("oficina_comercial", "Oficina comercial"),
+        ("punto_venta", "Punto de venta"),
+        ("otro", "Otro"),
+    ]
     empresa = models.ForeignKey(EmpresaProfile, on_delete=models.CASCADE, related_name='establecimientos')
     nombre_establecimiento = models.CharField(max_length=200)
     direccion = models.CharField(max_length=255)
     comuna = models.CharField(max_length=100, blank=True)
     region = models.CharField(max_length=100, blank=True)
     provincia = models.CharField(max_length=100, blank=True)
-    tipo_establecimiento = models.CharField(max_length=100, blank=True)
+    tipo_establecimiento = models.CharField(max_length=100, choices=TIPO_ESTABLECIMIENTO_CHOICES, blank=True)
     fecha_creacion = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

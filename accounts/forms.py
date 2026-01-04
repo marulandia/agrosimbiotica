@@ -163,9 +163,17 @@ class EstablecimientoForm(forms.ModelForm):
 		model = Establecimiento
 		fields = [
 			'nombre_establecimiento',
-			'direccion',
-			'comuna',
+			'tipo_establecimiento',
 			'region',
 			'provincia',
-			'tipo_establecimiento',
+			'comuna',
+			'direccion',
 		]
+		widgets = {
+			'nombre_establecimiento': forms.TextInput(attrs={'class': 'form-control'}),
+			'tipo_establecimiento': forms.Select(attrs={'class': 'form-control'}),
+			'region': forms.Select(attrs={'class': 'form-control'}),
+			'provincia': forms.Select(attrs={'class': 'form-control'}),
+			'comuna': forms.Select(attrs={'class': 'form-control'}),
+			'direccion': forms.TextInput(attrs={'class': 'form-control'}),
+		}

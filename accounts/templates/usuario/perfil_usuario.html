@@ -305,5 +305,32 @@
     </div>
   </div>
 
+  <!-- =========================
+       MIS ESTABLECIMIENTOS
+       ========================= -->
+  <div class="card mb-4">
+    <div class="card-header bg-info text-white">Mis Establecimientos</div>
+    <div class="card-body">
+      {% if establecimientos and establecimientos|length > 0 %}
+        <ul class="list-group">
+          {% for est in establecimientos %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <strong>{{ est.nombre_establecimiento }}</strong>
+                <span class="badge bg-secondary ms-2">{{ est.empresa.empresa }}</span>
+                {% if est.tipo_establecimiento %}<span class="badge bg-info ms-2">{{ est.get_tipo_establecimiento_display }}</span>{% endif %}
+                <br>
+                <small class="text-muted">{{ est.comuna }}{% if est.provincia %}, {{ est.provincia }}{% endif %}</small>
+              </div>
+              <a class="btn btn-sm btn-success" href="{% url 'usuarios:detalle_establecimiento' est.id %}">Ir</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted mb-0">No tienes establecimientos registrados.</p>
+      {% endif %}
+    </div>
+  </div>
+
 </div>
 {% endblock %}

@@ -40,7 +40,7 @@ def lista_establecimientos(request):
 @login_required
 def detalle_establecimiento(request, establecimiento_id):
     establecimiento = get_object_or_404(Establecimiento, id=establecimiento_id, empresa__user=request.user)
-    return render(request, 'establecimientos/detalle_establecimiento.html', {'establecimiento': establecimiento})
+    return render(request, 'establecimientos/perfil_establecimiento.html', {'establecimiento': establecimiento})
 
 
 
@@ -55,7 +55,8 @@ def crear_establecimiento(request):
             establecimiento = form.save(commit=False)
             establecimiento.empresa = empresa
             establecimiento.save()
-            return redirect('usuarios:lista_establecimientos')
+            messages.success(request, f'Establecimiento "{establecimiento.nombre_establecimiento}" creado exitosamente.')
+            return redirect('usuarios:perfil_usuario')
     else:
         form = EstablecimientoForm()
     return render(request, 'establecimientos/crear_establecimiento.html', {'form': form, 'empresa_id': empresa.pk, 'empresa': empresa})
@@ -71,7 +72,8 @@ def editar_establecimiento(request, establecimiento_id):
         form = EstablecimientoForm(request.POST, instance=establecimiento)
         if form.is_valid():
             form.save()
-            return redirect('usuarios:lista_establecimientos')
+            messages.success(request, f'Establecimiento "{establecimiento.nombre_establecimiento}" actualizado exitosamente.')
+            return redirect('usuarios:perfil_usuario')
     else:
         form = EstablecimientoForm(instance=establecimiento)
     return render(request, 'establecimientos/editar_establecimiento.html', {'form': form, 'establecimiento': establecimiento})
@@ -84,8 +86,10 @@ def editar_establecimiento(request, establecimiento_id):
 def eliminar_establecimiento(request, establecimiento_id):
     establecimiento = get_object_or_404(Establecimiento, id=establecimiento_id, empresa__user=request.user)
     if request.method == 'POST':
+        nombre = establecimiento.nombre_establecimiento
         establecimiento.delete()
-        return redirect('usuarios:lista_establecimientos')
+        messages.success(request, f'Establecimiento "{nombre}" eliminado exitosamente.')
+        return redirect('usuarios:perfil_usuario')
     return render(request, 'establecimientos/eliminar_establecimiento.html', {'establecimiento': establecimiento})
 
 
@@ -287,7 +291,9 @@ from django.contrib.auth import update_session_auth_hash
 def perfil_usuario(request):
     # Listar todas las empresas asociadas a este usuario
     empresas = EmpresaProfile.objects.filter(user=request.user)
-    return render(request, 'usuario/perfil_usuario.html', {'user': request.user, 'empresas': empresas})
+    # Obtener todos los establecimientos de las empresas del usuario
+    establecimientos = Establecimiento.objects.filter(empresa__user=request.user).select_related('empresa')
+    return render(request, 'usuario/perfil_usuario.html', {'user': request.user, 'empresas': empresas, 'establecimientos': establecimientos})
 
 # Editar usuario
 @login_required
