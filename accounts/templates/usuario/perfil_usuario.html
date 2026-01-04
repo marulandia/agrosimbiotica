@@ -1,69 +1,309 @@
 {% extends 'home/base.html' %}
+{% load static %}
+
 {% block title %}Perfil de Usuario{% endblock %}
+
 {% block content %}
-<div class="container mt-5" style="max-width: 600px;">
-        {% if messages %}
-            {% for message in messages %}
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    {{ message }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            {% endfor %}
+<div class="container mt-5" style="max-width: 760px;">
+
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% if form.errors %}
+    <div class="alert alert-danger">
+      {{ form.errors }}
+    </div>
+  {% endif %}
+
+  <h2 class="mb-4">Perfil de Usuario</h2>
+
+  <!-- =========================
+       CARD PERFIL
+       ========================= -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h4 class="card-title mb-2">{{ user.get_full_name|default:user.username }}</h4>
+      <p class="mb-1"><strong>Usuario:</strong> {{ user.username }}</p>
+      <p class="mb-3"><strong>Email:</strong> {{ user.email }}</p>
+
+      <div class="d-flex gap-2 flex-wrap align-items-center">
+        {% if not user.empresa_profile %}
+          <button id="btnMostrarEmpresa" type="button" class="btn btn-success">
+            <i class="bi bi-building-add"></i> Crear empresa
+          </button>
         {% endif %}
-        <h2 class="mb-4">Perfil de Usuario</h2>
-        <div class="card mb-4">
-                <div class="card-body">
-                        <h4 class="card-title">{{ user.get_full_name }}</h4>
-                        <p><strong>Usuario:</strong> {{ user.username }}</p>
-                        <p><strong>Email:</strong> {{ user.email }}</p>
-                        {% if user.nombre %}<p><strong>Nombre:</strong> {{ user.nombre }}</p>{% endif %}
-                        {% if user.apellido %}<p><strong>Apellido:</strong> {{ user.apellido }}</p>{% endif %}
-                        {% if user.region %}<p><strong>Región:</strong> {{ user.region }}</p>{% endif %}
-                        {% if user.provincia %}<p><strong>Provincia:</strong> {{ user.provincia }}</p>{% endif %}
-                        {% if user.comuna %}<p><strong>Comuna:</strong> {{ user.comuna }}</p>{% endif %}
-                        {% if user.calle_numero %}<p><strong>Dirección:</strong> {{ user.calle_numero }}</p>{% endif %}
-                        <div class="mt-3 d-flex gap-2">
-                                {% if not user.empresa_profile %}
-                                        <a href="{% url 'usuarios:crear_empresa' %}" class="btn btn-success">
-                                                <i class="bi bi-building-add"></i> Crear empresa
-                                        </a>
-                                {% endif %}
-                                        <a href="{% url 'usuarios:editar_usuario' user.pk %}" class="btn btn-primary">
-                                                <i class="bi bi-pencil-square"></i> Editar información
-                                        </a>
-                                        <a href="{% url 'usuarios:eliminar_usuario' user.pk %}" class="btn btn-danger">
-                                                <i class="bi bi-trash"></i> Eliminar usuario
-                                        </a>
-                                        <a href="{% url 'usuarios:cambiar_password' %}" class="btn btn-outline-secondary">
-                                                <i class="bi bi-key"></i> Cambiar contraseña
-                                        </a>
-                        </div>
-                </div>
+
+        <a href="{% url 'usuarios:editar_usuario' user.pk %}" class="btn btn-primary">
+          <i class="bi bi-pencil-square"></i> Editar información
+        </a>
+
+        <a href="{% url 'usuarios:eliminar_usuario' user.pk %}" class="btn btn-danger">
+          <i class="bi bi-trash"></i> Eliminar usuario
+        </a>
+
+        <a href="{% url 'usuarios:cambiar_password' %}" class="btn btn-outline-secondary">
+          <i class="bi bi-key"></i> Cambiar contraseña
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       FORM EMPRESA (SOLO SI NO EXISTE)
+       ========================= -->
+  {% if not user.empresa_profile %}
+    <form method="post" action="{% url 'usuarios:crear_empresa' %}" id="form-empresa-reusable" novalidate>
+      {% csrf_token %}
+
+      <!-- select oculto requerido por el JS existente -->
+      <select id="tipo_usuario" name="tipo_usuario" style="display:none;">
+        <option value="natural" selected>Natural</option>
+        <option value="juridica">Jurídica</option>
+      </select>
+
+      <div id="empresaCard" class="card mb-4" style="display:none;">
+        <div class="card-header bg-success text-white">
+          Registro de Empresa
         </div>
 
-        <!-- Sección Mis Empresas -->
-        <div class="card mb-4">
-            <div class="card-header bg-info text-white">Mis Empresas</div>
-            <div class="card-body">
-                {% if empresas and empresas|length > 0 %}
-                    <ul class="list-group">
-                        {% for empresa in empresas %}
-                            <li class="list-group-item d-flex justify-content-between align-items-center">
-                                <span>
-                                    <strong>{{ empresa.empresa }}</strong>
-                                    {% if empresa.macrosector %}<span class="badge bg-secondary ms-2">{{ empresa.macrosector }}</span>{% endif %}
-                                    {% if empresa.rol %}<span class="badge bg-success ms-2">{{ empresa.rol }}</span>{% endif %}
-                                </span>
-                                <span>
-                                    <a href="{% url 'usuarios:perfil_empresa' empresa.pk %}" class="btn btn-sm btn-success">IR</a>
-                                </span>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                {% else %}
-                    <p class="text-muted">No tienes empresas registradas.</p>
-                {% endif %}
+        <div class="card-body">
+
+          <!-- (opcional) errores del form si el backend los manda -->
+          {% if form and form.errors %}
+            <div class="alert alert-danger">
+              {{ form.errors }}
             </div>
+          {% endif %}
+
+          <!-- Razón social / nombre comercial -->
+          <div class="mb-3">
+            <label for="id_empresa" class="form-label">Razón social o nombre comercial <span class="text-danger">*</span></label>
+            <input type="text" id="id_empresa" name="empresa" class="form-control" required>
+          </div>
+
+          <!-- Datos del representante/contacto (usuario) -->
+          <div class="row g-2">
+            <div class="col-md-6 mb-3">
+              <label for="id_nombre" class="form-label">Nombre representante <span class="text-danger">*</span></label>
+              <input type="text" id="id_nombre" name="nombre" class="form-control" value="{{ user.first_name }}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="id_apellido" class="form-label">Apellido representante <span class="text-danger">*</span></label>
+              <input type="text" id="id_apellido" name="apellido" class="form-control" value="{{ user.last_name }}" required>
+            </div>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-md-6 mb-3">
+              <label for="id_correo" class="form-label">Correo <span class="text-danger">*</span></label>
+              <input type="email" id="id_correo" name="correo" class="form-control" value="{{ user.email }}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="id_telefono" class="form-label">Teléfono</label>
+              <input type="text" id="id_telefono" name="telefono" class="form-control">
+            </div>
+          </div>
+
+          <!-- ROL (arriba de estructura económica) -->
+          <div class="mb-3">
+            <label for="id_rol" class="form-label">Rol principal <span class="text-danger">*</span></label>
+            <select id="id_rol" name="rol" class="form-control" required>
+              <option value="" selected disabled>Selecciona un rol principal</option>
+              <option value="extraccion_primaria">Extracción primaria</option>
+              <option value="productor">Productor</option>
+              <option value="packing">Packing</option>
+              <option value="industrial_transformador">Industrial o Transformador</option>
+              <option value="acopio_almacenamiento">Acopio o almacenamiento</option>
+              <option value="logistica">Logística</option>
+              <option value="distribuidor">Distribuidor</option>
+              <option value="comercializador">Comercializador</option>
+              <option value="usuario_consumidor_final">Usuario o consumidor final</option>
+              <option value="gestor_residuos">Gestor de residuos</option>
+              <option value="otro">Otro</option>
+              <option value="mixto">Mixto</option>
+            </select>
+          </div>
+
+          <!-- Rol otro -->
+          <div class="mb-3" id="rol_otro_block" style="display:none;">
+            <label for="id_rol_otro" class="form-label">Especificar si rol es “Otro”</label>
+            <input type="text" id="id_rol_otro" name="rol_otro" class="form-control">
+          </div>
+
+          <!-- Roles secundarios (solo si rol = mixto). El JS existente controla display -->
+          <div class="mb-3" id="rolesSecundariosBlock" style="display:none;">
+            <label class="form-label">Roles secundarios (si aplica)</label>
+            <div class="form-control" style="height:auto;">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="roles_secundarios" id="id_roles_secundarios_0" value="extraccion_primaria">
+                <label class="form-check-label" for="id_roles_secundarios_0">Extracción primaria</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="roles_secundarios" id="id_roles_secundarios_1" value="productor">
+                <label class="form-check-label" for="id_roles_secundarios_1">Productor</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="roles_secundarios" id="id_roles_secundarios_2" value="packing">
+                <label class="form-check-label" for="id_roles_secundarios_2">Packing</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="roles_secundarios" id="id_roles_secundarios_3" value="industrial_transformador">
+                <label class="form-check-label" for="id_roles_secundarios_3">Industrial o Transformador</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="roles_secundarios" id="id_roles_secundarios_4" value="acopio_almacenamiento">
+                <label class="form-check-label" for="id_roles_secundarios_4">Acopio o almacenamiento</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="roles_secundarios" id="id_roles_secundarios_5" value="logistica">
+                <label class="form-check-label" for="id_roles_secundarios_5">Logística</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="roles_secundarios" id="id_roles_secundarios_6" value="distribuidor">
+                <label class="form-check-label" for="id_roles_secundarios_6">Distribuidor</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="roles_secundarios" id="id_roles_secundarios_7" value="comercializador">
+                <label class="form-check-label" for="id_roles_secundarios_7">Comercializador</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="roles_secundarios" id="id_roles_secundarios_8" value="usuario_consumidor_final">
+                <label class="form-check-label" for="id_roles_secundarios_8">Usuario o consumidor final</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="roles_secundarios" id="id_roles_secundarios_9" value="gestor_residuos">
+                <label class="form-check-label" for="id_roles_secundarios_9">Gestor de residuos</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="roles_secundarios" id="id_roles_secundarios_10" value="otro">
+                <label class="form-check-label" for="id_roles_secundarios_10">Otro</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="roles_secundarios" id="id_roles_secundarios_11" value="mixto">
+                <label class="form-check-label" for="id_roles_secundarios_11">Mixto</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- =========================
+               ESTRUCTURA ECONÓMICA (JS la llena)
+               ========================= -->
+          <!-- =========================
+               ESTRUCTURA ECONÓMICA (JS la llena)
+               ========================= -->
+          <div class="mb-3">
+            <label for="id_macrosector" class="form-label">Macrosector <span class="text-danger">*</span></label>
+            <select id="id_macrosector" name="macrosector" class="form-control" required>
+              <option value="" selected disabled>Selecciona un macrosector</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="id_sectorial" class="form-label">Sectorial <span class="text-danger">*</span></label>
+            <select id="id_sectorial" name="sectorial" class="form-control" required disabled>
+              <option value="" selected disabled>Selecciona un sectorial</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="id_actividad_economica" class="form-label">Actividad económica <span class="text-danger">*</span></label>
+            <select id="id_actividad_economica" name="actividad_economica" class="form-control" required disabled>
+              <option value="" selected disabled>Selecciona una actividad</option>
+            </select>
+            <input type="hidden" id="id_actividad_economica_codigo" name="actividad_economica_codigo">
+          </div>
+
+          <!-- =========================
+               TERRITORIO EMPRESA (JS lo llena)
+               ========================= -->
+          <div class="row g-2">
+            <div class="col-md-4 mb-3">
+              <label for="id_region" class="form-label">Región <span class="text-danger">*</span></label>
+              <select id="id_region" name="region" class="form-control" required></select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label for="id_provincia" class="form-label">Provincia <span class="text-danger">*</span></label>
+              <select id="id_provincia" name="provincia" class="form-control" required></select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label for="id_comuna" class="form-label">Comuna <span class="text-danger">*</span></label>
+              <select id="id_comuna" name="comuna" class="form-control" required></select>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="id_calle_numero" class="form-label">Dirección (calle y n°) <span class="text-danger">*</span></label>
+            <input type="text" id="id_calle_numero" name="calle_numero" class="form-control" required>
+          </div>
+
+          <!-- BOTÓN AL FINAL -->
+          <div class="d-grid mt-3">
+            <button type="submit" class="btn btn-success">
+              Guardar empresa
+            </button>
+          </div>
+
         </div>
+      </div>
+    </form>
+
+    <!-- Botón “Crear empresa” -> muestra card usando MISMO flujo del JS existente -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const btn = document.getElementById('btnMostrarEmpresa');
+        if (!btn) return;
+
+        btn.addEventListener('click', function () {
+          const tipoUsuario = document.getElementById('tipo_usuario');
+          if (tipoUsuario) {
+            tipoUsuario.value = 'juridica';
+            tipoUsuario.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        });
+      });
+    </script>
+
+    <!-- JSON + JS existente (no crear JS nuevo) -->
+    <script>
+      window.ESTRUCTURA_TERRITORIAL_JSON = "{% static 'data/estructura_territorial.json' %}";
+      window.ESTRUCTURA_ECONOMICA_JSON = "{% static 'data/estructura_economica.json' %}";
+    </script>
+    <script src="{% static 'js/estructura_desplegables_accounts.js' %}"></script>
+  {% endif %}
+
+  <!-- =========================
+       MIS EMPRESAS (DRY, no duplicados)
+       ========================= -->
+  <div class="card mb-4">
+    <div class="card-header bg-info text-white">Mis Empresas</div>
+    <div class="card-body">
+      {% if empresas and empresas|length > 0 %}
+        <ul class="list-group">
+          {% for empresa in empresas %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <strong>{{ empresa.empresa }}</strong>
+                {% if empresa.rol %}<span class="badge bg-success ms-2">{{ empresa.rol }}</span>{% endif %}
+                {% if empresa.macrosector %}<span class="badge bg-secondary ms-2">{{ empresa.macrosector }}</span>{% endif %}
+              </div>
+              <a class="btn btn-sm btn-success" href="{% url 'usuarios:perfil_empresa' empresa.pk %}">Ir</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted mb-0">No tienes empresas registradas.</p>
+      {% endif %}
+    </div>
+  </div>
+
 </div>
 {% endblock %}

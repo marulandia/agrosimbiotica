@@ -13,6 +13,17 @@
     {% endfor %}
   {% endif %}
 
+  {% if form.errors %}
+    <div class="alert alert-danger">
+      <strong>Errores en el formulario:</strong>
+      <ul>
+        {% for field, errors in form.errors.items %}
+          <li><strong>{{ field }}:</strong> {{ errors|join:", " }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
   <form method="post">
     {% csrf_token %}
     <!-- Campos simples del form Django -->
@@ -56,37 +67,42 @@
     </div>
    
    
-    <!-- Macrosector (select dinámico) -->
+    <!-- Macrosector (select dinámico UI) -->
     <div class="mb-3">
-      <label for="id_macrosector" class="form-label">Macrosector</label>
-      <select id="id_macrosector" name="macrosector" class="form-select" required></select>
+      <label for="ui_macrosector" class="form-label">Macrosector</label>
+      <select id="ui_macrosector" class="form-select" required></select>
+      {{ form.macrosector }}
     </div>
-    <!-- Sectorial (select dinámico) -->
+    <!-- Sectorial (select dinámico UI) -->
     <div class="mb-3">
-      <label for="id_sectorial" class="form-label">Sectorial</label>
-      <select id="id_sectorial" name="sectorial" class="form-select" required disabled></select>
+      <label for="ui_sectorial" class="form-label">Sectorial</label>
+      <select id="ui_sectorial" class="form-select" required disabled></select>
+      {{ form.sectorial }}
     </div>
-    <!-- Actividad económica (select dinámico) -->
+    <!-- Actividad económica (select dinámico UI) -->
     <div class="mb-3">
-      <label for="id_actividad_economica" class="form-label">Actividad económica</label>
-      <select id="id_actividad_economica" name="actividad_economica" class="form-select" required disabled></select>
-      <input type="hidden" id="id_actividad_economica_codigo" name="actividad_economica_codigo">
+      <label for="ui_actividad_economica" class="form-label">Actividad económica</label>
+      <select id="ui_actividad_economica" class="form-select" required disabled></select>
+      {{ form.actividad_economica }}
+      {{ form.actividad_economica_codigo }}
     </div>
-
-    <!-- Región (select dinámico) -->
+    <!-- Región (select dinámico UI) -->
     <div class="mb-3">
-      <label for="id_region" class="form-label">Región</label>
-      <select id="id_region" name="region" class="form-select" required></select>
+      <label for="ui_region" class="form-label">Región</label>
+      <select id="ui_region" class="form-select" required></select>
+      {{ form.region }}
     </div>
-    <!-- Provincia (select dinámico) -->
+    <!-- Provincia (select dinámico UI) -->
     <div class="mb-3">
-      <label for="id_provincia" class="form-label">Provincia</label>
-      <select id="id_provincia" name="provincia" class="form-select" required></select>
+      <label for="ui_provincia" class="form-label">Provincia</label>
+      <select id="ui_provincia" class="form-select" required></select>
+      {{ form.provincia }}
     </div>
-    <!-- Comuna (select dinámico) -->
+    <!-- Comuna (select dinámico UI) -->
     <div class="mb-3">
-      <label for="id_comuna" class="form-label">Comuna</label>
-      <select id="id_comuna" name="comuna" class="form-select" required></select>
+      <label for="ui_comuna" class="form-label">Comuna</label>
+      <select id="ui_comuna" class="form-select" required></select>
+      {{ form.comuna }}
     </div>
 
     <!-- Dirección física -->
@@ -108,6 +124,117 @@
     window.ESTRUCTURA_ECONOMICA_JSON = "{% static 'data/estructura_economica.json' %}";
   </script>
   <script src="{% static 'js/estructura_desplegables_accounts.js' %}"></script>
+  <!-- Sincroniza selects dinámicos con los campos del form Django antes de enviar -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const sync = [
+        ['ui_macrosector', 'id_macrosector'],
+        ['ui_sectorial', 'id_sectorial'],
+        ['ui_actividad_economica', 'id_actividad_economica'],
+        ['ui_region', 'id_region'],
+        ['ui_provincia', 'id_provincia'],
+        ['ui_comuna', 'id_comuna']
+      ];
+      sync.forEach(([ui, hidden]) => {
+        const uiEl = document.getElementById(ui);
+        const hidEl = document.getElementById(hidden);
+        if (uiEl && hidEl) {
+          uiEl.addEventListener('change', () => {
+            hidEl.value = uiEl.value;
+          });
+        }
+      });
+      // Al enviar el form, asegúrate de copiar los valores actuales
+      const form = document.querySelector('form');
+      if (form) {
+        form.addEventListener('submit', function() {
+          sync.forEach(([ui, hidden]) => {
+            const uiEl = document.getElementById(ui);
+            const hidEl = document.getElementById(hidden);
+            if (uiEl && hidEl) {
+              hidEl.value = uiEl.value;
+            }
+          });
+        });
+      }
+    });
+  </script>
+  <!-- Script mejorado para selects económicos -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      async function fetchEstructuraEconomica() {
+        try {
+          const resp = await fetch(window.ESTRUCTURA_ECONOMICA_JSON);
+          if (!resp.ok) throw new Error('No se pudo cargar el JSON');
+          return await resp.json();
+        } catch (e) {
+          console.error('Error cargando estructura económica:', e);
+          return null;
+        }
+      }
+
+      function sortByLabel(arr) {
+        return arr.slice().sort((a, b) => a.label.localeCompare(b.label, 'es', {sensitivity:'base'}));
+      }
+
+      const macrosectorSelect = document.getElementById('ui_macrosector');
+      const sectorialSelect = document.getElementById('ui_sectorial');
+      const actividadSelect = document.getElementById('ui_actividad_economica');
+      const actividadCodigoHidden = document.getElementById('id_actividad_economica_codigo');
+
+      fetchEstructuraEconomica().then(data => {
+        if (!data || !Array.isArray(data.macrosectors)) return;
+        // Macrosector
+        macrosectorSelect.innerHTML = '<option value="" disabled selected>Selecciona un macrosector</option>';
+        sortByLabel(data.macrosectors).forEach(macro => {
+          const opt = document.createElement('option');
+          opt.value = macro.value;
+          opt.textContent = macro.label;
+          macrosectorSelect.appendChild(opt);
+        });
+
+        macrosectorSelect.addEventListener('change', function() {
+          const macro = data.macrosectors.find(m => m.value === this.value);
+          sectorialSelect.innerHTML = '<option value="" disabled selected>Selecciona un sectorial</option>';
+          actividadSelect.innerHTML = '<option value="" disabled selected>Selecciona una actividad económica</option>';
+          actividadSelect.disabled = true;
+          if (!macro || !Array.isArray(macro.sectoriales)) return;
+          sortByLabel(macro.sectoriales).forEach(sec => {
+            const opt = document.createElement('option');
+            opt.value = sec.value;
+            opt.textContent = sec.label;
+            sectorialSelect.appendChild(opt);
+          });
+          sectorialSelect.disabled = false;
+        });
+
+        sectorialSelect.addEventListener('change', function() {
+          const macro = data.macrosectors.find(m => m.value === macrosectorSelect.value);
+          const sec = macro && macro.sectoriales ? macro.sectoriales.find(s => s.value === this.value) : null;
+          actividadSelect.innerHTML = '<option value="" disabled selected>Selecciona una actividad económica</option>';
+          if (!sec || !Array.isArray(sec.actividades)) {
+            actividadSelect.disabled = true;
+            return;
+          }
+          sec.actividades.sort((a, b) => a.name.localeCompare(b.name, 'es', {sensitivity:'base'})).forEach(act => {
+            const opt = document.createElement('option');
+            opt.value = act.name;
+            opt.textContent = `${act.name} [${act.code}]`;
+            opt.dataset.code = act.code;
+            actividadSelect.appendChild(opt);
+          });
+          actividadSelect.disabled = false;
+        });
+
+        actividadSelect.addEventListener('change', function() {
+          const selected = actividadSelect.selectedOptions[0];
+          if (actividadCodigoHidden) {
+            actividadCodigoHidden.value = selected ? selected.dataset.code : '';
+          }
+        });
+      });
+    });
+  </script>
 </div>
 
 {% endblock %}

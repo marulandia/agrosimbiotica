@@ -1,7 +1,14 @@
-from django.contrib.auth.decorators import login_required
-from django.shortcuts import render, get_object_or_404
+from django.contrib.auth.decorators import login_required, permission_required, user_passes_test
+from django.shortcuts import render, get_object_or_404, redirect
 from accounts.models import Establecimiento
+
+from django.contrib import messages
+from django.utils import timezone
+from accounts.models import Establecimiento
+from .models import Dimension, Pregunta, OpcionPregunta, Cuestionario, Respuesta, ResultadoDimension
+from .forms import CuestionarioForm, RespuestaForm, DimensionForm
 from .models import Cuestionario
+
 
 # Vista de histórico de diagnósticos por establecimiento
 @login_required
@@ -20,13 +27,7 @@ def historial_establecimiento(request):
 	}
 	return render(request, 'diagnostico/historico.html', context)
 
-from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth.decorators import login_required, permission_required, user_passes_test
-from django.contrib import messages
-from django.utils import timezone
-from accounts.models import Establecimiento
-from .models import Dimension, Pregunta, OpcionPregunta, Cuestionario, Respuesta, ResultadoDimension
-from .forms import CuestionarioForm, RespuestaForm, DimensionForm
+
 
 # 1. diagnostico (landing del módulo)
 def diagnostico(request):
@@ -35,17 +36,33 @@ def diagnostico(request):
 # 2. iniciar_diagnostico
 @login_required
 def iniciar_diagnostico(request):
+	from accounts.models import EmpresaProfile
+	empresa = EmpresaProfile.objects.filter(user=request.user).first()
+	if not empresa or not Establecimiento.objects.filter(empresa=empresa).exists():
+		# Redirigir a registro de persona jurídica si no tiene empresa ni establecimiento
+		return redirect('usuarios:crear_usuario')
+	establecimientos = Establecimiento.objects.filter(empresa=empresa)
+	mensaje_error = None
 	if request.method == 'POST':
 		form = CuestionarioForm(request.POST)
-		if form.is_valid():
+		establecimiento_id = request.POST.get('establecimiento_id')
+		est_obj = establecimientos.filter(id=establecimiento_id).first() if establecimiento_id else None
+		if form.is_valid() and est_obj:
 			cuestionario = form.save(commit=False)
-			cuestionario.usuario = request.user
+			cuestionario.establecimiento = est_obj
 			cuestionario.fecha_inicio = timezone.now()
 			cuestionario.save()
 			return redirect('diagnostico:responder_pregunta', cuestionario_id=cuestionario.id, pregunta_id=Pregunta.objects.order_by('dimension__id', 'id').first().id)
+		elif not est_obj:
+			mensaje_error = "Debes seleccionar un establecimiento válido para el diagnóstico."
 	else:
 		form = CuestionarioForm()
-	return render(request, 'diagnostico/iniciar_diagnostico.html', {'form': form})
+	return render(request, 'diagnostico/iniciar_diagnostico.html', {
+		'form': form,
+		'establecimientos': establecimientos,
+		'mensaje': mensaje_error,
+		'mostrar_registro': False
+	})
 
 # 3. responder_pregunta (flujo por pregunta, obligatorio)
 @login_required

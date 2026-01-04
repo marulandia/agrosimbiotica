@@ -21,8 +21,8 @@ class EmpresaProfile(models.Model):
     sector_productivo = models.CharField(
         max_length=100,
         choices=SECTOR_PRODUCTIVO_CHOICES,
-            default="agricola",
-            blank=False, null=False,
+        default="agricola",
+        blank=False, null=False,
         verbose_name="Sector productivo"
     )
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='empresa_profiles')
@@ -35,23 +35,24 @@ class EmpresaProfile(models.Model):
     empresa_contacto_email = models.EmailField(blank=True, null=True, verbose_name="Email de contacto empresa")
     empresa_contacto_telefono = models.CharField(max_length=50, blank=True, null=True, verbose_name="Teléfono de contacto empresa")
     empresa = models.CharField(max_length=200)  # razón social o nombre comercial
+    ROL_CHOICES = [
+        ("extraccion_primaria", "Extracción primaria"),
+        ("productor", "Productor"),
+        ("packing", "Packing"),
+        ("industrial_transformador", "Industrial o Transformador"),
+        ("acopio_almacenamiento", "Acopio o almacenamiento"),
+        ("logistica", "Logística"),
+        ("distribuidor", "Distribuidor"),
+        ("comercializador", "Comercializador"),
+        ("usuario_consumidor_final", "Usuario o consumidor final"),
+        ("gestor_residuos", "Gestor de residuos"),
+        ("otro", "Otro"),
+        ("mixto", "Mixto"),
+    ]
     rol = models.CharField(
         max_length=100,
-        choices=[
-            ("extraccion_primaria", "Extracción primaria"),
-            ("productor", "Productor"),
-            ("packing", "Packing"),
-            ("industrial_transformador", "Industrial o Transformador"),
-            ("acopio_almacenamiento", "Acopio o almacenamiento"),
-            ("logistica", "Logística"),
-            ("distribuidor", "Distribuidor"),
-            ("comercializador", "Comercializador"),
-            ("usuario_consumidor_final", "Usuario o consumidor final"),
-            ("gestor_residuos", "Gestor de residuos"),
-            ("otro", "Otro"),
-            ("mixto", "Mixto"),
-        ],
-        blank=True, null=True, verbose_name="Rol principal"
+        choices=ROL_CHOICES,
+        blank=False, null=False, verbose_name="Rol principal"
     )
     roles_secundarios = models.JSONField(blank=True, null=True, default=list, verbose_name="Roles secundarios")
     rol_otro = models.CharField(max_length=100, blank=True, null=True, verbose_name="Especificar si rol=Otro")
@@ -63,8 +64,8 @@ class EmpresaProfile(models.Model):
     macrosector = models.CharField(
         max_length=100,
         choices=MACROSECTOR_CHOICES,
-            default="agricultura",
-            blank=True, null=True,
+        default="agricultura",
+        blank=False, null=False,
         verbose_name="Macrosector"
     )
     correo = models.EmailField()  # email de contacto (usuario)

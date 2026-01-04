@@ -1,188 +1,205 @@
 {% extends 'home/base.html' %}
 {% load static %}
+
 {% block content %}
+<link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+
 <div class="container mt-5" style="max-width: 700px;">
   <h2 class="mb-4">Editar empresa</h2>
 
-  <form method="post" onsubmit="return confirm('¿Desea guardar los cambios de la empresa?');">
-    {% csrf_token %}
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
 
-    <!-- =========================
-         DATOS BÁSICOS
-         ========================= -->
-    <div class="mb-3">
-      {{ form.nombre.label_tag }}
-      {{ form.nombre }}
+  {% if form.errors %}
+    <div class="alert alert-danger">
+      <strong>Errores en el formulario:</strong>
+      <ul>
+        {% for field, errors in form.errors.items %}
+          <li><strong>{{ field }}:</strong> {{ errors|join:", " }}</li>
+        {% endfor %}
+      </ul>
     </div>
-    <div class="mb-3">
-      {{ form.apellido.label_tag }}
-      {{ form.apellido }}
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    
+    <!-- Datos del representante/contacto (usuario) -->
+    <div class="row g-2">
+      <div class="col-md-6 mb-3">
+        <label for="id_nombre" class="form-label">Nombre representante <span class="text-danger">*</span></label>
+        {{ form.nombre }}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="id_apellido" class="form-label">Apellido representante <span class="text-danger">*</span></label>
+        {{ form.apellido }}
+      </div>
     </div>
+
     <div class="mb-3">
-      {{ form.empresa.label_tag }}
+      <label for="id_empresa" class="form-label">Razón social o nombre comercial <span class="text-danger">*</span></label>
       {{ form.empresa }}
     </div>
-    <div class="mb-3">
-      {{ form.rubro.label_tag }}
-      {{ form.rubro }}
+
+    <div class="row g-2">
+      <div class="col-md-6 mb-3">
+        <label for="id_correo" class="form-label">Correo <span class="text-danger">*</span></label>
+        {{ form.correo }}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="id_telefono" class="form-label">Teléfono</label>
+        {{ form.telefono }}
+      </div>
     </div>
+
+    <!-- ROL -->
     <div class="mb-3">
-      {{ form.correo.label_tag }}
-      {{ form.correo }}
-    </div>
-
-    <hr class="my-4">
-
-    <!-- =========================
-         ROL (arriba, como Registro)
-         ========================= -->
-    <h5 class="mb-3">Rol</h5>
-
-    <div class="mb-3">
-      {{ form.rol.label_tag }}
+      <label for="id_rol" class="form-label">Rol principal <span class="text-danger">*</span></label>
       {{ form.rol }}
     </div>
 
-    <div class="mb-3">
-      {{ form.roles_secundarios.label_tag }}
-      {{ form.roles_secundarios }}
-    </div>
-
-    <div class="mb-3">
-      {{ form.rol_otro.label_tag }}
+    <!-- Rol otro -->
+    <div class="mb-3" id="rol_otro_block" style="display:none;">
+      <label for="id_rol_otro" class="form-label">Especificar si rol es "Otro"</label>
       {{ form.rol_otro }}
     </div>
 
-    <hr class="my-4">
-
-    <!-- =========================
-         ESTRUCTURA ECONÓMICA
-         ========================= -->
-    <h5 class="mb-3">Actividad económica</h5>
-
+    <!-- ESTRUCTURA ECONÓMICA -->
     <div class="mb-3">
-      {{ form.macrosector.label_tag }}
-      {{ form.macrosector }}
+      <label for="id_macrosector" class="form-label">Macrosector <span class="text-danger">*</span></label>
+      <select id="id_macrosector" name="macrosector" class="form-control" required>
+        <option value="" disabled>Selecciona un macrosector</option>
+      </select>
     </div>
 
-    {# IMPORTANTE:
-       - NO agregues subsectorial aquí.
-       - El JS lo crea dinámicamente como #id_subsectorial y lo inserta antes de #id_sectorial #}
-
-    <div class="mb-3">
-      {{ form.sector_productivo.label_tag }}
-      {{ form.sector_productivo }}
-    </div>
-
-    <!-- sectorial debe ser SELECT para que el JS inyecte options -->
     <div class="mb-3">
       <label for="id_sectorial" class="form-label">Sectorial</label>
-      <select id="id_sectorial" name="sectorial" class="form-select">
-        {% if form.instance.sectorial %}
-          <option value="{{ form.instance.sectorial }}" selected>{{ form.instance.sectorial }}</option>
-        {% else %}
-          <option value="" selected>Selecciona un sectorial</option>
-        {% endif %}
+      <select id="id_sectorial" name="sectorial" class="form-control" disabled>
+        <option value="" selected disabled>Selecciona un sectorial</option>
       </select>
     </div>
 
-    <!-- actividad_economica debe ser SELECT para que el JS inyecte options -->
     <div class="mb-3">
       <label for="id_actividad_economica" class="form-label">Actividad económica</label>
-      <select id="id_actividad_economica" name="actividad_economica" class="form-select">
-        {% if form.instance.actividad_economica %}
-          <option value="{{ form.instance.actividad_economica }}" selected>
-            {{ form.instance.actividad_economica }}
-          </option>
-        {% else %}
-          <option value="" selected>Selecciona una actividad económica</option>
-        {% endif %}
+      <select id="id_actividad_economica" name="actividad_economica" class="form-control" disabled>
+        <option value="" selected disabled>Selecciona una actividad</option>
       </select>
+      <input type="hidden" id="id_actividad_economica_codigo" name="actividad_economica_codigo" value="{{ form.instance.actividad_economica_codigo|default:'' }}">
     </div>
 
-    <!-- Código actividad económica (hidden) -->
-    <input
-      type="hidden"
-      id="id_actividad_economica_codigo"
-      name="actividad_economica_codigo"
-      value="{{ form.instance.actividad_economica_codigo|default:'' }}"
-    >
+    <!-- TERRITORIO -->
+    <div class="row g-2">
+      <div class="col-md-4 mb-3">
+        <label for="id_region" class="form-label">Región <span class="text-danger">*</span></label>
+        <select id="id_region" name="region" class="form-control" required></select>
+      </div>
 
-    <hr class="my-4">
+      <div class="col-md-4 mb-3">
+        <label for="id_provincia" class="form-label">Provincia <span class="text-danger">*</span></label>
+        <select id="id_provincia" name="provincia" class="form-control" required></select>
+      </div>
 
-    <!-- =========================
-         UBICACIÓN (empresa) - SELECTS para JS territorial
-         ========================= -->
-    <h5 class="mb-3">Ubicación</h5>
-
-    <div class="mb-3">
-      <label for="id_region" class="form-label">Región</label>
-      <select id="id_region" name="region" class="form-select">
-        {% if form.instance.region %}
-          <option value="{{ form.instance.region }}" selected>{{ form.instance.region }}</option>
-        {% else %}
-          <option value="" selected>Seleccione una región</option>
-        {% endif %}
-      </select>
+      <div class="col-md-4 mb-3">
+        <label for="id_comuna" class="form-label">Comuna <span class="text-danger">*</span></label>
+        <select id="id_comuna" name="comuna" class="form-control" required></select>
+      </div>
     </div>
 
     <div class="mb-3">
-      <label for="id_provincia" class="form-label">Provincia</label>
-      <select id="id_provincia" name="provincia" class="form-select">
-        {% if form.instance.provincia %}
-          <option value="{{ form.instance.provincia }}" selected>{{ form.instance.provincia }}</option>
-        {% else %}
-          <option value="" selected>Seleccione una provincia</option>
-        {% endif %}
-      </select>
-    </div>
-
-    <div class="mb-3">
-      <label for="id_comuna" class="form-label">Comuna</label>
-      <select id="id_comuna" name="comuna" class="form-select">
-        {% if form.instance.comuna %}
-          <option value="{{ form.instance.comuna }}" selected>{{ form.instance.comuna }}</option>
-        {% else %}
-          <option value="" selected>Seleccione una comuna</option>
-        {% endif %}
-      </select>
-    </div>
-
-    <div class="mb-3">
-      {{ form.calle_numero.label_tag }}
+      <label for="id_calle_numero" class="form-label">Dirección (calle y n°) <span class="text-danger">*</span></label>
       {{ form.calle_numero }}
     </div>
 
-    <!-- =========================
-         BOTONES
-         ========================= -->
+    <!-- BOTONES -->
     <div class="d-flex gap-2 mt-4">
       <button type="submit" class="btn btn-success flex-fill">Guardar cambios</button>
-      {% if empresa %}
-        <a href="{% url 'usuarios:perfil_empresa' empresa.pk %}" class="btn btn-secondary flex-fill">Cancelar</a>
-      {% else %}
-        <a href="#" class="btn btn-secondary flex-fill disabled">Cancelar</a>
-      {% endif %}
+      <a href="{% url 'usuarios:perfil_empresa' form.instance.pk %}" class="btn btn-secondary flex-fill">Cancelar</a>
     </div>
   </form>
 </div>
 
-<!-- Define rutas ANTES de cargar el JS -->
+<!-- JSON + JS -->
 <script>
-  window.ESTRUCTURA_TERRITORIAL_JSON = '{% static "accounts/data/estructura_territorial.json" %}';
-  window.ESTRUCTURA_ECONOMICA_JSON   = '{% static "accounts/data/estructura_economica.json" %}';
+  window.ESTRUCTURA_TERRITORIAL_JSON = "{% static 'data/estructura_territorial.json' %}";
+  window.ESTRUCTURA_ECONOMICA_JSON = "{% static 'data/estructura_economica.json' %}";
 </script>
-
-<script src="{% static 'accounts/js/estructura_desplegables_accounts.js' %}"></script>
+<script src="{% static 'js/estructura_desplegables_accounts.js' %}"></script>
 
 <script>
   document.addEventListener('DOMContentLoaded', function() {
-    if (typeof window.setupTerritorialSelects === 'function') {
-      window.setupTerritorialSelects('id_region', 'id_provincia', 'id_comuna');
+    // Mostrar "rol_otro" si el rol actual es "otro"
+    const rolSelect = document.getElementById('id_rol');
+    const rolOtroBlock = document.getElementById('rol_otro_block');
+    if (rolSelect && rolOtroBlock) {
+      function updateRolOtroVisibility() {
+        rolOtroBlock.style.display = rolSelect.value === 'otro' ? '' : 'none';
+      }
+      rolSelect.addEventListener('change', updateRolOtroVisibility);
+      updateRolOtroVisibility();
     }
-    if (typeof window.setupEstructuraEconomica === 'function') {
-      window.setupEstructuraEconomica();
-    }
+
+    // Pre-seleccionar valores actuales de la empresa
+    setTimeout(function() {
+      const macroVal = "{{ form.instance.macrosector|default:'' }}";
+      const sectVal = "{{ form.instance.sectorial|default:'' }}";
+      const actVal = "{{ form.instance.actividad_economica|default:'' }}";
+      const regionVal = "{{ form.instance.region|default:'' }}";
+      const provVal = "{{ form.instance.provincia|default:'' }}";
+      const comunaVal = "{{ form.instance.comuna|default:'' }}";
+
+      // Seleccionar macrosector
+      const macroSelect = document.getElementById('id_macrosector');
+      if (macroSelect && macroVal) {
+        macroSelect.value = macroVal;
+        macroSelect.dispatchEvent(new Event('change'));
+        
+        // Luego sectorial
+        setTimeout(function() {
+          const sectSelect = document.getElementById('id_sectorial');
+          if (sectSelect && sectVal) {
+            sectSelect.value = sectVal;
+            sectSelect.dispatchEvent(new Event('change'));
+            
+            // Luego actividad
+            setTimeout(function() {
+              const actSelect = document.getElementById('id_actividad_economica');
+              if (actSelect && actVal) {
+                actSelect.value = actVal;
+                actSelect.dispatchEvent(new Event('change'));
+              }
+            }, 200);
+          }
+        }, 200);
+      }
+
+      // Seleccionar región
+      const regionSelect = document.getElementById('id_region');
+      if (regionSelect && regionVal) {
+        regionSelect.value = regionVal;
+        regionSelect.dispatchEvent(new Event('change'));
+        
+        // Luego provincia
+        setTimeout(function() {
+          const provSelect = document.getElementById('id_provincia');
+          if (provSelect && provVal) {
+            provSelect.value = provVal;
+            provSelect.dispatchEvent(new Event('change'));
+            
+            // Luego comuna
+            setTimeout(function() {
+              const comunaSelect = document.getElementById('id_comuna');
+              if (comunaSelect && comunaVal) {
+                comunaSelect.value = comunaVal;
+              }
+            }, 200);
+          }
+        }, 200);
+      }
+    }, 500);
   });
 </script>
 {% endblock %}
+

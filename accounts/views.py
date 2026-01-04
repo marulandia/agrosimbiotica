@@ -179,24 +179,43 @@ def eliminar_empresa(request):
 # Registro de empresa (solo datos de empresa y contacto)
 @login_required
 def crear_empresa(request):
+    # Permitir crear más de una empresa por usuario si el modelo lo permite, si no, mantener lógica actual
+    # Si solo se permite una empresa por usuario, redirigir a perfil_usuario tras crear
     empresa = EmpresaProfile.objects.filter(user=request.user).first()
     if empresa:
         return redirect('usuarios:perfil_empresa', pk=empresa.pk)
+
     if request.method == 'POST':
         form = EmpresaForm(request.POST)
         if form.is_valid():
             empresa = form.save(commit=False)
             empresa.user = request.user
-            # Guardar rol y rol_otro
             empresa.rol = form.cleaned_data.get('rol')
-            empresa.rol_otro = form.cleaned_data.get('rol_otro') if form.cleaned_data.get('rol') == 'Otro' else ''
+            empresa.rol_otro = form.cleaned_data.get('rol_otro') if form.cleaned_data.get('rol') == 'otro' else ''
             empresa.macrosector = form.cleaned_data.get('macrosector')
             empresa.save()
+            form.save_m2m()  # Para roles_secundarios
+            from .models import Establecimiento
+            Establecimiento.objects.create(
+                empresa=empresa,
+                nombre_establecimiento=empresa.empresa,  # Usar nombre de la empresa
+                direccion=empresa.calle_numero,
+                comuna=empresa.comuna,
+                region=empresa.region,
+                provincia=empresa.provincia,
+                tipo_establecimiento="Principal"
+            )
             messages.success(request, 'EMPRESA CREADA CON ÉXITO')
-            return redirect('usuarios:perfil_usuario')
+            return redirect('usuarios:perfil_empresa', pk=empresa.pk)
+        else:
+            # Form inválido: mostrar errores específicos
+            error_msg = 'Error al crear empresa. '
+            for field, errors in form.errors.items():
+                error_msg += f'{field}: {", ".join(errors)}. '
+            messages.error(request, error_msg)
     else:
         form = EmpresaForm()
-    # Pasar datos del usuario autenticado para autocompletar
+
     user_data = {
         'nombre': request.user.first_name,
         'apellido': request.user.last_name,
@@ -208,7 +227,7 @@ def crear_empresa(request):
 
 
 
-# Perfil de empresa (ahora usa detalle_empresa.html)
+# Perfil de empresa 
 @login_required
 def perfil_empresa(request, pk):
     empresa = get_object_or_404(EmpresaProfile, pk=pk)
@@ -310,3 +329,5 @@ def cambiar_password(request):
     else:
         form = PasswordChangeForm(user=request.user)
     return render(request, 'usuario/cambiar_password.html', {'form': form})
+
+

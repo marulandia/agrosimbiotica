@@ -30,12 +30,25 @@ class EmpresaForm(forms.ModelForm):
     empresa_contacto_email = forms.EmailField(required=False, label="Email de contacto empresa")
     empresa_contacto_telefono = forms.CharField(max_length=50, required=False, label="Teléfono de contacto empresa")
     actividad_economica_codigo = forms.CharField(max_length=20, required=False, label="Código actividad económica")
-    rol = forms.CharField(max_length=100, required=True)
+    ROL_CHOICES = [
+        ("extraccion_primaria", "Extracción primaria"),
+        ("productor", "Productor"),
+        ("packing", "Packing"),
+        ("industrial_transformador", "Industrial o Transformador"),
+        ("acopio_almacenamiento", "Acopio o almacenamiento"),
+        ("logistica", "Logística"),
+        ("distribuidor", "Distribuidor"),
+        ("comercializador", "Comercializador"),
+        ("usuario_consumidor_final", "Usuario o consumidor final"),
+        ("gestor_residuos", "Gestor de residuos"),
+        ("otro", "Otro"),
+        ("mixto", "Mixto"),
+    ]
+    rol = forms.ChoiceField(choices=ROL_CHOICES, required=True, label="Rol principal")
     rol_otro = forms.CharField(max_length=100, required=False)
-    macrosector = forms.ChoiceField(choices=MACROSECTOR_CHOICES, required=True, label="Macrosector")
-    sector_productivo = forms.ChoiceField(choices=SECTOR_PRODUCTIVO_CHOICES, required=True, label="Sector productivo")
-    sectorial = forms.CharField(max_length=100, required=False, label="Sectorial")
-    actividad_economica = forms.CharField(max_length=100, required=False, label="Actividad económica")
+    macrosector = forms.CharField(widget=forms.HiddenInput(), required=True)
+    sectorial = forms.CharField(widget=forms.HiddenInput(), required=False)
+    actividad_economica = forms.CharField(widget=forms.HiddenInput(), required=False)
 
     class Meta:
         model = EmpresaProfile
@@ -52,7 +65,6 @@ class EmpresaForm(forms.ModelForm):
             'roles_secundarios', # roles secundarios
             'rol_otro',         # campo texto si rol=Otro
             'macrosector',      # sector económico
-            'sector_productivo', # sector productivo
             'sectorial',        # sectorial
             'actividad_economica', # actividad económica
             'actividad_economica_codigo', # código actividad económica
@@ -62,6 +74,10 @@ class EmpresaForm(forms.ModelForm):
             'comuna',           # ubicación territorial
             'calle_numero',     # dirección física
         ]
+        actividad_economica_codigo = forms.CharField(widget=forms.HiddenInput(), required=False)
+        region = forms.CharField(widget=forms.HiddenInput(), required=True)
+        provincia = forms.CharField(widget=forms.HiddenInput(), required=True)
+        comuna = forms.CharField(widget=forms.HiddenInput(), required=True)
 
 ROL_CHOICES = [
     ("extraccion_primaria", "Extracción primaria"),
