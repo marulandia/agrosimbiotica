@@ -1,10 +1,51 @@
-{% extends 'base.html' %}
+{% extends 'home/base.html' %}
+
 {% block content %}
-<h2>Eliminar Dimensión</h2>
-<p>¿Estás seguro de que deseas eliminar la dimensión <strong>{{ dimension.nombre }}</strong>?</p>
-<form method="post">
-    {% csrf_token %}
-    <button type="submit" class="btn btn-danger">Eliminar</button>
-    <a href="{% url 'diagnostico:lista_dimensiones' %}" class="btn btn-secondary">Cancelar</a>
-</form>
+<div class="container py-5">
+	<div class="row justify-content-center">
+		<div class="col-lg-8 col-xl-6">
+			<div class="card shadow-lg border-0">
+				<div class="card-header bg-danger text-white text-center py-3">
+					<h4 class="mb-0">
+						<i class="bi bi-exclamation-triangle-fill me-2"></i>
+						Eliminar Dimensión
+					</h4>
+				</div>
+				<div class="card-body p-4">
+					<div class="alert alert-warning border-0" role="alert">
+						<h5 class="alert-heading">
+							<i class="bi bi-info-circle-fill me-2"></i>
+							¿Estás seguro?
+						</h5>
+						<p class="mb-0">
+							Estás a punto de eliminar la dimensión <strong>{{ dimension.nombre }}</strong>.
+							Esta acción no se puede deshacer y se perderá toda la información asociada.
+						</p>
+					</div>
+
+					<div class="card bg-light border-0 mb-4">
+						<div class="card-body">
+							<h6 class="text-muted mb-3">Información de la dimensión:</h6>
+							<p class="mb-0"><strong>Nombre:</strong> {{ dimension.nombre }}</p>
+						</div>
+					</div>
+
+					<form method="post">
+						{% csrf_token %}
+						<div class="d-grid gap-2">
+							<button type="submit" class="btn btn-danger btn-lg" onclick="return confirm('¿Está seguro de que desea eliminar esta dimensión? Esta acción no se puede deshacer.');">
+								<i class="bi bi-trash-fill me-2"></i>
+								Sí, eliminar dimensión
+							</button>
+							<a href="{% url 'diagnostico:lista_dimensiones' %}" class="btn btn-outline-secondary btn-lg">
+								<i class="bi bi-arrow-left me-2"></i>
+								Cancelar
+							</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
 {% endblock %}

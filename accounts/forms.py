@@ -29,7 +29,7 @@ class EmpresaForm(forms.ModelForm):
     empresa_contacto_apellido = forms.CharField(max_length=150, required=False, label="Apellido de contacto empresa")
     empresa_contacto_email = forms.EmailField(required=False, label="Email de contacto empresa")
     empresa_contacto_telefono = forms.CharField(max_length=50, required=False, label="Teléfono de contacto empresa")
-    actividad_economica_codigo = forms.CharField(max_length=20, required=False, label="Código actividad económica")
+
     ROL_CHOICES = [
         ("extraccion_primaria", "Extracción primaria"),
         ("productor", "Productor"),
@@ -48,7 +48,8 @@ class EmpresaForm(forms.ModelForm):
     rol_otro = forms.CharField(max_length=100, required=False)
     macrosector = forms.CharField(widget=forms.HiddenInput(), required=True)
     sectorial = forms.CharField(widget=forms.HiddenInput(), required=False)
-    actividad_economica = forms.CharField(widget=forms.HiddenInput(), required=False)
+    actividades_economicas = forms.CharField(widget=forms.HiddenInput(), required=False)
+    actividad_economica_codigos = forms.CharField(widget=forms.HiddenInput(), required=False)
 
     class Meta:
         model = EmpresaProfile
@@ -66,15 +67,14 @@ class EmpresaForm(forms.ModelForm):
             'rol_otro',         # campo texto si rol=Otro
             'macrosector',      # sector económico
             'sectorial',        # sectorial
-            'actividad_economica', # actividad económica
-            'actividad_economica_codigo', # código actividad económica
+            'actividades_economicas', # actividades económicas (múltiples)
+            'actividad_economica_codigos', # códigos actividades económicas
             'correo',           # email de contacto (usuario)
             'region',           # ubicación territorial
             'provincia',        # ubicación territorial
             'comuna',           # ubicación territorial
             'calle_numero',     # dirección física
         ]
-        actividad_economica_codigo = forms.CharField(widget=forms.HiddenInput(), required=False)
         region = forms.CharField(widget=forms.HiddenInput(), required=True)
         provincia = forms.CharField(widget=forms.HiddenInput(), required=True)
         comuna = forms.CharField(widget=forms.HiddenInput(), required=True)

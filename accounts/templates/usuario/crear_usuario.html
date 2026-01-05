@@ -201,13 +201,14 @@
         </div>
 
         <div class="mb-3">
-          <label for="id_actividad_economica" class="form-label">Actividad económica <span class="text-danger">*</span></label>
-          <select id="id_actividad_economica" name="actividad_economica" class="form-control" required disabled>
-            <option value="" selected disabled>Selecciona una actividad económica</option>
-          </select>
-          <div class="invalid-feedback">Selecciona una actividad económica.</div>
-          <!-- Campo oculto para el código de la actividad -->
-          <input type="hidden" id="id_actividad_economica_codigo" name="actividad_economica_codigo" />
+          <label class="form-label">Actividades económicas <span class="text-danger">*</span></label>
+          <div id="actividades_checkboxes_container" class="border rounded p-3" style="max-height: 300px; overflow-y: auto; display: none;">
+            <!-- Checkboxes generados dinámicamente por JS -->
+          </div>
+          <small class="text-muted">Selecciona todas las actividades que realiza la empresa dentro del sectorial elegido.</small>
+          <!-- Campos ocultos para arrays JSON -->
+          <input type="hidden" id="id_actividades_economicas" name="actividades_economicas" />
+          <input type="hidden" id="id_actividad_economica_codigos" name="actividad_economica_codigos" />
         </div>
         <div class="row">
           <div class="col-md-6 mb-3">

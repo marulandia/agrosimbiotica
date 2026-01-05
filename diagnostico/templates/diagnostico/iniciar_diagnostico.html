@@ -1,27 +1,57 @@
 {% extends 'home/base.html' %}
 {% block content %}
-<h2>Iniciar Diagnóstico</h2>
-{% if mensaje %}
-    <div class="alert alert-warning text-center">{{ mensaje }}</div>
-    {% if mostrar_registro %}
-        <div class="text-center mt-3">
-            <a href="{% url 'usuarios:registro' %}" class="btn btn-primary">¿Quiere registrarse?</a>
+<div class="container mt-5" style="max-width: 700px;">
+    <h2 class="mb-4 text-center">Iniciar Diagnóstico</h2>
+    
+    {% if mensaje %}
+        <div class="alert alert-warning text-center">{{ mensaje }}</div>
+        {% if mostrar_registro %}
+            <div class="text-center mt-3">
+                <a href="{% url 'usuarios:crear_usuario' %}" class="btn btn-primary">¿Quiere registrarse?</a>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Selecciona el establecimiento para el diagnóstico</h5>
+            </div>
+            <div class="card-body">
+                {% if establecimientos %}
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            <label for="establecimiento_id" class="form-label fw-bold">Establecimiento:</label>
+                            <select name="establecimiento_id" id="establecimiento_id" class="form-select form-select-lg" required>
+                                <option value="" disabled selected>Selecciona...</option>
+                                {% for est in establecimientos %}
+                                    <option value="{{ est.id }}">
+                                        {{ est.nombre_establecimiento }} - {{ est.get_tipo_establecimiento_display }} ({{ est.comuna }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <small class="form-text text-muted">
+                                El diagnóstico se realizará para el establecimiento seleccionado
+                            </small>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-clipboard-check"></i> Comenzar Diagnóstico
+                            </button>
+                            <a href="{% url 'diagnostico:diagnostico' %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Volver
+                            </a>
+                        </div>
+                    </form>
+                {% else %}
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i> No tienes establecimientos registrados. 
+                        <a href="{% url 'usuarios:crear_establecimiento' %}" class="alert-link">Crear un establecimiento</a>
+                    </div>
+                {% endif %}
+            </div>
         </div>
     {% endif %}
-{% else %}
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <div class="mb-3">
-            <label for="establecimiento_id" class="form-label">Selecciona el establecimiento para el diagnóstico:</label>
-            <select name="establecimiento_id" id="establecimiento_id" class="form-select" required>
-                <option value="" disabled selected>Selecciona...</option>
-                {% for est in establecimientos %}
-                    <option value="{{ est.id }}">{{ est.nombre_establecimiento }}</option>
-                {% endfor %}
-            </select>
-        </div>
-        <button type="submit" class="btn btn-success">Comenzar</button>
-    </form>
-{% endif %}
+</div>
 {% endblock %}

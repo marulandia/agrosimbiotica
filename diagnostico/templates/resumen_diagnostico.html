@@ -1,68 +1,162 @@
 {% extends 'home/base.html' %}
-{% load diagnostico_extras %}
 {% block content %}
-<h2>Resumen del Diagnóstico</h2>
-<div class="mb-4">
-    <strong>Puntaje total:</strong> {{ puntaje_total|floatformat:0 }}%<br>
-    <strong>Nivel de madurez:</strong> {{ nivel_madurez }}
-</div>
+<div class="container mt-5" style="max-width: 1000px;">
+    <div class="text-center mb-5">
+        <h2 class="mb-3">🎉 ¡Diagnóstico Completado!</h2>
+        <p class="text-muted">Establecimiento: <strong>{{ cuestionario.establecimiento.nombre_establecimiento }}</strong></p>
+    </div>
 
-<h3 class="mb-3">Resultados por dimensión</h3>
-<div class="row row-cols-1 row-cols-md-5 g-4" id="resultadosPorDimension">
-    {% for dim, puntaje in puntaje_dimensiones.items %}
-        <div class="col">
-            <div class="card-flip">
-                <div class="card-inner">
-                    <div class="card-front card text-white {{ puntaje|nivel_color }}">
-                        <div class="card-body text-center">
-                            <h5 class="card-title">{{ dim }}</h5>
-                            <div class="mb-2">
-                                <span class="status-circle {{ puntaje|nivel_color }}"></span>
-                            </div>
-                            <p class="fs-4 mb-0">{{ puntaje|floatformat:0 }}%</p>
-                            <p class="mb-0">{{ puntaje|nivel_texto }}</p>
-                        </div>
+    <div class="row mb-4">
+        <div class="col-md-6 mb-3">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Puntaje Total</h5>
+                    <div style="max-width: 200px; margin: 0 auto;">
+                        <canvas id="semaforoChart"></canvas>
                     </div>
-                    <div class="card-back card bg-light">
-                        <div class="card-body">
-                            <h6>Recomendación</h6>
-                            <p>{{ recomendaciones_dim[dim] }}</p>
-                            <hr>
-                            <h6>Respuestas:</h6>
-                            <ul class="text-start small">
-                                {% for r in respuestas_dim[dim] %}
-                                    <li>
-                                        <strong>{{ r.pregunta.texto }}</strong>:
-                                        <span class="badge bg-{% if r.valor == 1 %}success{% elif r.valor == 0 %}danger{% else %}secondary{% endif %}">
-                                            {% if r.valor == 1 %}Sí{% elif r.valor == 0 %}No{% else %}Sin respuesta{% endif %}
-                                        </span>
-                                    </li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
+                    <h1 class="display-3 
+                        {% if puntaje_total >= 66 %}text-success
+                        {% elif puntaje_total >= 33 %}text-warning
+                        {% else %}text-danger{% endif %}">{{ puntaje_total }}%</h1>
+                    <p class="text-muted">de respuestas afirmativas</p>
                 </div>
             </div>
         </div>
-    {% endfor %}
+        <div class="col-md-6 mb-3">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Nivel de Madurez</h5>
+                    <h1 class="display-4 
+                        {% if nivel_madurez == 'Avanzado' %}text-success
+                        {% elif nivel_madurez == 'Intermedio' %}text-warning
+                        {% else %}text-danger{% endif %}">
+                        {{ nivel_madurez }}
+                    </h1>
+                    <p class="text-muted">en Economía Circular</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0"><i class="bi bi-bar-chart"></i> Puntaje por Dimensión</h4>
+        </div>
+        <div class="card-body">
+            {% for dimension, datos in puntaje_dimensiones.items %}
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="fw-bold">{{ dimension }}</span>
+                        <span class="badge 
+                            {% if datos.porcentaje >= 66 %}bg-success
+                            {% elif datos.porcentaje >= 33 %}bg-warning
+                            {% else %}bg-danger{% endif %}">{{ datos.porcentaje }}%</span>
+                    </div>
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar 
+                            {% if datos.porcentaje >= 66 %}bg-success
+                            {% elif datos.porcentaje >= 33 %}bg-warning
+                            {% else %}bg-danger{% endif %}" 
+                            role="progressbar" 
+                            style="width: {{ datos.porcentaje|floatformat:0 }}%;" 
+                            aria-valuenow="{{ datos.porcentaje }}" 
+                            aria-valuemin="0" 
+                            aria-valuemax="100">
+                            {{ datos.porcentaje }}%
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header bg-info text-white">
+            <h4 class="mb-0"><i class="bi bi-list-check"></i> Detalle de Respuestas</h4>
+        </div>
+        <div class="card-body">
+            {% regroup respuestas by pregunta.dimension as respuestas_por_dimension %}
+            {% for grupo in respuestas_por_dimension %}
+                <h5 class="text-primary mt-3 mb-3">{{ grupo.grouper.nombre }}</h5>
+                <ul class="list-group mb-4">
+                    {% for respuesta in grupo.list %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>{{ respuesta.pregunta.texto }}</span>
+                            {% if respuesta.texto_respuesta == '1' %}
+                                <span class="badge bg-success rounded-pill">
+                                    <i class="bi bi-check-circle"></i> Sí
+                                </span>
+                            {% else %}
+                                <span class="badge bg-danger rounded-pill">
+                                    <i class="bi bi-x-circle"></i> No
+                                </span>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="text-center mb-5">
+        <a href="{% url 'diagnostico:historico_establecimiento' %}" class="btn btn-primary btn-lg">
+            <i class="bi bi-clock-history"></i> Ver Histórico
+        </a>
+    </div>
 </div>
 
-<a href="{% url 'diagnostico:diagnostico' %}" class="btn btn-secondary mt-4">Volver al inicio</a>
-
 <style>
-.card-flip { perspective: 1000px; cursor: pointer; }
-.card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
-.card-flip:hover .card-inner, .card-flip.flipped .card-inner { transform: rotateY(180deg); }
-.card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; }
-.card-back { transform: rotateY(180deg); }
-.status-circle { display: inline-block; width: 32px; height: 32px; border-radius: 50%; }
-.success { background: #198754!important; }
-.warning { background: #ffc107!important; }
-.danger { background: #dc3545!important; }
+.display-3 {
+    font-size: 4rem;
+    font-weight: 300;
+}
+.display-4 {
+    font-size: 3rem;
+    font-weight: 300;
+}
 </style>
-<script>
-document.querySelectorAll('.card-flip').forEach(card => {
-    card.addEventListener('click', () => card.classList.toggle('flipped'));
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function() {
+    const puntaje = parseFloat("{{ puntaje_total|default:0 }}") || 0;
+    const ctx = document.getElementById('semaforoChart').getContext('2d');
+    
+    // Determinar color basado en puntaje
+    let color;
+    if (puntaje >= 66) {
+        color = '#28a745';  // Verde
+    } else if (puntaje >= 33) {
+        color = '#ffc107';  // Amarillo
+    } else {
+        color = '#dc3545';  // Rojo
+    }
+    
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            datasets: [{
+                data: [puntaje, 100 - puntaje],
+                backgroundColor: [color, '#e9ecef'],
+                borderWidth: 0,
+                circumference: 180,
+                rotation: 270
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            cutout: '70%',
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    enabled: false
+                }
+            }
+        }
+    });
 });
 </script>
 {% endblock %}

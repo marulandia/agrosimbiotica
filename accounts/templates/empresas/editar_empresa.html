@@ -83,11 +83,14 @@
     </div>
 
     <div class="mb-3">
-      <label for="id_actividad_economica" class="form-label">Actividad económica</label>
-      <select id="id_actividad_economica" name="actividad_economica" class="form-control" disabled>
-        <option value="" selected disabled>Selecciona una actividad</option>
-      </select>
-      <input type="hidden" id="id_actividad_economica_codigo" name="actividad_economica_codigo" value="{{ form.instance.actividad_economica_codigo|default:'' }}">
+      <label class="form-label">Actividades económicas</label>
+      <div id="actividades_checkboxes_container" class="border rounded p-3" style="max-height: 300px; overflow-y: auto; display: none;">
+        <!-- Checkboxes generados dinámicamente por JS -->
+      </div>
+      <small class="text-muted">Selecciona todas las actividades que realiza la empresa.</small>
+      <!-- Campos ocultos para arrays JSON -->
+      <input type="hidden" id="id_actividades_economicas" name="actividades_economicas" value='{{ form.instance.actividades_economicas_json|default:"[]" }}' />
+      <input type="hidden" id="id_actividad_economica_codigos" name="actividad_economica_codigos" value='{{ form.instance.actividad_economica_codigos_json|default:"[]" }}' />
     </div>
 
     <!-- TERRITORIO -->
@@ -145,7 +148,6 @@
     setTimeout(function() {
       const macroVal = "{{ form.instance.macrosector|default:'' }}";
       const sectVal = "{{ form.instance.sectorial|default:'' }}";
-      const actVal = "{{ form.instance.actividad_economica|default:'' }}";
       const regionVal = "{{ form.instance.region|default:'' }}";
       const provVal = "{{ form.instance.provincia|default:'' }}";
       const comunaVal = "{{ form.instance.comuna|default:'' }}";
@@ -163,16 +165,10 @@
             sectSelect.value = sectVal;
             sectSelect.dispatchEvent(new Event('change'));
             
-            // Luego actividad
-            setTimeout(function() {
-              const actSelect = document.getElementById('id_actividad_economica');
-              if (actSelect && actVal) {
-                actSelect.value = actVal;
-                actSelect.dispatchEvent(new Event('change'));
-              }
-            }, 200);
+            // Las actividades se marcarán automáticamente por preloadExistingActividades()
+            // después de que se generen los checkboxes
           }
-        }, 200);
+        }, 300);
       }
 
       // Seleccionar región

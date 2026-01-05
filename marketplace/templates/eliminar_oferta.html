@@ -1,14 +1,52 @@
 {% extends 'home/base.html' %}
+
 {% block content %}
-<h1>Eliminar Oferta</h1>
-<p>¿Estás seguro de que deseas eliminar esta oferta?</p>
-<ul>
-    <li><strong>Tipo:</strong> {{ oferta.tipo }}</li>
-    <li><strong>Cantidad:</strong> {{ oferta.cantidad }} {{ oferta.unidad }}</li>
-</ul>
-<form method="post">
-    {% csrf_token %}
-    <button type="submit">Eliminar</button>
-    <a href="{% url 'marketplace:lista_ofertas' %}">Cancelar</a>
-</form>
+<div class="container py-5">
+	<div class="row justify-content-center">
+		<div class="col-lg-8 col-xl-6">
+			<div class="card shadow-lg border-0">
+				<div class="card-header bg-danger text-white text-center py-3">
+					<h4 class="mb-0">
+						<i class="bi bi-exclamation-triangle-fill me-2"></i>
+						Eliminar Oferta
+					</h4>
+				</div>
+				<div class="card-body p-4">
+					<div class="alert alert-warning border-0" role="alert">
+						<h5 class="alert-heading">
+							<i class="bi bi-info-circle-fill me-2"></i>
+							¿Estás seguro?
+						</h5>
+						<p class="mb-0">
+							Estás a punto de eliminar esta oferta.
+							Esta acción no se puede deshacer y se perderá toda la información asociada.
+						</p>
+					</div>
+
+					<div class="card bg-light border-0 mb-4">
+						<div class="card-body">
+							<h6 class="text-muted mb-3">Información de la oferta:</h6>
+							<p class="mb-2"><strong>Tipo:</strong> {{ oferta.tipo }}</p>
+							<p class="mb-0"><strong>Cantidad:</strong> {{ oferta.cantidad }} {{ oferta.unidad }}</p>
+						</div>
+					</div>
+
+					<form method="post">
+						{% csrf_token %}
+						<div class="d-grid gap-2">
+							<button type="submit" class="btn btn-danger btn-lg" onclick="return confirm('¿Está seguro de que desea eliminar esta oferta? Esta acción no se puede deshacer.');">
+								<i class="bi bi-trash-fill me-2"></i>
+								Sí, eliminar oferta
+							</button>
+							<a href="{% url 'marketplace:lista_ofertas' %}" class="btn btn-outline-secondary btn-lg">
+								<i class="bi bi-arrow-left me-2"></i>
+								Cancelar
+							</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
 {% endblock %}

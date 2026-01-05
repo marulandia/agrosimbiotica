@@ -10,15 +10,24 @@
             <p><strong>Rubro:</strong> {{ empresa.rol }}</p>
             <p><strong>Macrosector:</strong> {{ empresa.macrosector }}</p>
             <p><strong>Sectorial:</strong> {{ empresa.sectorial }}</p>
-            <p><strong>Actividad económica:</strong> {{ empresa.actividad_economica }}</p>
-            <p><strong>Código actividad económica:</strong> {{ empresa.actividad_economica_codigo }}</p>
+            <p><strong>Actividades económicas:</strong>
+                {% if empresa.actividades_economicas %}
+                    <ul class="mb-0">
+                        {% for actividad in empresa.actividades_economicas %}
+                            <li>{{ actividad }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    Sin especificar
+                {% endif %}
+            </p>
             <p><strong>Correo:</strong> {{ empresa.correo }}</p>
             <p><strong>Región:</strong> {{ empresa.region }}</p>
             <p><strong>Provincia:</strong> {{ empresa.provincia }}</p>
             <p><strong>Comuna:</strong> {{ empresa.comuna }}</p>
             <p><strong>Dirección:</strong> {{ empresa.calle_numero }}</p>
-            <a href="{% url 'usuarios:editar_empresa' %}" class="btn btn-primary ms-1">Editar</a>
-            <a href="{% url 'usuarios:eliminar_empresa' %}" class="btn btn-danger ms-1">Eliminar</a>
+            <a href="{% url 'usuarios:editar_empresa' empresa.pk %}" class="btn btn-primary ms-1">Editar</a>
+            <a href="{% url 'usuarios:eliminar_empresa' empresa.pk %}" class="btn btn-danger ms-1">Eliminar</a>
         </div>
     </div>
         <h3>Mis Establecimientos</h3>

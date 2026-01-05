@@ -1,44 +1,111 @@
 {% extends 'home/base.html' %}
 {% block content %}
-<h2>Histórico de Diagnósticos por Establecimiento</h2>
-<form method="get" class="mb-3">
-  <label for="establecimiento">Selecciona un establecimiento:</label>
-  <select name="establecimiento" id="establecimiento" class="form-select" onchange="this.form.submit()">
-    <option value="">-- Selecciona --</option>
-    {% for est in establecimientos %}
-      <option value="{{ est.id }}" {% if est == establecimiento_seleccionado %}selected{% endif %}>{{ est.nombre }}</option>
-    {% endfor %}
-  </select>
-</form>
-{% if establecimiento_seleccionado %}
-  <h4>Diagnósticos de: {{ establecimiento_seleccionado.nombre }}</h4>
-  {% if diagnosticos %}
-    <table class="table table-striped">
-      <thead>
-        <tr>
-          <th>Fecha</th>
-          <th>Puntaje Total</th>
-          <th>Nivel de Madurez</th>
-          <th>Acciones</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for diag in diagnosticos %}
-        <tr>
-          <td>{{ diag.fecha_realizacion|date:'Y-m-d' }}</td>
-          <td>{{ diag.puntaje_total }}</td>
-          <td>{{ diag.nivel_madurez }}</td>
-          <td>
-            <a href="{% url 'diagnostico:resumen_diagnostico' diag.id %}" class="btn btn-info btn-sm">Ver resumen</a>
-          </td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  {% else %}
-    <div class="alert alert-warning">No hay diagnósticos para este establecimiento.</div>
-  {% endif %}
-{% else %}
-  <div class="alert alert-info">Selecciona un establecimiento para ver su histórico.</div>
-{% endif %}
+<div class="container mt-5" style="max-width: 1000px;">
+    <h2 class="mb-4"><i class="bi bi-clock-history"></i> Histórico de Diagnósticos</h2>
+    
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="get">
+                <label for="establecimiento" class="form-label">Selecciona un establecimiento:</label>
+                <select name="establecimiento" id="establecimiento" class="form-select" onchange="this.form.submit()">
+                    <option value="">-- Selecciona --</option>
+                    {% for est in establecimientos %}
+                        <option value="{{ est.id }}" {% if est == establecimiento_seleccionado %}selected{% endif %}>
+                            {{ est.nombre_establecimiento }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+    </div>
+
+    {% if establecimiento_seleccionado %}
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Diagnósticos de: {{ establecimiento_seleccionado.nombre_establecimiento }}</h4>
+            </div>
+            <div class="card-body">
+                {% if diagnosticos %}
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Fecha Inicio</th>
+                                    <th>Estado</th>
+                                    <th>Fecha Finalización</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for diag in diagnosticos %}
+                                <tr>
+                                    <td>{{ diag.fecha_inicio|date:'d/m/Y H:i' }}</td>
+                                    <td>
+                                        {% if diag.completado %}
+                                            <span class="badge bg-success"><i class="bi bi-check-circle"></i> Completado</span>
+                                        {% else %}
+                                            <span class="badge bg-warning"><i class="bi bi-hourglass-split"></i> En progreso</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if diag.fecha_fin %}
+                                            {{ diag.fecha_fin|date:'d/m/Y H:i' }}
+                                        {% else %}
+                                            <span class="text-muted">-</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if diag.completado %}
+                                            <a href="{% url 'diagnostico:resumen_diagnostico' diag.id %}" class="btn btn-info btn-sm">
+                                                <i class="bi bi-eye"></i> Ver resumen
+                                            </a>
+                                            <a href="{% url 'diagnostico:eliminar_cuestionario' diag.id %}" class="btn btn-danger btn-sm"
+                                               onclick="return confirm('¿Estás seguro de eliminar este diagnóstico?');">
+                                                <i class="bi bi-trash"></i> Eliminar
+                                            </a>
+                                        {% else %}
+                                            <a href="{% url 'diagnostico:responder_pregunta' diag.id 1 %}" class="btn btn-warning btn-sm">
+                                                <i class="bi bi-play-circle"></i> Continuar
+                                            </a>
+                                            <a href="{% url 'diagnostico:eliminar_cuestionario' diag.id %}" class="btn btn-danger btn-sm"
+                                               onclick="return confirm('¿Estás seguro de eliminar este diagnóstico?');">
+                                                <i class="bi bi-trash"></i> Eliminar
+                                            </a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> No hay diagnósticos para este establecimiento.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> Selecciona un establecimiento para ver su histórico.
+        </div>
+    {% endif %}
+
+    <div class="text-center mt-4">
+        <a href="{% url 'diagnostico:iniciar_diagnostico' %}" class="btn btn-success btn-lg">
+            <i class="bi bi-plus-circle"></i> Nuevo Diagnóstico
+        </a>
+    </div>
+</div>
 {% endblock %}
+
+<script>
+// Mostrar alert si viene de guardado parcial
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('guardado') === '1') {
+    alert('✅ Progreso guardado exitosamente. Puedes continuar más tarde.');
+    // Limpiar el parámetro de la URL sin recargar
+    const newUrl = window.location.pathname;
+    window.history.replaceState({}, document.title, newUrl);
+}
+</script>

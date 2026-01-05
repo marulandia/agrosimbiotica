@@ -32,11 +32,22 @@
     <div class="card mb-4">
         <div class="card-header bg-info text-white">Resumen de Diagnósticos</div>
         <div class="card-body">
-            {% if establecimiento.diagnosticos.exists %}
-                <p><strong>Total diagnósticos realizados:</strong> {{ establecimiento.diagnosticos.count }}</p>
-                <p><strong>Último resultado:</strong> {{ establecimiento.diagnosticos.last.resultado_resumen|default:'Sin datos' }}</p>
+            {% if total_diagnosticos > 0 %}
+                <p><strong>Total diagnósticos en la empresa:</strong> {{ total_diagnosticos }}</p>
+                <p><strong>Completados:</strong> {{ diagnosticos_completados.count }}</p>
+                <p><strong>En progreso:</strong> {{ diagnosticos_en_progreso.count }}</p>
+                <div class="mt-3">
+                    <a href="{% url 'diagnostico:historico' %}" class="btn btn-info">
+                        <i class="bi bi-clock-history"></i> Ir a histórico
+                    </a>
+                </div>
             {% else %}
-                <p>No hay diagnósticos registrados para este establecimiento.</p>
+                <p>No hay diagnósticos en esta empresa.</p>
+                <div class="mt-3">
+                    <a href="{% url 'diagnostico:iniciar_diagnostico' establecimiento.id %}" class="btn btn-success">
+                        <i class="bi bi-plus-circle"></i> Iniciar primer diagnóstico
+                    </a>
+                </div>
             {% endif %}
         </div>
     </div>

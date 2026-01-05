@@ -79,12 +79,15 @@
       <select id="ui_sectorial" class="form-select" required disabled></select>
       {{ form.sectorial }}
     </div>
-    <!-- Actividad económica (select dinámico UI) -->
+    <!-- Actividades económicas (checkboxes dinámicos UI) -->
     <div class="mb-3">
-      <label for="ui_actividad_economica" class="form-label">Actividad económica</label>
-      <select id="ui_actividad_economica" class="form-select" required disabled></select>
-      {{ form.actividad_economica }}
-      {{ form.actividad_economica_codigo }}
+      <label class="form-label">Actividades económicas</label>
+      <div id="actividades_checkboxes_container" class="border rounded p-3" style="max-height: 300px; overflow-y: auto; display: none;">
+        <!-- Checkboxes generados dinámicamente por JS -->
+      </div>
+      <small class="text-muted">Selecciona todas las actividades que realiza la empresa.</small>
+      {{ form.actividades_economicas }}
+      {{ form.actividad_economica_codigos }}
     </div>
     <!-- Región (select dinámico UI) -->
     <div class="mb-3">
@@ -130,7 +133,6 @@
       const sync = [
         ['ui_macrosector', 'id_macrosector'],
         ['ui_sectorial', 'id_sectorial'],
-        ['ui_actividad_economica', 'id_actividad_economica'],
         ['ui_region', 'id_region'],
         ['ui_provincia', 'id_provincia'],
         ['ui_comuna', 'id_comuna']
@@ -157,82 +159,6 @@
           });
         });
       }
-    });
-  </script>
-  <!-- Script mejorado para selects económicos -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      async function fetchEstructuraEconomica() {
-        try {
-          const resp = await fetch(window.ESTRUCTURA_ECONOMICA_JSON);
-          if (!resp.ok) throw new Error('No se pudo cargar el JSON');
-          return await resp.json();
-        } catch (e) {
-          console.error('Error cargando estructura económica:', e);
-          return null;
-        }
-      }
-
-      function sortByLabel(arr) {
-        return arr.slice().sort((a, b) => a.label.localeCompare(b.label, 'es', {sensitivity:'base'}));
-      }
-
-      const macrosectorSelect = document.getElementById('ui_macrosector');
-      const sectorialSelect = document.getElementById('ui_sectorial');
-      const actividadSelect = document.getElementById('ui_actividad_economica');
-      const actividadCodigoHidden = document.getElementById('id_actividad_economica_codigo');
-
-      fetchEstructuraEconomica().then(data => {
-        if (!data || !Array.isArray(data.macrosectors)) return;
-        // Macrosector
-        macrosectorSelect.innerHTML = '<option value="" disabled selected>Selecciona un macrosector</option>';
-        sortByLabel(data.macrosectors).forEach(macro => {
-          const opt = document.createElement('option');
-          opt.value = macro.value;
-          opt.textContent = macro.label;
-          macrosectorSelect.appendChild(opt);
-        });
-
-        macrosectorSelect.addEventListener('change', function() {
-          const macro = data.macrosectors.find(m => m.value === this.value);
-          sectorialSelect.innerHTML = '<option value="" disabled selected>Selecciona un sectorial</option>';
-          actividadSelect.innerHTML = '<option value="" disabled selected>Selecciona una actividad económica</option>';
-          actividadSelect.disabled = true;
-          if (!macro || !Array.isArray(macro.sectoriales)) return;
-          sortByLabel(macro.sectoriales).forEach(sec => {
-            const opt = document.createElement('option');
-            opt.value = sec.value;
-            opt.textContent = sec.label;
-            sectorialSelect.appendChild(opt);
-          });
-          sectorialSelect.disabled = false;
-        });
-
-        sectorialSelect.addEventListener('change', function() {
-          const macro = data.macrosectors.find(m => m.value === macrosectorSelect.value);
-          const sec = macro && macro.sectoriales ? macro.sectoriales.find(s => s.value === this.value) : null;
-          actividadSelect.innerHTML = '<option value="" disabled selected>Selecciona una actividad económica</option>';
-          if (!sec || !Array.isArray(sec.actividades)) {
-            actividadSelect.disabled = true;
-            return;
-          }
-          sec.actividades.sort((a, b) => a.name.localeCompare(b.name, 'es', {sensitivity:'base'})).forEach(act => {
-            const opt = document.createElement('option');
-            opt.value = act.name;
-            opt.textContent = `${act.name} [${act.code}]`;
-            opt.dataset.code = act.code;
-            actividadSelect.appendChild(opt);
-          });
-          actividadSelect.disabled = false;
-        });
-
-        actividadSelect.addEventListener('change', function() {
-          const selected = actividadSelect.selectedOptions[0];
-          if (actividadCodigoHidden) {
-            actividadCodigoHidden.value = selected ? selected.dataset.code : '';
-          }
-        });
-      });
     });
   </script>
 </div>

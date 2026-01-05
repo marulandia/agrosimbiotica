@@ -272,8 +272,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // -----------------------------
   const macrosectorSelect = document.getElementById("id_macrosector");
   const sectorialSelect = document.getElementById("id_sectorial");
-  const actividadSelect = document.getElementById("id_actividad_economica");
-  const actividadCodigoInput = document.getElementById("id_actividad_economica_codigo");
+  const actividadesContainer = document.getElementById("actividades_checkboxes_container");
+  const actividadesHiddenInput = document.getElementById("id_actividades_economicas");
+  const codigosHiddenInput = document.getElementById("id_actividad_economica_codigos");
 
   // Crear subsectorial dinámico (manteniendo el nombre que ya usas)
   let subsectorialSelect = null;
@@ -289,7 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function setSectorialMode(macroObj) {
-    if (!sectorialSelect || !subsectorialSelect || !actividadSelect) return;
+    if (!sectorialSelect || !subsectorialSelect || !actividadesContainer) return;
     const useNivelExtra = macrosectoresConNivelExtra.includes(macroObj.value);
     const hasSectorial = Array.isArray(macroObj.sectoriales) && macroObj.sectoriales.length > 0;
     const hasOnlyActividad = !hasSectorial && Array.isArray(macroObj.actividades) && macroObj.actividades.length > 0;
@@ -297,33 +298,136 @@ document.addEventListener("DOMContentLoaded", () => {
     if (useNivelExtra) {
       showSelect(subsectorialSelect);
       showSelect(sectorialSelect);
-      hideSelect(actividadSelect);
+      hideCheckboxContainer();
       subsectorialSelect.required = true;
       sectorialSelect.required = true;
-      actividadSelect.required = false;
     } else if (hasSectorial) {
       hideSelect(subsectorialSelect);
       showSelect(sectorialSelect);
-      hideSelect(actividadSelect);
+      hideCheckboxContainer();
       sectorialSelect.required = true;
       subsectorialSelect.required = false;
-      actividadSelect.required = false;
     } else if (hasOnlyActividad) {
       hideSelect(sectorialSelect);
       hideSelect(subsectorialSelect);
-      showSelect(actividadSelect);
-      actividadSelect.required = true;
+      fillActividadesCheckboxes(macroObj.actividades);
       sectorialSelect.required = false;
       subsectorialSelect.required = false;
     } else {
       // fallback: mostrar sectorial por defecto
       showSelect(sectorialSelect);
       hideSelect(subsectorialSelect);
-      hideSelect(actividadSelect);
+      hideCheckboxContainer();
       sectorialSelect.required = true;
       subsectorialSelect.required = false;
-      actividadSelect.required = false;
     }
+  }
+
+  function hideCheckboxContainer() {
+    if (actividadesContainer) {
+      actividadesContainer.style.display = "none";
+      actividadesContainer.innerHTML = "";
+    }
+  }
+
+  function showCheckboxContainer() {
+    if (actividadesContainer) {
+      actividadesContainer.style.display = "block";
+    }
+  }
+
+  function fillActividadesCheckboxes(actividades) {
+    if (!actividadesContainer) return;
+    
+    actividadesContainer.innerHTML = "";
+    
+    if (!Array.isArray(actividades) || actividades.length === 0) {
+      hideCheckboxContainer();
+      return;
+    }
+
+    // Ordenar actividades alfabéticamente
+    const sortedActividades = actividades.slice().sort((a, b) => 
+      a.name.localeCompare(b.name, 'es', {sensitivity:'base'})
+    );
+
+    sortedActividades.forEach(act => {
+      const div = document.createElement("div");
+      div.className = "form-check mb-2";
+      
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.className = "form-check-input actividad-checkbox";
+      checkbox.id = `actividad_${act.code}`;
+      checkbox.value = act.name;
+      checkbox.dataset.code = act.code;
+      
+      const label = document.createElement("label");
+      label.className = "form-check-label";
+      label.htmlFor = `actividad_${act.code}`;
+      label.textContent = `${act.name} [${act.code}]`;
+      
+      div.appendChild(checkbox);
+      div.appendChild(label);
+      actividadesContainer.appendChild(div);
+      
+      // Listener para actualizar hidden inputs
+      checkbox.addEventListener("change", updateHiddenActividades);
+    });
+
+    showCheckboxContainer();
+    
+    // Marcar checkboxes existentes si estamos en modo edición
+    markExistingCheckboxes();
+  }
+
+  function updateHiddenActividades() {
+    if (!actividadesContainer || !actividadesHiddenInput || !codigosHiddenInput) return;
+    
+    const checkedBoxes = actividadesContainer.querySelectorAll(".actividad-checkbox:checked");
+    const nombres = [];
+    const codigos = [];
+    
+    checkedBoxes.forEach(cb => {
+      nombres.push(cb.value);
+      codigos.push(cb.dataset.code);
+    });
+    
+    actividadesHiddenInput.value = JSON.stringify(nombres);
+    codigosHiddenInput.value = JSON.stringify(codigos);
+  }
+
+  // Pre-cargar actividades existentes para edición
+  function preloadExistingActividades() {
+    if (!actividadesHiddenInput || !codigosHiddenInput) return;
+    
+    try {
+      const existingActividades = actividadesHiddenInput.value ? JSON.parse(actividadesHiddenInput.value) : [];
+      const existingCodigos = codigosHiddenInput.value ? JSON.parse(codigosHiddenInput.value) : [];
+      
+      if (existingActividades.length > 0 && existingCodigos.length > 0) {
+        // Guardar para uso posterior cuando se generen los checkboxes
+        window.EXISTING_ACTIVIDADES_CODIGOS = existingCodigos;
+      }
+    } catch (e) {
+      console.log("No hay actividades previas o error parseando:", e);
+    }
+  }
+
+  // Marcar checkboxes existentes después de generarlos
+  function markExistingCheckboxes() {
+    if (!window.EXISTING_ACTIVIDADES_CODIGOS || !actividadesContainer) return;
+    
+    setTimeout(() => {
+      window.EXISTING_ACTIVIDADES_CODIGOS.forEach(codigo => {
+        const checkbox = document.getElementById(`actividad_${codigo}`);
+        if (checkbox) {
+          checkbox.checked = true;
+        }
+      });
+      // Actualizar hidden inputs
+      updateHiddenActividades();
+    }, 100);
   }
 
   function populateMacrosectors() {
@@ -339,29 +443,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function fillActividadesFromSectorial(macroObj, sectorialValue) {
-    if (!actividadSelect || !actividadCodigoInput) return;
-
-    resetSelect(actividadSelect, "Selecciona una actividad económica", { disabled: false });
-    actividadCodigoInput.value = "";
+    if (!actividadesContainer) return;
 
     const sec = (macroObj?.sectoriales || []).find((s) => s.value === sectorialValue);
-    if (!sec || !Array.isArray(sec.actividades)) return;
+    if (!sec || !Array.isArray(sec.actividades)) {
+      hideCheckboxContainer();
+      return;
+    }
 
-    sec.actividades.forEach((act) => {
-      const opt = document.createElement("option");
-      opt.value = act.name;
-      opt.textContent = `${act.name} [${act.code}]`;
-      opt.dataset.code = act.code;
-      actividadSelect.appendChild(opt);
-    });
+    fillActividadesCheckboxes(sec.actividades);
   }
 
   function onMacrosectorChange() {
-    if (!macrosectorSelect || !sectorialSelect || !actividadSelect || !actividadCodigoInput) return;
+    if (!macrosectorSelect || !sectorialSelect || !actividadesContainer) return;
 
     resetSelect(sectorialSelect, "Selecciona un sectorial", { disabled: false });
-    resetSelect(actividadSelect, "Selecciona una actividad económica");
-    actividadCodigoInput.value = "";
+    hideCheckboxContainer();
+    if (actividadesHiddenInput) actividadesHiddenInput.value = "";
+    if (codigosHiddenInput) codigosHiddenInput.value = "";
 
     if (subsectorialSelect) {
       resetSelect(subsectorialSelect, "Selecciona una excepción/subsectorial", { disabled: false });
@@ -389,17 +488,9 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Si solo tiene actividades, llenar directamente
+    // Si solo tiene actividades, llenar directamente checkboxes
     if (!Array.isArray(macroObj.sectoriales) && Array.isArray(macroObj.actividades)) {
-      resetSelect(actividadSelect, "Selecciona una actividad económica", { disabled: false });
-      macroObj.actividades.forEach((act) => {
-        const opt = document.createElement("option");
-        opt.value = act.name;
-        opt.textContent = `${act.name} [${act.code}]`;
-        opt.dataset.code = act.code;
-        actividadSelect.appendChild(opt);
-      });
-      enableSelect(actividadSelect);
+      fillActividadesCheckboxes(macroObj.actividades);
       return;
     }
 
@@ -419,14 +510,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Nueva función: llenar sectoriales desde subsectorial
   function fillSectorialesFromSubsectorial(macroObj, subValue) {
-    if (!sectorialSelect || !actividadSelect || !actividadCodigoInput) return;
+    if (!sectorialSelect || !actividadesContainer) return;
 
     const subObj = (macroObj.subsectoriales || []).find(s => s.value === subValue);
 
     // Reset
     resetSelect(sectorialSelect, "Selecciona un sectorial", { disabled: false });
-    resetSelect(actividadSelect, "Selecciona una actividad económica");
-    actividadCodigoInput.value = "";
+    hideCheckboxContainer();
+    if (actividadesHiddenInput) actividadesHiddenInput.value = "";
+    if (codigosHiddenInput) codigosHiddenInput.value = "";
 
     if (!subObj || !Array.isArray(subObj.sectoriales)) {
       resetSelect(sectorialSelect, "Selecciona un sectorial", { disabled: true });
@@ -445,14 +537,14 @@ document.addEventListener("DOMContentLoaded", () => {
     enableSelect(sectorialSelect);
   }
 
-  // Modificada: solo llena actividades
+  // Modificada: solo llena actividades con checkboxes
   function onSectorialChange() {
     const macroObj = MACROSECTOR_DATA.find(m => m.value === macrosectorSelect?.value);
-    if (!macroObj || !sectorialSelect || !actividadSelect || !actividadCodigoInput) return;
+    if (!macroObj || !sectorialSelect || !actividadesContainer) return;
 
-    resetSelect(actividadSelect, "Selecciona una actividad económica", { disabled: false });
-    actividadCodigoInput.value = "";
-    showSelect(actividadSelect);
+    hideCheckboxContainer();
+    if (actividadesHiddenInput) actividadesHiddenInput.value = "";
+    if (codigosHiddenInput) codigosHiddenInput.value = "";
 
     // Caso nivel extra (COMERCIO / TRANSPORTE): actividades dependen de subsectorial + sectorial
     if (macrosectoresConNivelExtra.includes(macroObj.value)) {
@@ -462,27 +554,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!secObj || !Array.isArray(secObj.actividades)) return;
 
-      secObj.actividades.forEach(act => {
-        const opt = document.createElement("option");
-        opt.value = act.name;
-        opt.textContent = `${act.name} [${act.code}]`;
-        opt.dataset.code = act.code;
-        actividadSelect.appendChild(opt);
-      });
-
-      enableSelect(actividadSelect);
+      fillActividadesCheckboxes(secObj.actividades);
       return;
     }
 
     // Caso normal (3 niveles): actividades dependen de macroObj.sectoriales
     fillActividadesFromSectorial(macroObj, sectorialSelect.value);
-    enableSelect(actividadSelect);
-  }
-
-  function onActividadChange() {
-    if (!actividadSelect || !actividadCodigoInput) return;
-    const selected = actividadSelect.selectedOptions[0];
-    actividadCodigoInput.value = selected?.dataset.code || "";
   }
 
   // -----------------------------
@@ -512,8 +589,9 @@ document.addEventListener("DOMContentLoaded", () => {
       macrosectorSelect.addEventListener("change", () => {
         onMacrosectorChange();
         // al cambiar macro, limpiar actividades
-        if (actividadSelect) resetSelect(actividadSelect, "Selecciona una actividad económica");
-        if (actividadCodigoInput) actividadCodigoInput.value = "";
+        hideCheckboxContainer();
+        if (actividadesHiddenInput) actividadesHiddenInput.value = "";
+        if (codigosHiddenInput) codigosHiddenInput.value = "";
       });
     }
 
@@ -531,19 +609,18 @@ document.addEventListener("DOMContentLoaded", () => {
         fillSectorialesFromSubsectorial(macroObj, subsectorialSelect.value);
 
         // Ocultar actividades hasta que elijan sectorial
-        resetSelect(actividadSelect, "Selecciona una actividad económica");
-        hideSelect(actividadSelect);
-        if (actividadCodigoInput) actividadCodigoInput.value = "";
+        hideCheckboxContainer();
+        if (actividadesHiddenInput) actividadesHiddenInput.value = "";
+        if (codigosHiddenInput) codigosHiddenInput.value = "";
       });
-    }
-
-    if (actividadSelect) {
-      actividadSelect.addEventListener("change", onActividadChange);
     }
 
     // Estado inicial económicos
     if (sectorialSelect) resetSelect(sectorialSelect, "Selecciona un sectorial");
-    if (actividadSelect) resetSelect(actividadSelect, "Selecciona una actividad económica");
+    hideCheckboxContainer();
     if (subsectorialSelect) hideSelect(subsectorialSelect);
+
+    // Pre-poblar checkboxes si hay datos existentes (para edición)
+    preloadExistingActividades();
   })();
 });

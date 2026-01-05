@@ -5,6 +5,11 @@ from accounts.models import EmpresaProfile, Establecimiento
 class Dimension(models.Model):
 	nombre = models.CharField(max_length=100)
 	descripcion = models.TextField(blank=True)
+	orden = models.IntegerField(default=0, help_text="Orden de presentación de la dimensión")
+	
+	class Meta:
+		ordering = ['orden', 'id']
+	
 	def __str__(self):
 		return self.nombre
 
@@ -12,6 +17,11 @@ class Pregunta(models.Model):
 	dimension = models.ForeignKey(Dimension, on_delete=models.CASCADE)
 	texto = models.CharField(max_length=255)
 	tipo = models.CharField(max_length=20, choices=[('texto','Texto'),('opcion','Opción múltiple')], default='texto')
+	orden = models.IntegerField(default=0, help_text="Orden de la pregunta dentro de su dimensión")
+	
+	class Meta:
+		ordering = ['dimension__orden', 'orden', 'id']
+	
 	def __str__(self):
 		return self.texto
 

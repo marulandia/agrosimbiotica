@@ -1,0 +1,34 @@
+{% extends 'home/base.html' %}
+{% block content %}
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card shadow">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Confirmar Eliminación</h4>
+        </div>
+        <div class="card-body">
+            <p class="lead">¿Estás seguro de que deseas eliminar este diagnóstico?</p>
+            <div class="alert alert-warning">
+                <strong>Establecimiento:</strong> {{ cuestionario.establecimiento.nombre_establecimiento }}<br>
+                <strong>Fecha de inicio:</strong> {{ cuestionario.fecha_inicio|date:'d/m/Y H:i' }}<br>
+                <strong>Estado:</strong> 
+                {% if cuestionario.completado %}
+                    <span class="badge bg-success">Completado</span>
+                {% else %}
+                    <span class="badge bg-warning">En progreso</span>
+                {% endif %}
+            </div>
+            <p class="text-danger"><strong>Esta acción no se puede deshacer.</strong></p>
+            
+            <form method="post" class="d-flex gap-2">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Sí, eliminar
+                </button>
+                <a href="{% url 'diagnostico:historico_establecimiento' %}" class="btn btn-secondary">
+                    <i class="bi bi-x-circle"></i> Cancelar
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -113,6 +113,18 @@ def crear_usuario(request):
             if tipo_usuario == 'juridica':
                 contacto_mismo = request.POST.get('empresa_contacto_mismo', None)
                 telefono_usuario = request.POST.get('telefono', '')
+                
+                # Parsear actividades económicas (arrays JSON)
+                import json
+                actividades_economicas = request.POST.get('actividades_economicas', '[]')
+                actividad_economica_codigos = request.POST.get('actividad_economica_codigos', '[]')
+                try:
+                    actividades_list = json.loads(actividades_economicas) if actividades_economicas else []
+                    codigos_list = json.loads(actividad_economica_codigos) if actividad_economica_codigos else []
+                except json.JSONDecodeError:
+                    actividades_list = []
+                    codigos_list = []
+                
                 if contacto_mismo:
                     # Usar datos de usuario
                     empresa_contacto_nombre = user.first_name or request.POST.get('first_name', '')
@@ -130,6 +142,8 @@ def crear_usuario(request):
                     rol=request.POST.get('rol', ''),
                     rol_otro=request.POST.get('rol_otro', ''),
                     macrosector=request.POST.get('macrosector', ''),
+                    actividades_economicas=actividades_list,
+                    actividad_economica_codigos=codigos_list,
                     nombre=user.first_name or request.POST.get('first_name', ''),
                     apellido=user.last_name or request.POST.get('last_name', ''),
                     telefono=telefono_usuario,
@@ -169,11 +183,17 @@ def lista_empresas(request):
 
 # ELIMINAR EMPRESA
 @login_required
-def eliminar_empresa(request):
-    empresa = get_object_or_404(EmpresaProfile, user=request.user)
+def eliminar_empresa(request, pk):
+    empresa = get_object_or_404(EmpresaProfile, pk=pk, user=request.user)
     if request.method == 'POST':
+        nombre_empresa = empresa.empresa
         empresa.delete()
-        return redirect('usuarios:logout')
+        messages.success(request, f'Empresa "{nombre_empresa}" eliminada exitosamente.')
+        # Si aún tiene empresas, redirigir a perfil_usuario, si no, a logout
+        if EmpresaProfile.objects.filter(user=request.user).exists():
+            return redirect('usuarios:perfil_usuario')
+        else:
+            return redirect('usuarios:logout')
     return render(request, 'empresas/eliminar_empresa.html', {'empresa': empresa})
 
 
@@ -183,11 +203,8 @@ def eliminar_empresa(request):
 # Registro de empresa (solo datos de empresa y contacto)
 @login_required
 def crear_empresa(request):
-    # Permitir crear más de una empresa por usuario si el modelo lo permite, si no, mantener lógica actual
-    # Si solo se permite una empresa por usuario, redirigir a perfil_usuario tras crear
-    empresa = EmpresaProfile.objects.filter(user=request.user).first()
-    if empresa:
-        return redirect('usuarios:perfil_empresa', pk=empresa.pk)
+    import json
+    # Permitir crear múltiples empresas por usuario
 
     if request.method == 'POST':
         form = EmpresaForm(request.POST)
@@ -197,6 +214,17 @@ def crear_empresa(request):
             empresa.rol = form.cleaned_data.get('rol')
             empresa.rol_otro = form.cleaned_data.get('rol_otro') if form.cleaned_data.get('rol') == 'otro' else ''
             empresa.macrosector = form.cleaned_data.get('macrosector')
+            
+            # Parsear actividades económicas (arrays JSON)
+            actividades_economicas = request.POST.get('actividades_economicas', '[]')
+            actividad_economica_codigos = request.POST.get('actividad_economica_codigos', '[]')
+            try:
+                empresa.actividades_economicas = json.loads(actividades_economicas) if actividades_economicas else []
+                empresa.actividad_economica_codigos = json.loads(actividad_economica_codigos) if actividad_economica_codigos else []
+            except json.JSONDecodeError:
+                empresa.actividades_economicas = []
+                empresa.actividad_economica_codigos = []
+            
             empresa.save()
             form.save_m2m()  # Para roles_secundarios
             from .models import Establecimiento
@@ -210,7 +238,7 @@ def crear_empresa(request):
                 tipo_establecimiento="Principal"
             )
             messages.success(request, 'EMPRESA CREADA CON ÉXITO')
-            return redirect('usuarios:perfil_empresa', pk=empresa.pk)
+            return redirect('usuarios:perfil_usuario')  # Redirigir a perfil de usuario para ver todas las empresas
         else:
             # Form inválido: mostrar errores específicos
             error_msg = 'Error al crear empresa. '
@@ -271,15 +299,32 @@ def logout_usuario(request):
 
 # Edición de perfil de empresa
 @login_required
-def editar_empresa(request):
-    empresa = get_object_or_404(EmpresaProfile, user=request.user)
+def editar_empresa(request, pk):
+    import json
+    empresa = get_object_or_404(EmpresaProfile, pk=pk, user=request.user)
     if request.method == 'POST':
         form = EmpresaForm(request.POST, instance=empresa)
         if form.is_valid():
-            form.save()
+            empresa = form.save(commit=False)
+            
+            # Parsear actividades económicas (arrays JSON)
+            actividades_economicas = request.POST.get('actividades_economicas', '[]')
+            actividad_economica_codigos = request.POST.get('actividad_economica_codigos', '[]')
+            try:
+                empresa.actividades_economicas = json.loads(actividades_economicas) if actividades_economicas else []
+                empresa.actividad_economica_codigos = json.loads(actividad_economica_codigos) if actividad_economica_codigos else []
+            except json.JSONDecodeError:
+                empresa.actividades_economicas = []
+                empresa.actividad_economica_codigos = []
+            
+            empresa.save()
+            form.save_m2m()
             return redirect('usuarios:perfil_empresa', pk=empresa.pk)
     else:
         form = EmpresaForm(instance=empresa)
+        # Serializar arrays para JavaScript
+        empresa.actividades_economicas_json = json.dumps(empresa.actividades_economicas or [])
+        empresa.actividad_economica_codigos_json = json.dumps(empresa.actividad_economica_codigos or [])
     return render(request, 'empresas/editar_empresa.html', {'form': form})
 
 

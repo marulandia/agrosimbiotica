@@ -1,13 +1,158 @@
 {% extends 'home/base.html' %}
+{% load diagnostico_tags %}
 {% block content %}
-<h2>Pregunta {{ pregunta.orden }} de {{ total_preguntas }}</h2>
-<p><strong>{{ pregunta.texto }}</strong></p>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit" class="btn btn-primary">Responder</button>
-</form>
-{% if respuesta %}
-    <p class="text-success">Respuesta guardada.</p>
-{% endif %}
+<div class="container mt-5" style="max-width: 900px;">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    <div class="mb-4">
+        <h3 class="text-center">Diagnóstico de Economía Circular</h3>
+        <p class="text-center text-muted">Dimensión {{ dimension_actual }} de {{ total_dimensiones }}</p>
+        <div class="progress" style="height: 25px;">
+            {% widthratio dimension_actual total_dimensiones 100 as progress_width %}
+            <div class="progress-bar bg-success" role="progressbar" 
+                 style="width: {{ progress_width }}%;" 
+                 aria-valuenow="{{ dimension_actual }}" 
+                 aria-valuemin="0" 
+                 aria-valuemax="{{ total_dimensiones }}">
+                {{ dimension_actual }} / {{ total_dimensiones }}
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0"><i class="bi bi-clipboard-check"></i> {{ dimension.nombre }}</h4>
+            {% if dimension.descripcion %}
+                <small>{{ dimension.descripcion }}</small>
+            {% endif %}
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                
+                {% for pregunta in preguntas %}
+                    <div class="mb-4 pb-3 {% if not forloop.last %}border-bottom{% endif %}">
+                        <p class="fw-bold mb-3">{{ pregunta.texto }}</p>
+                        
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="pregunta_{{ pregunta.id }}" 
+                                   id="si_{{ pregunta.id }}" value="1" 
+                                   {% if respuestas_existentes|get_item:pregunta.id == '1' %}checked{% endif %} required>
+                            <label class="btn btn-outline-success btn-lg" for="si_{{ pregunta.id }}">
+                                <i class="bi bi-check-circle"></i> Sí
+                            </label>
+                            
+                            <input type="radio" class="btn-check" name="pregunta_{{ pregunta.id }}" 
+                                   id="no_{{ pregunta.id }}" value="0"
+                                   {% if respuestas_existentes|get_item:pregunta.id == '0' %}checked{% endif %}>
+                            <label class="btn btn-outline-danger btn-lg" for="no_{{ pregunta.id }}">
+                                <i class="bi bi-x-circle"></i> No
+                            </label>
+                        </div>
+                    </div>
+                {% endfor %}
+                
+                <div class="d-flex gap-2 mt-4 flex-wrap">
+                    <a href="{% url 'usuarios:perfil_usuario' %}" 
+                       class="btn btn-outline-danger btn-lg"
+                       onclick="return confirmarSalida();">
+                        <i class="bi bi-x-circle"></i> Cancelar
+                    </a>
+                    {% if dimension_anterior_id %}
+                    <a href="{% url 'diagnostico:responder_pregunta' cuestionario.id dimension_anterior_id %}" 
+                       class="btn btn-outline-secondary btn-lg"
+                       onclick="return confirmarSalida();">
+                        <i class="bi bi-arrow-left-circle"></i> Volver
+                    </a>
+                    {% endif %}
+                    <button type="submit" name="guardar_parcial" value="1" class="btn btn-warning btn-lg" formnovalidate>
+                        <i class="bi bi-save"></i> Guardar y continuar después
+                    </button>
+                    <button type="submit" class="btn btn-success btn-lg flex-grow-1">
+                        <i class="bi bi-arrow-right-circle"></i> 
+                        {% if dimension_actual == total_dimensiones %}
+                            Finalizar Diagnóstico
+                        {% else %}
+                            Continuar a la siguiente dimensión
+                        {% endif %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.btn-check:checked + .btn-outline-success {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: white;
+}
+.btn-check:checked + .btn-outline-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: white;
+}
+</style>
+
+<script>
+let formularioModificado = false;
+
+// Detectar cambios en el formulario
+document.addEventListener('DOMContentLoaded', function() {
+    const inputs = document.querySelectorAll('input[type="radio"]');
+    inputs.forEach(input => {
+        input.addEventListener('change', function() {
+            formularioModificado = true;
+        });
+    });
+    
+    // Capturar envío de formulario para no mostrar alerta
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function() {
+        formularioModificado = false;
+    });
+});
+
+function confirmarSalida() {
+    if (formularioModificado) {
+        return confirm('Tienes cambios sin guardar. ¿Deseas salir sin guardar?');
+    }
+    return true;
+}
+
+// Alerta al intentar salir de la página
+window.addEventListener('beforeunload', function(e) {
+    if (formularioModificado) {
+        e.preventDefault();
+        e.returnValue = '';
+    }
+});
+
+// Aplicar confirmación a todos los enlaces externos al formulario
+document.addEventListener('DOMContentLoaded', function() {
+    const linksExternos = document.querySelectorAll('a:not([href^="#"])');
+    linksExternos.forEach(link => {
+        // Excluir el botón de volver que ya tiene su propio onclick
+        if (!link.hasAttribute('onclick')) {
+            link.addEventListener('click', function(e) {
+                if (formularioModificado && !link.closest('form')) {
+                    if (!confirm('Tienes cambios sin guardar. ¿Deseas salir sin guardar?')) {
+                        e.preventDefault();
+                    } else {
+                        formularioModificado = false;
+                    }
+                }
+            });
+        }
+    });
+});
+</script>
 {% endblock %}
