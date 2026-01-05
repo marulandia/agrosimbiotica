@@ -365,3 +365,257 @@ class GestionResiduo(models.Model):
     
     def __str__(self):
         return f"{self.get_tipo_gestion_display()} - {self.residuo.get_tipo_display()}"
+
+
+# =======================================================================================
+# MODELOS PARA CARACTERIZACIÓN PRODUCTIVA
+# =======================================================================================
+
+class CaracterizacionProductiva(models.Model):
+    """
+    Caracterización productiva por actividad económica.
+    Una empresa puede tener múltiples caracterizaciones (una por cada actividad económica).
+    """
+    empresa = models.ForeignKey(
+        EmpresaProfile,
+        on_delete=models.CASCADE,
+        related_name='caracterizaciones_productivas',
+        verbose_name="Empresa"
+    )
+    actividad_economica = models.CharField(
+        max_length=200,
+        verbose_name="Actividad económica"
+    )
+    actividad_economica_codigo = models.CharField(
+        max_length=50,
+        blank=True,
+        verbose_name="Código actividad económica"
+    )
+    fecha_creacion = models.DateTimeField(auto_now_add=True)
+    fecha_actualizacion = models.DateTimeField(auto_now=True)
+    completado = models.BooleanField(
+        default=False,
+        verbose_name="¿Caracterización completada?"
+    )
+    
+    # Comercialización
+    comercializacion_interna = models.BooleanField(
+        default=False,
+        verbose_name="Comercialización interna"
+    )
+    comercializacion_externa = models.BooleanField(
+        default=False,
+        verbose_name="Comercialización externa"
+    )
+    
+    ALCANCE_GEOGRAFICO_CHOICES = [
+        ('local', 'Local/Regional'),
+        ('nacional', 'Nacional'),
+        ('internacional', 'Internacional'),
+    ]
+    alcance_geografico = models.CharField(
+        max_length=20,
+        choices=ALCANCE_GEOGRAFICO_CHOICES,
+        blank=True,
+        verbose_name="Alcance geográfico"
+    )
+    
+    # Regiones de comercialización (si es nacional)
+    regiones_comercializacion = models.JSONField(
+        blank=True,
+        null=True,
+        default=list,
+        verbose_name="Regiones de comercialización"
+    )
+    
+    class Meta:
+        verbose_name = "Caracterización Productiva"
+        verbose_name_plural = "Caracterizaciones Productivas"
+        ordering = ['-fecha_actualizacion']
+        unique_together = ['empresa', 'actividad_economica']
+    
+    def __str__(self):
+        return f"{self.empresa.empresa} - {self.actividad_economica}"
+
+
+class EspecieProducida(models.Model):
+    """
+    Especies/tipos producidos dentro de una caracterización productiva.
+    """
+    caracterizacion = models.ForeignKey(
+        CaracterizacionProductiva,
+        on_delete=models.CASCADE,
+        related_name='especies_producidas',
+        verbose_name="Caracterización productiva"
+    )
+    nombre_especie = models.CharField(
+        max_length=200,
+        verbose_name="Nombre de la especie/tipo"
+    )
+    es_otro = models.BooleanField(
+        default=False,
+        verbose_name="¿Es 'Otro'?"
+    )
+    descripcion_otro = models.CharField(
+        max_length=200,
+        blank=True,
+        verbose_name="Descripción si es 'Otro'"
+    )
+    
+    # Cantidad producida
+    cantidad = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        verbose_name="Cantidad producida"
+    )
+    
+    UNIDAD_CHOICES = [
+        ('kg_año', 'kg/año'),
+        ('ton_año', 'toneladas/año'),
+        ('kg_temporada', 'kg/temporada'),
+        ('ton_temporada', 'toneladas/temporada'),
+        ('unidades_año', 'unidades/año'),
+        ('litros_año', 'litros/año'),
+    ]
+    unidad = models.CharField(
+        max_length=20,
+        choices=UNIDAD_CHOICES,
+        default='kg_año',
+        verbose_name="Unidad de medida"
+    )
+    
+    class Meta:
+        verbose_name = "Especie Producida"
+        verbose_name_plural = "Especies Producidas"
+        ordering = ['nombre_especie']
+    
+    def __str__(self):
+        if self.es_otro:
+            return f"{self.descripcion_otro} (Otro)"
+        return self.nombre_especie
+
+
+class TemporalidadProductiva(models.Model):
+    """
+    Matriz de labores × meses.
+    Registra qué labores se realizan en qué meses del año.
+    """
+    caracterizacion = models.ForeignKey(
+        CaracterizacionProductiva,
+        on_delete=models.CASCADE,
+        related_name='temporalidades',
+        verbose_name="Caracterización productiva"
+    )
+    labor = models.CharField(
+        max_length=200,
+        verbose_name="Labor/Actividad productiva"
+    )
+    labor_codigo = models.CharField(
+        max_length=50,
+        blank=True,
+        verbose_name="Código de labor"
+    )
+    
+    # Meses (1=enero, 12=diciembre)
+    enero = models.BooleanField(default=False)
+    febrero = models.BooleanField(default=False)
+    marzo = models.BooleanField(default=False)
+    abril = models.BooleanField(default=False)
+    mayo = models.BooleanField(default=False)
+    junio = models.BooleanField(default=False)
+    julio = models.BooleanField(default=False)
+    agosto = models.BooleanField(default=False)
+    septiembre = models.BooleanField(default=False)
+    octubre = models.BooleanField(default=False)
+    noviembre = models.BooleanField(default=False)
+    diciembre = models.BooleanField(default=False)
+    
+    class Meta:
+        verbose_name = "Temporalidad Productiva"
+        verbose_name_plural = "Temporalidades Productivas"
+        unique_together = ['caracterizacion', 'labor_codigo']
+    
+    def __str__(self):
+        return f"{self.caracterizacion.actividad_economica} - {self.labor}"
+    
+    def tiene_meses_activos(self):
+        """Verifica si al menos un mes está marcado"""
+        return any([
+            self.enero, self.febrero, self.marzo, self.abril,
+            self.mayo, self.junio, self.julio, self.agosto,
+            self.septiembre, self.octubre, self.noviembre, self.diciembre
+        ])
+    
+    def meses_activos(self):
+        """Retorna lista de números de meses activos (1-12)"""
+        meses = []
+        if self.enero: meses.append(1)
+        if self.febrero: meses.append(2)
+        if self.marzo: meses.append(3)
+        if self.abril: meses.append(4)
+        if self.mayo: meses.append(5)
+        if self.junio: meses.append(6)
+        if self.julio: meses.append(7)
+        if self.agosto: meses.append(8)
+        if self.septiembre: meses.append(9)
+        if self.octubre: meses.append(10)
+        if self.noviembre: meses.append(11)
+        if self.diciembre: meses.append(12)
+        return meses
+
+
+class ResiduoDerivado(models.Model):
+    """
+    Residuos derivados automáticamente de las labores productivas.
+    La empresa solo confirma o descarta.
+    """
+    caracterizacion = models.ForeignKey(
+        CaracterizacionProductiva,
+        on_delete=models.CASCADE,
+        related_name='residuos_derivados',
+        verbose_name="Caracterización productiva"
+    )
+    tipo_residuo = models.CharField(
+        max_length=200,
+        verbose_name="Tipo de residuo"
+    )
+    residuo_codigo = models.CharField(
+        max_length=50,
+        blank=True,
+        verbose_name="Código de residuo"
+    )
+    descripcion = models.TextField(
+        blank=True,
+        verbose_name="Descripción del residuo"
+    )
+    
+    # Confirmación de generación
+    ESTADO_CHOICES = [
+        ('propuesto', 'Propuesto por el sistema'),
+        ('confirmado', 'Confirmado por la empresa'),
+        ('descartado', 'Descartado por la empresa'),
+    ]
+    estado = models.CharField(
+        max_length=20,
+        choices=ESTADO_CHOICES,
+        default='propuesto',
+        verbose_name="Estado"
+    )
+    
+    # Relación con las labores que lo generan
+    labores_asociadas = models.JSONField(
+        blank=True,
+        null=True,
+        default=list,
+        verbose_name="Labores que generan este residuo"
+    )
+    
+    class Meta:
+        verbose_name = "Residuo Derivado"
+        verbose_name_plural = "Residuos Derivados"
+        unique_together = ['caracterizacion', 'residuo_codigo']
+    
+    def __str__(self):
+        return f"{self.tipo_residuo} - {self.get_estado_display()}"

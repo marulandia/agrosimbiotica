@@ -1,0 +1,93 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block title %}Caracterización Productiva - {{ empresa.razon_social }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2>Caracterización Productiva</h2>
+                    <p class="text-muted">{{ empresa.razon_social }}</p>
+                </div>
+                <a href="{% url 'usuarios:perfil_empresa' empresa.pk %}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Volver
+                </a>
+            </div>
+
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle"></i>
+                <strong>Sobre este formulario:</strong> Caracterice qué produce su empresa, cuándo y cómo lo hace.
+                Complete un formulario para cada actividad económica que realiza.
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="row">
+                {% for caracterizacion in caracterizaciones %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                {{ caracterizacion.get_actividad_economica_display }}
+                            </h5>
+                            
+                            {% if caracterizacion.completado %}
+                            <span class="badge bg-success mb-3">
+                                <i class="bi bi-check-circle"></i> Completado
+                            </span>
+                            {% else %}
+                            <span class="badge bg-warning text-dark mb-3">
+                                <i class="bi bi-hourglass-split"></i> Incompleto
+                            </span>
+                            {% endif %}
+
+                            <div class="small text-muted mb-3">
+                                <div><strong>Especies:</strong> {{ caracterizacion.especieproducida_set.count }}</div>
+                                <div><strong>Labores:</strong> {{ caracterizacion.temporalidadproductiva_set.count }}</div>
+                                <div><strong>Residuos confirmados:</strong> {{ caracterizacion.residuoderivado_set.filter|length }}</div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                {% if caracterizacion.completado %}
+                                <a href="{% url 'usuarios:caracterizacion_especies' caracterizacion.pk %}" 
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-pencil"></i> Editar
+                                </a>
+                                {% else %}
+                                <a href="{% url 'usuarios:caracterizacion_especies' caracterizacion.pk %}" 
+                                   class="btn btn-primary btn-sm">
+                                    <i class="bi bi-play-circle"></i> Continuar
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light small text-muted">
+                            Última actualización: {{ caracterizacion.fecha_actualizacion|date:"d/m/Y" }}
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        No hay actividades económicas registradas para esta empresa.
+                        <a href="{% url 'usuarios:editar_empresa' empresa.pk %}">Edite el perfil de empresa</a> 
+                        para agregar actividades económicas.
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

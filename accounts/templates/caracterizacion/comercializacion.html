@@ -1,0 +1,281 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block title %}Comercialización{% endblock %}
+
+{% block extra_css %}
+<style>
+    .region-checkbox-container {
+        transition: all 0.3s ease;
+    }
+    .region-checkbox-container.disabled {
+        opacity: 0.4;
+        pointer-events: none;
+    }
+    #regionesContainer {
+        display: none;
+    }
+    #regionesContainer.active {
+        display: block;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- Progress indicator -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="text-muted mb-0">Paso 4 de 4</h6>
+                    <a href="{% url 'usuarios:caracterizacion_residuos' caracterizacion.pk %}" 
+                       class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+                </div>
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar" role="progressbar" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <h2 class="mb-3">Comercialización de su Producción</h2>
+            <p class="text-muted">{{ caracterizacion.get_actividad_economica_display }}</p>
+
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle"></i>
+                Indique cómo comercializa su producción. Esta información nos ayuda a entender su alcance de mercado.
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" id="comercializacionForm">
+                {% csrf_token %}
+                
+                <!-- Ámbito de comercialización -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Ámbito de Comercialización</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">¿Dónde comercializa principalmente su producción?</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="form-check">
+                                            <input class="form-check-input" 
+                                                   type="checkbox" 
+                                                   name="comercializacion_interna" 
+                                                   value="1"
+                                                   id="comercializacion_interna"
+                                                   {% if caracterizacion.comercializacion_interna %}checked{% endif %}>
+                                            <label class="form-check-label" for="comercializacion_interna">
+                                                <strong>Comercialización Interna</strong>
+                                            </label>
+                                        </div>
+                                        <p class="small text-muted mt-2 mb-0">
+                                            Venta o transferencia dentro de la misma empresa o grupo empresarial
+                                            (autoconsumo, procesamiento propio, etc.)
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="form-check">
+                                            <input class="form-check-input" 
+                                                   type="checkbox" 
+                                                   name="comercializacion_externa" 
+                                                   value="1"
+                                                   id="comercializacion_externa"
+                                                   {% if caracterizacion.comercializacion_externa %}checked{% endif %}>
+                                            <label class="form-check-label" for="comercializacion_externa">
+                                                <strong>Comercialización Externa</strong>
+                                            </label>
+                                        </div>
+                                        <p class="small text-muted mt-2 mb-0">
+                                            Venta a terceros (clientes, distribuidores, mercados, exportación, etc.)
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alcance geográfico -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0">Alcance Geográfico</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">¿Cuál es el alcance geográfico de su comercialización?</p>
+                        
+                        <div class="mb-4">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" 
+                                       type="radio" 
+                                       name="alcance_geografico" 
+                                       value="local"
+                                       id="alcance_local"
+                                       {% if caracterizacion.alcance_geografico == 'local' %}checked{% endif %}>
+                                <label class="form-check-label" for="alcance_local">
+                                    <strong>Local/Regional</strong>
+                                    <small class="d-block text-muted">Dentro de la región</small>
+                                </label>
+                            </div>
+
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" 
+                                       type="radio" 
+                                       name="alcance_geografico" 
+                                       value="nacional"
+                                       id="alcance_nacional"
+                                       {% if caracterizacion.alcance_geografico == 'nacional' %}checked{% endif %}>
+                                <label class="form-check-label" for="alcance_nacional">
+                                    <strong>Nacional</strong>
+                                    <small class="d-block text-muted">Múltiples regiones de Chile</small>
+                                </label>
+                            </div>
+
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" 
+                                       type="radio" 
+                                       name="alcance_geografico" 
+                                       value="internacional"
+                                       id="alcance_internacional"
+                                       {% if caracterizacion.alcance_geografico == 'internacional' %}checked{% endif %}>
+                                <label class="form-check-label" for="alcance_internacional">
+                                    <strong>Internacional</strong>
+                                    <small class="d-block text-muted">Exportación</small>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Regiones (solo si es nacional) -->
+                        <div id="regionesContainer" class="{% if caracterizacion.alcance_geografico == 'nacional' %}active{% endif %}">
+                            <hr>
+                            <h6 class="mb-3">Seleccione las regiones donde comercializa:</h6>
+                            
+                            <div class="row">
+                                {% for codigo, nombre in regiones_choices %}
+                                <div class="col-md-4 col-lg-3 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input region-checkbox" 
+                                               type="checkbox" 
+                                               name="regiones_comercializacion" 
+                                               value="{{ codigo }}"
+                                               id="region_{{ codigo }}"
+                                               {% if codigo in caracterizacion.regiones_comercializacion %}checked{% endif %}>
+                                        <label class="form-check-label small" for="region_{{ codigo }}">
+                                            {{ nombre }}
+                                        </label>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-success">
+                    <i class="bi bi-check-circle"></i>
+                    <strong>¡Último paso!</strong> Al completar este formulario, su caracterización productiva quedará registrada.
+                    Podrá editarla en cualquier momento.
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'usuarios:caracterizacion_residuos' caracterizacion.pk %}" 
+                       class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Anterior
+                    </a>
+                    <button type="submit" class="btn btn-success btn-lg">
+                        <i class="bi bi-check-circle"></i> Completar Caracterización
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const alcanceRadios = document.querySelectorAll('input[name="alcance_geografico"]');
+    const regionesContainer = document.getElementById('regionesContainer');
+    const regionCheckboxes = document.querySelectorAll('.region-checkbox');
+
+    // Mostrar/ocultar regiones según alcance
+    function toggleRegiones() {
+        const alcanceNacional = document.getElementById('alcance_nacional');
+        
+        if (alcanceNacional && alcanceNacional.checked) {
+            regionesContainer.classList.add('active');
+        } else {
+            regionesContainer.classList.remove('active');
+            // Desmarcar todas las regiones
+            regionCheckboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+        }
+    }
+
+    // Event listeners para cambios de alcance
+    alcanceRadios.forEach(radio => {
+        radio.addEventListener('change', toggleRegiones);
+    });
+
+    // Inicializar estado
+    toggleRegiones();
+
+    // Validación del formulario
+    document.getElementById('comercializacionForm').addEventListener('submit', function(e) {
+        // Validar que se haya seleccionado al menos un tipo de comercialización
+        const comercializacionInterna = document.getElementById('comercializacion_interna').checked;
+        const comercializacionExterna = document.getElementById('comercializacion_externa').checked;
+
+        if (!comercializacionInterna && !comercializacionExterna) {
+            e.preventDefault();
+            alert('Debe seleccionar al menos un ámbito de comercialización (Interna o Externa).');
+            return false;
+        }
+
+        // Validar que se haya seleccionado un alcance geográfico
+        const alcanceSeleccionado = document.querySelector('input[name="alcance_geografico"]:checked');
+        if (!alcanceSeleccionado) {
+            e.preventDefault();
+            alert('Debe seleccionar un alcance geográfico.');
+            return false;
+        }
+
+        // Si es nacional, validar que se hayan seleccionado regiones
+        if (alcanceSeleccionado.value === 'nacional') {
+            const regionesSeleccionadas = document.querySelectorAll('.region-checkbox:checked');
+            if (regionesSeleccionadas.length === 0) {
+                e.preventDefault();
+                alert('Debe seleccionar al menos una región para comercialización nacional.');
+                return false;
+            }
+        }
+
+        // Confirmar envío
+        if (!confirm('¿Está seguro de completar la caracterización productiva? Podrá editarla posteriormente si lo necesita.')) {
+            e.preventDefault();
+            return false;
+        }
+    });
+});
+</script>
+{% endblock %}

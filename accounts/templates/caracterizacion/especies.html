@@ -1,0 +1,190 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block title %}Especies Producidas{% endblock %}
+
+{% block extra_css %}
+<style>
+    .especie-item {
+        transition: all 0.3s ease;
+    }
+    .especie-item.selected {
+        background-color: #e7f3ff;
+        border-left: 4px solid #0d6efd;
+    }
+    .cantidad-inputs {
+        display: none;
+    }
+    .cantidad-inputs.active {
+        display: block;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- Progress indicator -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="text-muted mb-0">Paso 1 de 4</h6>
+                    <a href="{% url 'usuarios:caracterizacion_productiva' caracterizacion.empresa.pk %}" 
+                       class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+                </div>
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar" role="progressbar" style="width: 25%"></div>
+                </div>
+            </div>
+
+            <h2 class="mb-3">Especies o Tipos Producidos</h2>
+            <p class="text-muted">{{ caracterizacion.get_actividad_economica_display }}</p>
+
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle"></i>
+                Seleccione las especies o tipos que produce e indique la cantidad estimada anual.
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" id="especiesForm">
+                {% csrf_token %}
+                
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Seleccione Especies</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            {% for especie in especies_disponibles %}
+                            <div class="col-md-6 mb-3">
+                                <div class="especie-item p-3 border rounded">
+                                    <div class="form-check">
+                                        <input class="form-check-input especie-checkbox" 
+                                               type="checkbox" 
+                                               name="especies_seleccionadas" 
+                                               value="{{ especie.codigo }}"
+                                               id="especie_{{ especie.codigo }}"
+                                               {% if especie.codigo in especies_seleccionadas %}checked{% endif %}>
+                                        <label class="form-check-label" for="especie_{{ especie.codigo }}">
+                                            <strong>{{ especie.nombre }}</strong>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="cantidad-inputs mt-3 {% if especie.codigo in especies_seleccionadas %}active{% endif %}" 
+                                         id="inputs_{{ especie.codigo }}">
+                                        <div class="row g-2">
+                                            <div class="col-7">
+                                                <input type="number" 
+                                                       class="form-control form-control-sm" 
+                                                       name="cantidad_{{ especie.codigo }}"
+                                                       placeholder="Cantidad"
+                                                       step="0.01"
+                                                       min="0">
+                                            </div>
+                                            <div class="col-5">
+                                                <select class="form-select form-select-sm" 
+                                                        name="unidad_{{ especie.codigo }}">
+                                                    <option value="kg/año">kg/año</option>
+                                                    <option value="ton/año">ton/año</option>
+                                                    <option value="unidades/año">unid/año</option>
+                                                    <option value="litros/año">l/año</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        
+                                        {% if especie.codigo == 'otro' %}
+                                        <input type="text" 
+                                               class="form-control form-control-sm mt-2" 
+                                               name="descripcion_otro"
+                                               placeholder="Especifique qué produce">
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'usuarios:caracterizacion_productiva' caracterizacion.empresa.pk %}" 
+                       class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        Siguiente: Temporalidad <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Manejar checkboxes de especies
+    const checkboxes = document.querySelectorAll('.especie-checkbox');
+    
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            const codigo = this.value;
+            const inputsDiv = document.getElementById('inputs_' + codigo);
+            const especieItem = this.closest('.especie-item');
+            
+            if (this.checked) {
+                inputsDiv.classList.add('active');
+                especieItem.classList.add('selected');
+            } else {
+                inputsDiv.classList.remove('active');
+                especieItem.classList.remove('selected');
+                // Limpiar inputs
+                inputsDiv.querySelectorAll('input').forEach(input => input.value = '');
+            }
+        });
+    });
+
+    // Validación del formulario
+    document.getElementById('especiesForm').addEventListener('submit', function(e) {
+        const checkedBoxes = document.querySelectorAll('.especie-checkbox:checked');
+        
+        if (checkedBoxes.length === 0) {
+            e.preventDefault();
+            alert('Debe seleccionar al menos una especie.');
+            return false;
+        }
+
+        // Validar que cada especie seleccionada tenga cantidad
+        let valid = true;
+        checkedBoxes.forEach(checkbox => {
+            const codigo = checkbox.value;
+            const cantidadInput = document.querySelector(`input[name="cantidad_${codigo}"]`);
+            
+            if (!cantidadInput.value || parseFloat(cantidadInput.value) <= 0) {
+                valid = false;
+                cantidadInput.classList.add('is-invalid');
+            } else {
+                cantidadInput.classList.remove('is-invalid');
+            }
+        });
+
+        if (!valid) {
+            e.preventDefault();
+            alert('Debe indicar una cantidad válida para cada especie seleccionada.');
+            return false;
+        }
+    });
+});
+</script>
+{% endblock %}

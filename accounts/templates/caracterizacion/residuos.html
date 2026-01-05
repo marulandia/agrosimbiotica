@@ -1,0 +1,235 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block title %}Residuos Derivados{% endblock %}
+
+{% block extra_css %}
+<style>
+    .residuo-card {
+        transition: all 0.3s ease;
+    }
+    .residuo-card.confirmado {
+        border-left: 4px solid #198754;
+        background-color: #d1e7dd;
+    }
+    .residuo-card.descartado {
+        opacity: 0.6;
+        border-left: 4px solid #dc3545;
+    }
+    .labor-tag {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- Progress indicator -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="text-muted mb-0">Paso 3 de 4</h6>
+                    <a href="{% url 'usuarios:caracterizacion_temporalidad' caracterizacion.pk %}" 
+                       class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+                </div>
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar" role="progressbar" style="width: 75%"></div>
+                </div>
+            </div>
+
+            <h2 class="mb-3">Residuos Derivados de su Producción</h2>
+            <p class="text-muted">{{ caracterizacion.get_actividad_economica_display }}</p>
+
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle"></i>
+                Basándonos en las labores que indicó, hemos identificado estos residuos que probablemente genera.
+                <strong>Confirme o descarte cada uno.</strong>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" id="residuosForm">
+                {% csrf_token %}
+                
+                {% if residuos_derivados %}
+                <div class="row">
+                    {% for residuo in residuos_derivados %}
+                    <div class="col-md-6 mb-4">
+                        <div class="card shadow-sm residuo-card h-100" 
+                             data-residuo="{{ residuo.codigo }}"
+                             id="card_{{ residuo.codigo }}">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <h5 class="card-title mb-0">{{ residuo.nombre }}</h5>
+                                    <span class="badge bg-secondary">{{ residuo.tipo_residuo }}</span>
+                                </div>
+                                
+                                <p class="card-text text-muted small">
+                                    {{ residuo.descripcion }}
+                                </p>
+
+                                <div class="mb-3">
+                                    <small class="text-muted d-block mb-2">
+                                        <i class="bi bi-tools"></i> Asociado a:
+                                    </small>
+                                    <div>
+                                        {% for labor in residuo.labores_asociadas %}
+                                        <span class="badge bg-light text-dark labor-tag me-1 mb-1">
+                                            {{ labor }}
+                                        </span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
+                                <hr>
+
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" 
+                                           class="btn-check" 
+                                           name="residuo_{{ residuo.codigo }}" 
+                                           value="confirmado"
+                                           id="si_{{ residuo.codigo }}"
+                                           {% if residuo.estado == 'confirmado' %}checked{% endif %}>
+                                    <label class="btn btn-outline-success" for="si_{{ residuo.codigo }}">
+                                        <i class="bi bi-check-circle"></i> Sí, lo genero
+                                    </label>
+
+                                    <input type="radio" 
+                                           class="btn-check" 
+                                           name="residuo_{{ residuo.codigo }}" 
+                                           value="descartado"
+                                           id="no_{{ residuo.codigo }}"
+                                           {% if residuo.estado == 'descartado' %}checked{% endif %}>
+                                    <label class="btn btn-outline-danger" for="no_{{ residuo.codigo }}">
+                                        <i class="bi bi-x-circle"></i> No, no lo genero
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    No se identificaron residuos específicos para las labores seleccionadas.
+                    Puede continuar al siguiente paso.
+                </div>
+                {% endif %}
+
+                <div class="alert alert-secondary mt-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <i class="bi bi-lightbulb"></i>
+                            <strong>¿Por qué preguntamos esto?</strong>
+                            <p class="mb-0 mt-2 small">
+                                Los residuos confirmados se registrarán en su perfil y podrán ser ofrecidos en el Marketplace.
+                                Esto permite que otras empresas los aprovechen como insumos, promoviendo la economía circular.
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <span class="badge bg-primary" id="confirmadosCount">0 confirmados</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'usuarios:caracterizacion_temporalidad' caracterizacion.pk %}" 
+                       class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Anterior
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        Siguiente: Comercialización <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Función para actualizar el estado visual de las tarjetas
+    function updateCardState(residuoCodigo, estado) {
+        const card = document.getElementById('card_' + residuoCodigo);
+        
+        card.classList.remove('confirmado', 'descartado');
+        
+        if (estado === 'confirmado') {
+            card.classList.add('confirmado');
+        } else if (estado === 'descartado') {
+            card.classList.add('descartado');
+        }
+        
+        updateConfirmadosCount();
+    }
+
+    // Contar residuos confirmados
+    function updateConfirmadosCount() {
+        const confirmados = document.querySelectorAll('input[value="confirmado"]:checked').length;
+        const badge = document.getElementById('confirmadosCount');
+        badge.textContent = confirmados + ' confirmado' + (confirmados !== 1 ? 's' : '');
+    }
+
+    // Event listeners para todos los radio buttons
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            const residuoCodigo = this.name.replace('residuo_', '');
+            const estado = this.value;
+            updateCardState(residuoCodigo, estado);
+        });
+        
+        // Inicializar estados
+        if (radio.checked) {
+            const residuoCodigo = radio.name.replace('residuo_', '');
+            updateCardState(residuoCodigo, radio.value);
+        }
+    });
+
+    // Inicializar contador
+    updateConfirmadosCount();
+
+    // Validación del formulario
+    document.getElementById('residuosForm').addEventListener('submit', function(e) {
+        const residuosCards = document.querySelectorAll('.residuo-card');
+        
+        if (residuosCards.length > 0) {
+            let allAnswered = true;
+            
+            residuosCards.forEach(card => {
+                const residuoCodigo = card.dataset.residuo;
+                const radioButtons = document.querySelectorAll(`input[name="residuo_${residuoCodigo}"]`);
+                const isAnswered = Array.from(radioButtons).some(radio => radio.checked);
+                
+                if (!isAnswered) {
+                    allAnswered = false;
+                    card.style.border = '2px solid #dc3545';
+                    setTimeout(() => {
+                        card.style.border = '';
+                    }, 3000);
+                }
+            });
+            
+            if (!allAnswered) {
+                e.preventDefault();
+                alert('Debe confirmar o descartar todos los residuos antes de continuar.');
+                return false;
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

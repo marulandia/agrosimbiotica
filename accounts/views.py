@@ -47,8 +47,9 @@ def detalle_establecimiento(request, establecimiento_id):
 
 # CREAR ESTABLECIMIENTO
 @login_required
-def crear_establecimiento(request):
-    empresa = get_object_or_404(EmpresaProfile, user=request.user)
+@login_required
+def crear_establecimiento(request, empresa_pk):
+    empresa = get_object_or_404(EmpresaProfile, pk=empresa_pk, user=request.user)
     if request.method == 'POST':
         form = EstablecimientoForm(request.POST)
         if form.is_valid():
@@ -56,7 +57,7 @@ def crear_establecimiento(request):
             establecimiento.empresa = empresa
             establecimiento.save()
             messages.success(request, f'Establecimiento "{establecimiento.nombre_establecimiento}" creado exitosamente.')
-            return redirect('usuarios:perfil_usuario')
+            return redirect('usuarios:perfil_empresa', pk=empresa.pk)
     else:
         form = EstablecimientoForm()
     return render(request, 'establecimientos/crear_establecimiento.html', {'form': form, 'empresa_id': empresa.pk, 'empresa': empresa})
@@ -73,7 +74,7 @@ def editar_establecimiento(request, establecimiento_id):
         if form.is_valid():
             form.save()
             messages.success(request, f'Establecimiento "{establecimiento.nombre_establecimiento}" actualizado exitosamente.')
-            return redirect('usuarios:perfil_usuario')
+            return redirect('usuarios:perfil_empresa', pk=establecimiento.empresa.pk)
     else:
         form = EstablecimientoForm(instance=establecimiento)
     return render(request, 'establecimientos/editar_establecimiento.html', {'form': form, 'establecimiento': establecimiento})
@@ -85,11 +86,12 @@ def editar_establecimiento(request, establecimiento_id):
 @login_required
 def eliminar_establecimiento(request, establecimiento_id):
     establecimiento = get_object_or_404(Establecimiento, id=establecimiento_id, empresa__user=request.user)
+    empresa_pk = establecimiento.empresa.pk
     if request.method == 'POST':
         nombre = establecimiento.nombre_establecimiento
         establecimiento.delete()
         messages.success(request, f'Establecimiento "{nombre}" eliminado exitosamente.')
-        return redirect('usuarios:perfil_usuario')
+        return redirect('usuarios:perfil_empresa', pk=empresa_pk)
     return render(request, 'establecimientos/eliminar_establecimiento.html', {'establecimiento': establecimiento})
 
 
@@ -261,8 +263,9 @@ def crear_empresa(request):
 
 # Perfil de empresa 
 @login_required
+@login_required
 def perfil_empresa(request, pk):
-    empresa = get_object_or_404(EmpresaProfile, pk=pk)
+    empresa = get_object_or_404(EmpresaProfile, pk=pk, user=request.user)
     establecimientos = empresa.establecimientos.all()
     return render(request, 'empresas/perfil_empresa.html', {'empresa': empresa, 'establecimientos': establecimientos})
 

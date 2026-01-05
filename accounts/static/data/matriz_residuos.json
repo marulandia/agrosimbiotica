@@ -1,0 +1,183 @@
+{
+  "cereales_oleaginosas_forrajeras": {
+    "preparacion_suelo": [
+      { "codigo": "restos_vegetales", "nombre": "Restos vegetales (rastrojo)", "descripcion": "Residuos de cultivos anteriores" },
+      { "codigo": "plasticos_mulch", "nombre": "Plásticos mulch", "descripcion": "Coberturas plásticas usadas" }
+    ],
+    "siembra": [
+      { "codigo": "envases_semillas", "nombre": "Envases de semillas", "descripcion": "Sacos, bolsas de semillas" }
+    ],
+    "fertilizacion": [
+      { "codigo": "envases_fertilizantes", "nombre": "Envases de fertilizantes", "descripcion": "Sacos plásticos, bidones" },
+      { "codigo": "big_bags", "nombre": "Big bags", "descripcion": "Sacos industriales" }
+    ],
+    "control_malezas": [
+      { "codigo": "envases_herbicidas", "nombre": "Envases de herbicidas", "descripcion": "Bidones plásticos, envases químicos" }
+    ],
+    "control_plagas": [
+      { "codigo": "envases_agroquimicos", "nombre": "Envases de agroquímicos", "descripcion": "Bidones, botellas de pesticidas" }
+    ],
+    "cosecha": [
+      { "codigo": "residuos_cosecha", "nombre": "Residuos de cosecha", "descripcion": "Paja, granos defectuosos" },
+      { "codigo": "embalajes", "nombre": "Embalajes de campo", "descripcion": "Sacos, bolsas deterioradas" }
+    ],
+    "postcosecha": [
+      { "codigo": "polvo_granos", "nombre": "Polvo y tierra", "descripcion": "Residuos de limpieza" },
+      { "codigo": "granos_descarte", "nombre": "Granos de descarte", "descripcion": "Granos defectuosos o quebrados" }
+    ],
+    "acopio": [
+      { "codigo": "sacos_deteriorados", "nombre": "Sacos deteriorados", "descripcion": "Envases en mal estado" }
+    ],
+    "mantencion_maquinaria": [
+      { "codigo": "aceites_usados", "nombre": "Aceites y lubricantes usados", "descripcion": "Aceites de motor, hidráulicos" },
+      { "codigo": "filtros", "nombre": "Filtros usados", "descripcion": "Filtros de aceite, aire" },
+      { "codigo": "neumaticos", "nombre": "Neumáticos fuera de uso", "descripcion": "Neumáticos agrícolas" }
+    ]
+  },
+  "hortalizas": {
+    "preparacion_almacigos": [
+      { "codigo": "bandejas_plastico", "nombre": "Bandejas de almácigo", "descripcion": "Bandejas plásticas" },
+      { "codigo": "sustrato_usado", "nombre": "Sustrato usado", "descripcion": "Tierra, turba" }
+    ],
+    "transplante": [
+      { "codigo": "macetas_plastico", "nombre": "Macetas plásticas", "descripcion": "Contenedores de plantas" }
+    ],
+    "fertilizacion": [
+      { "codigo": "envases_fertilizantes", "nombre": "Envases de fertilizantes", "descripcion": "Sacos, bidones" }
+    ],
+    "control_plagas": [
+      { "codigo": "envases_agroquimicos", "nombre": "Envases de agroquímicos", "descripcion": "Bidones de pesticidas" }
+    ],
+    "riego": [
+      { "codigo": "cintas_riego", "nombre": "Cintas de riego usadas", "descripcion": "Mangueras, goteros" }
+    ],
+    "cosecha": [
+      { "codigo": "vegetales_descarte", "nombre": "Vegetales de descarte", "descripcion": "Hortalizas defectuosas" },
+      { "codigo": "cajas_campo", "nombre": "Cajas de campo", "descripcion": "Cajas plásticas deterioradas" }
+    ],
+    "seleccion_clasificacion": [
+      { "codigo": "vegetales_rechazo", "nombre": "Vegetales de rechazo", "descripcion": "Productos fuera de norma" }
+    ],
+    "embalaje": [
+      { "codigo": "carton_embalaje", "nombre": "Cartón de embalaje", "descripcion": "Cajas de cartón" },
+      { "codigo": "plasticos_embalaje", "nombre": "Plásticos de embalaje", "descripcion": "Film, bolsas" },
+      { "codigo": "mallas", "nombre": "Mallas y redes", "descripcion": "Mallas plásticas" }
+    ]
+  },
+  "frutales": {
+    "poda": [
+      { "codigo": "restos_poda", "nombre": "Restos de poda", "descripcion": "Ramas, hojas" }
+    ],
+    "raleo": [
+      { "codigo": "frutos_raleo", "nombre": "Frutos de raleo", "descripcion": "Frutos descartados" }
+    ],
+    "control_plagas": [
+      { "codigo": "envases_agroquimicos", "nombre": "Envases de agroquímicos", "descripcion": "Bidones de pesticidas" }
+    ],
+    "cosecha": [
+      { "codigo": "frutos_descarte", "nombre": "Frutos de descarte", "descripcion": "Frutos defectuosos" },
+      { "codigo": "cajas_cosecha", "nombre": "Cajas de cosecha", "descripcion": "Envases de campo deteriorados" }
+    ],
+    "seleccion_clasificacion": [
+      { "codigo": "frutos_rechazo", "nombre": "Frutos de rechazo", "descripcion": "Frutos fuera de norma" }
+    ],
+    "embalaje": [
+      { "codigo": "carton_exportacion", "nombre": "Cartón de exportación", "descripcion": "Cajas de cartón" },
+      { "codigo": "plasticos_embalaje", "nombre": "Plásticos de embalaje", "descripcion": "Film, bolsas" },
+      { "codigo": "alveolos", "nombre": "Alvéolos plásticos", "descripcion": "Bandejas plásticas" }
+    ]
+  },
+  "ganaderia_bovina": {
+    "alimentacion": [
+      { "codigo": "sacos_alimento", "nombre": "Sacos de alimento", "descripcion": "Envases de concentrado" },
+      { "codigo": "big_bags", "nombre": "Big bags", "descripcion": "Sacos industriales" }
+    ],
+    "sanidad": [
+      { "codigo": "envases_veterinarios", "nombre": "Envases de productos veterinarios", "descripcion": "Frascos, jeringas" },
+      { "codigo": "material_sanitario", "nombre": "Material sanitario", "descripcion": "Guantes, jeringas desechables" }
+    ],
+    "ordena": [
+      { "codigo": "agua_lavado", "nombre": "Agua de lavado", "descripcion": "Agua con residuos de leche" }
+    ],
+    "limpieza_instalaciones": [
+      { "codigo": "envases_limpieza", "nombre": "Envases de productos de limpieza", "descripcion": "Bidones de detergentes" }
+    ],
+    "manejo_estiercol": [
+      { "codigo": "estiercol", "nombre": "Estiércol", "descripcion": "Residuo orgánico animal" },
+      { "codigo": "cama_animales", "nombre": "Cama de animales", "descripcion": "Paja, viruta usada" }
+    ]
+  },
+  "avicultura": {
+    "alimentacion": [
+      { "codigo": "sacos_alimento", "nombre": "Sacos de alimento", "descripcion": "Envases de concentrado" }
+    ],
+    "sanidad": [
+      { "codigo": "envases_veterinarios", "nombre": "Envases de productos veterinarios", "descripcion": "Frascos, vacunas" }
+    ],
+    "limpieza_galpones": [
+      { "codigo": "envases_limpieza", "nombre": "Envases de productos de limpieza", "descripcion": "Bidones de desinfectantes" }
+    ],
+    "manejo_cama": [
+      { "codigo": "gallinaza", "nombre": "Gallinaza", "descripcion": "Cama de aves usada" }
+    ],
+    "beneficio": [
+      { "codigo": "visceras", "nombre": "Vísceras y despojos", "descripcion": "Residuos de faenamiento" },
+      { "codigo": "plumas", "nombre": "Plumas", "descripcion": "Residuo orgánico" },
+      { "codigo": "sangre", "nombre": "Sangre", "descripcion": "Residuo líquido orgánico" }
+    ],
+    "clasificacion_huevos": [
+      { "codigo": "huevos_descarte", "nombre": "Huevos de descarte", "descripcion": "Huevos rotos o fuera de norma" },
+      { "codigo": "carton_envases", "nombre": "Cartón de envases", "descripcion": "Bandejas de cartón" }
+    ]
+  },
+  "porcinos": {
+    "alimentacion": [
+      { "codigo": "sacos_alimento", "nombre": "Sacos de alimento", "descripcion": "Envases de concentrado" }
+    ],
+    "sanidad": [
+      { "codigo": "envases_veterinarios", "nombre": "Envases de productos veterinarios", "descripcion": "Frascos, jeringas" }
+    ],
+    "limpieza_instalaciones": [
+      { "codigo": "envases_limpieza", "nombre": "Envases de productos de limpieza", "descripcion": "Bidones de desinfectantes" }
+    ],
+    "manejo_purines": [
+      { "codigo": "purines", "nombre": "Purines", "descripcion": "Residuo líquido porcino" },
+      { "codigo": "estiercol_porcino", "nombre": "Estiércol porcino", "descripcion": "Residuo sólido orgánico" }
+    ]
+  },
+  "acuicultura": {
+    "alimentacion": [
+      { "codigo": "sacos_alimento", "nombre": "Sacos de alimento", "descripcion": "Envases de pellets" }
+    ],
+    "limpieza_redes": [
+      { "codigo": "redes_deterioradas", "nombre": "Redes deterioradas", "descripcion": "Redes de cultivo fuera de uso" },
+      { "codigo": "biofouling", "nombre": "Biofouling", "descripcion": "Incrustaciones biológicas" }
+    ],
+    "procesamiento": [
+      { "codigo": "visceras_pescado", "nombre": "Vísceras de pescado", "descripcion": "Residuos de procesamiento" },
+      { "codigo": "espinas", "nombre": "Espinas y esqueletos", "descripcion": "Residuos óseos" }
+    ],
+    "manejo_mortalidad": [
+      { "codigo": "peces_muertos", "nombre": "Peces muertos", "descripcion": "Mortalidad natural o sanitaria" }
+    ]
+  },
+  "default": {
+    "procesamiento": [
+      { "codigo": "residuos_organicos", "nombre": "Residuos orgánicos", "descripcion": "Residuos de procesamiento" },
+      { "codigo": "envases_materias", "nombre": "Envases de materias primas", "descripcion": "Sacos, cajas, bidones" }
+    ],
+    "envasado": [
+      { "codigo": "carton", "nombre": "Cartón", "descripcion": "Cajas de cartón" },
+      { "codigo": "plasticos", "nombre": "Plásticos", "descripcion": "Film, bolsas" },
+      { "codigo": "vidrio", "nombre": "Vidrio", "descripcion": "Envases de vidrio" }
+    ],
+    "limpieza": [
+      { "codigo": "envases_limpieza", "nombre": "Envases de productos de limpieza", "descripcion": "Bidones, botellas" }
+    ],
+    "mantencion": [
+      { "codigo": "aceites_usados", "nombre": "Aceites usados", "descripcion": "Aceites lubricantes" },
+      { "codigo": "filtros", "nombre": "Filtros", "descripcion": "Filtros de equipos" },
+      { "codigo": "piezas_metal", "nombre": "Piezas metálicas", "descripcion": "Repuestos fuera de uso" }
+    ]
+  }
+}

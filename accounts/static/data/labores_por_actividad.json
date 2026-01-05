@@ -1,0 +1,122 @@
+{
+  "cereales_oleaginosas_forrajeras": {
+    "nombre": "Cereales, oleaginosas y forrajeras",
+    "labores": [
+      { "codigo": "preparacion_suelo", "nombre": "Preparación de suelo" },
+      { "codigo": "siembra", "nombre": "Siembra" },
+      { "codigo": "fertilizacion", "nombre": "Fertilización" },
+      { "codigo": "control_malezas", "nombre": "Control de malezas" },
+      { "codigo": "control_plagas", "nombre": "Control de plagas y enfermedades" },
+      { "codigo": "riego", "nombre": "Riego" },
+      { "codigo": "cosecha", "nombre": "Cosecha" },
+      { "codigo": "postcosecha", "nombre": "Postcosecha / limpieza" },
+      { "codigo": "acopio", "nombre": "Acopio y almacenamiento" },
+      { "codigo": "transporte", "nombre": "Transporte interno" },
+      { "codigo": "mantencion_maquinaria", "nombre": "Mantención de maquinaria" }
+    ]
+  },
+  "hortalizas": {
+    "nombre": "Hortalizas",
+    "labores": [
+      { "codigo": "preparacion_suelo", "nombre": "Preparación de suelo" },
+      { "codigo": "preparacion_almacigos", "nombre": "Preparación de almácigos" },
+      { "codigo": "transplante", "nombre": "Transplante" },
+      { "codigo": "fertilizacion", "nombre": "Fertilización" },
+      { "codigo": "control_malezas", "nombre": "Control de malezas" },
+      { "codigo": "control_plagas", "nombre": "Control de plagas y enfermedades" },
+      { "codigo": "riego", "nombre": "Riego" },
+      { "codigo": "cosecha", "nombre": "Cosecha" },
+      { "codigo": "seleccion_clasificacion", "nombre": "Selección y clasificación" },
+      { "codigo": "embalaje", "nombre": "Embalaje" },
+      { "codigo": "almacenamiento", "nombre": "Almacenamiento refrigerado" },
+      { "codigo": "transporte", "nombre": "Transporte" }
+    ]
+  },
+  "frutales": {
+    "nombre": "Frutales",
+    "labores": [
+      { "codigo": "poda", "nombre": "Poda" },
+      { "codigo": "raleo", "nombre": "Raleo de frutos" },
+      { "codigo": "fertilizacion", "nombre": "Fertilización" },
+      { "codigo": "control_malezas", "nombre": "Control de malezas" },
+      { "codigo": "control_plagas", "nombre": "Control de plagas y enfermedades" },
+      { "codigo": "riego", "nombre": "Riego" },
+      { "codigo": "cosecha", "nombre": "Cosecha" },
+      { "codigo": "seleccion_clasificacion", "nombre": "Selección y clasificación" },
+      { "codigo": "embalaje", "nombre": "Embalaje" },
+      { "codigo": "almacenamiento", "nombre": "Almacenamiento en frío" },
+      { "codigo": "transporte", "nombre": "Transporte" },
+      { "codigo": "mantencion_huerto", "nombre": "Mantención de huerto" }
+    ]
+  },
+  "ganaderia_bovina": {
+    "nombre": "Ganadería bovina",
+    "labores": [
+      { "codigo": "alimentacion", "nombre": "Alimentación y suplementación" },
+      { "codigo": "pastoreo", "nombre": "Manejo de pastoreo" },
+      { "codigo": "sanidad", "nombre": "Sanidad animal" },
+      { "codigo": "reproduccion", "nombre": "Manejo reproductivo" },
+      { "codigo": "ordena", "nombre": "Ordeña" },
+      { "codigo": "manejo_terneros", "nombre": "Manejo de terneros" },
+      { "codigo": "limpieza_instalaciones", "nombre": "Limpieza de instalaciones" },
+      { "codigo": "manejo_estiercol", "nombre": "Manejo de estiércol" },
+      { "codigo": "transporte_animales", "nombre": "Transporte de animales" }
+    ]
+  },
+  "avicultura": {
+    "nombre": "Avicultura",
+    "labores": [
+      { "codigo": "recepcion_aves", "nombre": "Recepción de aves" },
+      { "codigo": "alimentacion", "nombre": "Alimentación" },
+      { "codigo": "control_ambiental", "nombre": "Control ambiental" },
+      { "codigo": "sanidad", "nombre": "Sanidad aviar" },
+      { "codigo": "recoleccion_huevos", "nombre": "Recolección de huevos" },
+      { "codigo": "clasificacion_huevos", "nombre": "Clasificación de huevos" },
+      { "codigo": "limpieza_galpones", "nombre": "Limpieza de galpones" },
+      { "codigo": "manejo_cama", "nombre": "Manejo de cama" },
+      { "codigo": "beneficio", "nombre": "Beneficio / faenamiento" },
+      { "codigo": "transporte", "nombre": "Transporte" }
+    ]
+  },
+  "porcinos": {
+    "nombre": "Porcinos",
+    "labores": [
+      { "codigo": "alimentacion", "nombre": "Alimentación" },
+      { "codigo": "sanidad", "nombre": "Sanidad porcina" },
+      { "codigo": "reproduccion", "nombre": "Manejo reproductivo" },
+      { "codigo": "manejo_lechones", "nombre": "Manejo de lechones" },
+      { "codigo": "engorda", "nombre": "Engorda" },
+      { "codigo": "limpieza_instalaciones", "nombre": "Limpieza de instalaciones" },
+      { "codigo": "manejo_purines", "nombre": "Manejo de purines" },
+      { "codigo": "transporte_animales", "nombre": "Transporte de animales" }
+    ]
+  },
+  "acuicultura": {
+    "nombre": "Acuicultura",
+    "labores": [
+      { "codigo": "siembra_alevines", "nombre": "Siembra de alevines/semillas" },
+      { "codigo": "alimentacion", "nombre": "Alimentación" },
+      { "codigo": "control_calidad_agua", "nombre": "Control de calidad de agua" },
+      { "codigo": "sanidad", "nombre": "Sanidad acuícola" },
+      { "codigo": "limpieza_redes", "nombre": "Limpieza de redes/jaulas" },
+      { "codigo": "cosecha", "nombre": "Cosecha" },
+      { "codigo": "procesamiento", "nombre": "Procesamiento primario" },
+      { "codigo": "manejo_mortalidad", "nombre": "Manejo de mortalidad" },
+      { "codigo": "transporte", "nombre": "Transporte" }
+    ]
+  },
+  "default": {
+    "nombre": "Labores generales",
+    "labores": [
+      { "codigo": "recepcion_materias", "nombre": "Recepción de materias primas" },
+      { "codigo": "procesamiento", "nombre": "Procesamiento" },
+      { "codigo": "transformacion", "nombre": "Transformación" },
+      { "codigo": "envasado", "nombre": "Envasado/Embalaje" },
+      { "codigo": "almacenamiento", "nombre": "Almacenamiento" },
+      { "codigo": "control_calidad", "nombre": "Control de calidad" },
+      { "codigo": "limpieza", "nombre": "Limpieza y sanitización" },
+      { "codigo": "transporte", "nombre": "Transporte" },
+      { "codigo": "mantencion", "nombre": "Mantención de equipos" }
+    ]
+  }
+}

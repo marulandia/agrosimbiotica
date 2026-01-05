@@ -39,10 +39,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # 'django.contrib.gis',  # Deshabilitado hasta instalar GDAL
     'accounts',
     'diagnostico',
     'marketplace',
     'home',
+    'geovisor',
 ]
 
 MIDDLEWARE = [

@@ -1,0 +1,234 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block title %}Temporalidad Productiva{% endblock %}
+
+{% block extra_css %}
+<style>
+    .matriz-container {
+        overflow-x: auto;
+    }
+    .matriz-tabla {
+        min-width: 1000px;
+    }
+    .matriz-tabla th {
+        background-color: #f8f9fa;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+    .matriz-tabla th.labor-col {
+        min-width: 200px;
+        text-align: left;
+    }
+    .matriz-tabla th.mes-col {
+        min-width: 60px;
+        text-align: center;
+        font-size: 0.85rem;
+    }
+    .matriz-tabla td {
+        text-align: center;
+        vertical-align: middle;
+    }
+    .matriz-tabla tr:hover {
+        background-color: #f8f9fa;
+    }
+    .form-check-input {
+        cursor: pointer;
+        width: 20px;
+        height: 20px;
+    }
+    .labor-row.has-checks {
+        background-color: #e7f3ff;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- Progress indicator -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="text-muted mb-0">Paso 2 de 4</h6>
+                    <a href="{% url 'usuarios:caracterizacion_especies' caracterizacion.pk %}" 
+                       class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+                </div>
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar" role="progressbar" style="width: 50%"></div>
+                </div>
+            </div>
+
+            <h2 class="mb-3">Temporalidad de Labores Productivas</h2>
+            <p class="text-muted">{{ caracterizacion.get_actividad_economica_display }}</p>
+
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle"></i>
+                Marque en qué meses del año realiza cada labor productiva. Esto nos ayudará a identificar los residuos que genera.
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" id="temporalidadForm">
+                {% csrf_token %}
+                
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Matriz Labor × Mes</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="matriz-container">
+                            <table class="table table-bordered matriz-tabla mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="labor-col">Labor Productiva</th>
+                                        <th class="mes-col">Ene</th>
+                                        <th class="mes-col">Feb</th>
+                                        <th class="mes-col">Mar</th>
+                                        <th class="mes-col">Abr</th>
+                                        <th class="mes-col">May</th>
+                                        <th class="mes-col">Jun</th>
+                                        <th class="mes-col">Jul</th>
+                                        <th class="mes-col">Ago</th>
+                                        <th class="mes-col">Sep</th>
+                                        <th class="mes-col">Oct</th>
+                                        <th class="mes-col">Nov</th>
+                                        <th class="mes-col">Dic</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for labor in labores_disponibles %}
+                                    <tr class="labor-row" data-labor="{{ labor.codigo }}">
+                                        <td class="labor-col">
+                                            <strong>{{ labor.nombre }}</strong>
+                                        </td>
+                                        {% for mes_num in "123456789012"|make_list %}
+                                        <td>
+                                            <div class="form-check d-flex justify-content-center mb-0">
+                                                <input class="form-check-input mes-checkbox" 
+                                                       type="checkbox" 
+                                                       name="labor_{{ labor.codigo }}_{{ forloop.counter }}"
+                                                       value="1"
+                                                       data-labor="{{ labor.codigo }}"
+                                                       data-mes="{{ forloop.counter }}">
+                                            </div>
+                                        </td>
+                                        {% endfor %}
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light">
+                        <small class="text-muted">
+                            <i class="bi bi-lightbulb"></i>
+                            <strong>Tip:</strong> Marque todos los meses en los que realiza cada labor, aunque sea parcialmente.
+                        </small>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <strong>Importante:</strong> Las labores marcadas determinarán los residuos que el sistema sugerirá en el siguiente paso.
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'usuarios:caracterizacion_especies' caracterizacion.pk %}" 
+                       class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Anterior
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        Siguiente: Residuos <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Resaltar filas con checkboxes marcados
+    function updateRowHighlight(laborCode) {
+        const row = document.querySelector(`tr[data-labor="${laborCode}"]`);
+        const checkboxes = row.querySelectorAll('.mes-checkbox:checked');
+        
+        if (checkboxes.length > 0) {
+            row.classList.add('has-checks');
+        } else {
+            row.classList.remove('has-checks');
+        }
+    }
+
+    // Event listener para todos los checkboxes
+    document.querySelectorAll('.mes-checkbox').forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            const laborCode = this.dataset.labor;
+            updateRowHighlight(laborCode);
+        });
+        
+        // Inicializar highlights
+        const laborCode = checkbox.dataset.labor;
+        updateRowHighlight(laborCode);
+    });
+
+    // Validación del formulario
+    document.getElementById('temporalidadForm').addEventListener('submit', function(e) {
+        const checkedBoxes = document.querySelectorAll('.mes-checkbox:checked');
+        
+        if (checkedBoxes.length === 0) {
+            e.preventDefault();
+            alert('Debe marcar al menos una labor en al menos un mes.');
+            return false;
+        }
+
+        // Verificar que al menos una labor tenga meses marcados
+        let hasValidLabor = false;
+        document.querySelectorAll('.labor-row').forEach(row => {
+            const laborCheckboxes = row.querySelectorAll('.mes-checkbox:checked');
+            if (laborCheckboxes.length > 0) {
+                hasValidLabor = true;
+            }
+        });
+
+        if (!hasValidLabor) {
+            e.preventDefault();
+            alert('Debe marcar al menos una labor con sus respectivos meses.');
+            return false;
+        }
+    });
+
+    // Función para seleccionar/deseleccionar toda una fila
+    document.querySelectorAll('.labor-col').forEach(cell => {
+        cell.style.cursor = 'pointer';
+        cell.title = 'Click para seleccionar/deseleccionar todos los meses';
+        
+        cell.addEventListener('dblclick', function() {
+            const row = this.closest('tr');
+            const checkboxes = row.querySelectorAll('.mes-checkbox');
+            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+            
+            checkboxes.forEach(cb => {
+                cb.checked = !allChecked;
+            });
+            
+            const laborCode = row.dataset.labor;
+            updateRowHighlight(laborCode);
+        });
+    });
+});
+</script>
+{% endblock %}

@@ -26,12 +26,21 @@
             <p><strong>Provincia:</strong> {{ empresa.provincia }}</p>
             <p><strong>Comuna:</strong> {{ empresa.comuna }}</p>
             <p><strong>Dirección:</strong> {{ empresa.calle_numero }}</p>
-            <a href="{% url 'usuarios:editar_empresa' empresa.pk %}" class="btn btn-primary ms-1">Editar</a>
-            <a href="{% url 'usuarios:eliminar_empresa' empresa.pk %}" class="btn btn-danger ms-1">Eliminar</a>
+            <div class="mt-3">
+                <a href="{% url 'usuarios:editar_empresa' empresa.pk %}" class="btn btn-primary">
+                    <i class="bi bi-pencil"></i> Editar
+                </a>
+                <a href="{% url 'usuarios:caracterizacion_productiva' empresa.pk %}" class="btn btn-success">
+                    <i class="bi bi-clipboard-data"></i> Caracterización Productiva
+                </a>
+                <a href="{% url 'usuarios:eliminar_empresa' empresa.pk %}" class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Eliminar
+                </a>
+            </div>
         </div>
     </div>
         <h3>Mis Establecimientos</h3>
-        <a href="{% url 'usuarios:crear_establecimiento' %}" class="btn btn-success mb-3">Agregar establecimiento</a>
+        <a href="{% url 'usuarios:crear_establecimiento' empresa.pk %}" class="btn btn-success mb-3">Agregar establecimiento</a>
 
         <ul class="list-group mb-4">
             {% for est in establecimientos %}

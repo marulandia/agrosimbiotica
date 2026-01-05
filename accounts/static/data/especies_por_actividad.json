@@ -1,0 +1,96 @@
+{
+  "cereales_oleaginosas_forrajeras": {
+    "nombre": "Cereales, oleaginosas y forrajeras",
+    "especies": [
+      { "codigo": "trigo", "nombre": "Trigo" },
+      { "codigo": "maiz", "nombre": "Maíz" },
+      { "codigo": "avena", "nombre": "Avena" },
+      { "codigo": "cebada", "nombre": "Cebada" },
+      { "codigo": "raps", "nombre": "Raps" },
+      { "codigo": "lupino", "nombre": "Lupino" },
+      { "codigo": "alfalfa", "nombre": "Alfalfa" },
+      { "codigo": "ballica", "nombre": "Ballica" },
+      { "codigo": "trebol", "nombre": "Trébol" },
+      { "codigo": "otro", "nombre": "Otro" }
+    ]
+  },
+  "hortalizas": {
+    "nombre": "Hortalizas",
+    "especies": [
+      { "codigo": "lechuga", "nombre": "Lechuga" },
+      { "codigo": "tomate", "nombre": "Tomate" },
+      { "codigo": "zanahoria", "nombre": "Zanahoria" },
+      { "codigo": "cebolla", "nombre": "Cebolla" },
+      { "codigo": "papa", "nombre": "Papa" },
+      { "codigo": "brocoli", "nombre": "Brócoli" },
+      { "codigo": "coliflor", "nombre": "Coliflor" },
+      { "codigo": "zapallo", "nombre": "Zapallo" },
+      { "codigo": "pimiento", "nombre": "Pimiento" },
+      { "codigo": "otro", "nombre": "Otro" }
+    ]
+  },
+  "frutales": {
+    "nombre": "Frutales",
+    "especies": [
+      { "codigo": "manzana", "nombre": "Manzana" },
+      { "codigo": "pera", "nombre": "Pera" },
+      { "codigo": "cereza", "nombre": "Cereza" },
+      { "codigo": "durazno", "nombre": "Durazno" },
+      { "codigo": "ciruela", "nombre": "Ciruela" },
+      { "codigo": "uva_mesa", "nombre": "Uva de mesa" },
+      { "codigo": "uva_vino", "nombre": "Uva vinífera" },
+      { "codigo": "kiwi", "nombre": "Kiwi" },
+      { "codigo": "arandano", "nombre": "Arándano" },
+      { "codigo": "frambuesa", "nombre": "Frambuesa" },
+      { "codigo": "frutilla", "nombre": "Frutilla" },
+      { "codigo": "palto", "nombre": "Palto" },
+      { "codigo": "citricos", "nombre": "Cítricos" },
+      { "codigo": "otro", "nombre": "Otro" }
+    ]
+  },
+  "ganaderia_bovina": {
+    "nombre": "Ganadería bovina",
+    "especies": [
+      { "codigo": "bovino_carne", "nombre": "Bovino de carne" },
+      { "codigo": "bovino_leche", "nombre": "Bovino lechero" },
+      { "codigo": "bovino_doble", "nombre": "Bovino doble propósito" },
+      { "codigo": "otro", "nombre": "Otro" }
+    ]
+  },
+  "avicultura": {
+    "nombre": "Avicultura",
+    "especies": [
+      { "codigo": "pollo_carne", "nombre": "Pollo de carne (broiler)" },
+      { "codigo": "gallina_postura", "nombre": "Gallina de postura" },
+      { "codigo": "pavo", "nombre": "Pavo" },
+      { "codigo": "otro", "nombre": "Otro" }
+    ]
+  },
+  "porcinos": {
+    "nombre": "Porcinos",
+    "especies": [
+      { "codigo": "cerdo_engorda", "nombre": "Cerdo de engorda" },
+      { "codigo": "cerdo_reproduccion", "nombre": "Cerdo de reproducción" },
+      { "codigo": "otro", "nombre": "Otro" }
+    ]
+  },
+  "acuicultura": {
+    "nombre": "Acuicultura",
+    "especies": [
+      { "codigo": "salmon_atlantico", "nombre": "Salmón del Atlántico" },
+      { "codigo": "salmon_coho", "nombre": "Salmón Coho" },
+      { "codigo": "trucha", "nombre": "Trucha arcoíris" },
+      { "codigo": "chorito", "nombre": "Chorito" },
+      { "codigo": "ostra", "nombre": "Ostra" },
+      { "codigo": "otro", "nombre": "Otro" }
+    ]
+  },
+  "default": {
+    "nombre": "Actividad productiva general",
+    "especies": [
+      { "codigo": "producto_principal", "nombre": "Producto principal" },
+      { "codigo": "subproducto", "nombre": "Subproducto" },
+      { "codigo": "otro", "nombre": "Otro" }
+    ]
+  }
+}
