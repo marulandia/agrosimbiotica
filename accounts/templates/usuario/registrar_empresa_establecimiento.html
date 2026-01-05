@@ -3,11 +3,6 @@
 {% block content %}
 <div class="container mt-5" style="max-width: 700px;">
     <h2 class="mb-4">Registro necesario para diagnóstico</h2>
-    {% if messages %}
-        {% for message in messages %}
-            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
-        {% endfor %}
-    {% endif %}
     {% if not tiene_empresa %}
         <div class="alert alert-warning">Debes registrar una empresa antes de continuar.</div>
         <h4>Registrar empresa</h4>

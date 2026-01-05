@@ -58,14 +58,22 @@ class EmpresaProfile(models.Model):
     roles_secundarios = models.JSONField(blank=True, null=True, default=list, verbose_name="Roles secundarios")
     rol_otro = models.CharField(max_length=100, blank=True, null=True, verbose_name="Especificar si rol=Otro")
     MACROSECTOR_CHOICES = [
-        ("agricultura", "Agricultura, servicios agrícolas, caza, pesca y silvicultura"),
-        ("minas", "Minas, canteras y petróleo"),
+        ("agricultura_servicios_agricolas_caza_silvicultura_pesca", "Agricultura, servicios agrícolas, caza, silvicultura y pesca"),
+        ("minas_petroleo_canteras", "Minas, petróleo y canteras"),
         ("industria_manufacturera", "Industria manufacturera"),
+        ("suministro_electricidad_gas_agua", "Suministro de electricidad, gas y agua"),
+        ("construccion", "Construcción"),
+        ("comercio", "Comercio"),
+        ("transporte_almacenamiento_comunicaciones", "Transporte, almacenamiento y comunicaciones"),
+        ("restaurantes_servicios_alojamiento", "Restaurantes y servicios de alojamiento"),
+        ("finanzas_seguros_bienes_servicios", "Finanzas, seguros, bienes inmuebles y servicios a empresas"),
+        ("servicios_estatales_sociales_personales_internacionales", "Servicios estatales, sociales, personales e internacionales"),
+        ("actividades_no_especificadas_otras", "Actividades no especificadas y otras"),
     ]
     macrosector = models.CharField(
-        max_length=100,
+        max_length=200,
         choices=MACROSECTOR_CHOICES,
-        default="agricultura",
+        default="agricultura_servicios_agricolas_caza_silvicultura_pesca",
         blank=False, null=False,
         verbose_name="Macrosector"
     )

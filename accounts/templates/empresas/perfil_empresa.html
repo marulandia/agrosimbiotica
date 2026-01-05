@@ -47,9 +47,7 @@
                         {% if est.tipo_establecimiento == "Principal" or forloop.first %} <span class="badge bg-primary ms-2">Principal</span>{% endif %}
                     </span>
                     <span>
-                        <a href="{% url 'usuarios:caracterizacion_productiva' est.pk %}" class="btn btn-sm btn-success" title="Caracterización Productiva">
-                            <i class="bi bi-clipboard-data"></i> Caracterización
-                        </a>
+
                         <a href="{% url 'usuarios:detalle_establecimiento' est.pk %}" class="btn btn-sm btn-info ms-1">Ver</a>
                         <a href="{% url 'usuarios:editar_establecimiento' est.pk %}" class="btn btn-sm btn-outline-primary ms-1">Editar</a>
                         <a href="{% url 'usuarios:eliminar_establecimiento' est.pk %}" class="btn btn-sm btn-outline-danger ms-1">Eliminar</a>

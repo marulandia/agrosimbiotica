@@ -14,14 +14,17 @@
             <p><strong>Comuna:</strong> {{ establecimiento.comuna }}</p>
             <p><strong>Dirección:</strong> {{ establecimiento.direccion }}</p>
             
-            <div class="mt-3">
+            <div class="mt-3 d-flex flex-wrap gap-2">
+                <a href="{% url 'usuarios:caracterizacion_productiva' establecimiento.id %}" class="btn btn-success">
+                    <i class="bi bi-clipboard-data"></i> Caracterización Productiva
+                </a>
                 <a href="{% url 'usuarios:editar_establecimiento' establecimiento.id %}" class="btn btn-primary">
                     <i class="bi bi-pencil-square"></i> Editar
                 </a>
-                <a href="{% url 'usuarios:eliminar_establecimiento' establecimiento.id %}" class="btn btn-danger ms-2">
+                <a href="{% url 'usuarios:eliminar_establecimiento' establecimiento.id %}" class="btn btn-danger">
                     <i class="bi bi-trash"></i> Eliminar
                 </a>
-                <a href="{% url 'usuarios:perfil_usuario' %}" class="btn btn-secondary ms-2">
+                <a href="{% url 'usuarios:perfil_usuario' %}" class="btn btn-secondary">
                     <i class="bi bi-arrow-left"></i> Volver
                 </a>
             </div>
@@ -48,9 +51,12 @@
                         <i class="bi bi-plus-circle"></i> Iniciar primer diagnóstico
                     </a>
                 </div>
+
             {% endif %}
         </div>
     </div>
+
+    
 
     <!-- Sección 3: Resumen de ofertas y demandas asociadas -->
     <div class="card mb-4">
