@@ -164,7 +164,7 @@
                         </div>
 
                         <!-- Regiones (solo si es nacional) -->
-                        <div id="regionesContainer" class="{% if caracterizacion.alcance_geografico == 'nacional' %}active{% endif %}">
+                        <div id="regionesContainer">
                             <hr>
                             <h6 class="mb-3">Seleccione las regiones donde comercializa:</h6>
                             
@@ -217,13 +217,22 @@ document.addEventListener('DOMContentLoaded', function() {
     const regionesContainer = document.getElementById('regionesContainer');
     const regionCheckboxes = document.querySelectorAll('.region-checkbox');
 
+    console.log('Inicializando alcance geográfico...');
+    console.log('regionesContainer:', regionesContainer);
+    console.log('alcanceRadios:', alcanceRadios.length);
+
     // Mostrar/ocultar regiones según alcance
     function toggleRegiones() {
         const alcanceNacional = document.getElementById('alcance_nacional');
         
+        console.log('toggleRegiones llamado');
+        console.log('alcance_nacional checked:', alcanceNacional ? alcanceNacional.checked : 'NO EXISTE');
+        
         if (alcanceNacional && alcanceNacional.checked) {
+            console.log('Mostrando regiones');
             regionesContainer.classList.add('active');
         } else {
+            console.log('Ocultando regiones');
             regionesContainer.classList.remove('active');
             // Desmarcar todas las regiones
             regionCheckboxes.forEach(checkbox => {
@@ -234,10 +243,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Event listeners para cambios de alcance
     alcanceRadios.forEach(radio => {
-        radio.addEventListener('change', toggleRegiones);
+        radio.addEventListener('change', function() {
+            console.log('Radio changed:', this.value);
+            toggleRegiones();
+        });
     });
 
-    // Inicializar estado
+    // Inicializar estado al cargar la página
     toggleRegiones();
 
     // Validación del formulario

@@ -1,0 +1,114 @@
+{
+  "actividad_economica": "Cereales, oleaginosas, forrajeras [11111]",
+  "categorias": [
+    {
+      "nombre": "CEREALES",
+      "especies": [
+        {"id": 1, "nombre": "Alpiste", "nombre_cientifico": "Setaria italica"},
+        {"id": 2, "nombre": "Amaranto", "nombre_cientifico": "Amaranthus spp."},
+        {"id": 3, "nombre": "Arroz", "nombre_cientifico": "Oryza sativa"},
+        {"id": 4, "nombre": "Avena (grano seco)", "nombre_cientifico": "Avena sativa"},
+        {"id": 5, "nombre": "Cebada Cervecera", "nombre_cientifico": "Hordeum vulgare var. destilado"},
+        {"id": 6, "nombre": "Centeno", "nombre_cientifico": "Secale cereale"},
+        {"id": 7, "nombre": "Chía", "nombre_cientifico": "Salvia hispanica"},
+        {"id": 8, "nombre": "Maíz", "nombre_cientifico": "Zea mays"},
+        {"id": 9, "nombre": "Mijo", "nombre_cientifico": "Panicum miliaceum"},
+        {"id": 10, "nombre": "Quínoa", "nombre_cientifico": "Chenopodium quinoa"},
+        {"id": 11, "nombre": "Sorgo", "nombre_cientifico": "Sorghum bicolor"},
+        {"id": 12, "nombre": "Trigo Blanco", "nombre_cientifico": "Triticum aestivum"},
+        {"id": 13, "nombre": "Trigo Candeal", "nombre_cientifico": "Triticum turgidum"},
+        {"id": 14, "nombre": "Triticale", "nombre_cientifico": "× Triticosecale"},
+        {"id": 15, "nombre": "Otros Cereales", "nombre_cientifico": ""}
+      ]
+    },
+    {
+      "nombre": "OLEAGINOSAS",
+      "especies": [
+        {"id": 16, "nombre": "Lino", "nombre_cientifico": "Linum usitatissimum"},
+        {"id": 17, "nombre": "Lupino Dulce", "nombre_cientifico": "Lupinus albus"},
+        {"id": 18, "nombre": "Lupino Amargo", "nombre_cientifico": "Lupinus spp. amargo"},
+        {"id": 19, "nombre": "Maní", "nombre_cientifico": "Arachis hypogaea"},
+        {"id": 20, "nombre": "Maravilla / Girasol", "nombre_cientifico": "Helianthus annuus"},
+        {"id": 21, "nombre": "Raps / Canola", "nombre_cientifico": "Brassica napus"},
+        {"id": 22, "nombre": "Soya", "nombre_cientifico": "Glycine max"}
+      ]
+    },
+    {
+      "nombre": "FORRAJERAS - GRAMÍNEAS",
+      "especies": [
+        {"id": 23, "nombre": "Agropiro", "nombre_cientifico": "Elymus spp."},
+        {"id": 24, "nombre": "Avena forrajera sola", "nombre_cientifico": "Avena sativa"},
+        {"id": 25, "nombre": "Avena asociada", "nombre_cientifico": "Avena sativa mix"},
+        {"id": 26, "nombre": "Ballica anual", "nombre_cientifico": "Lolium multiflorum"},
+        {"id": 27, "nombre": "Ballica bianual", "nombre_cientifico": "Lolium spp."},
+        {"id": 28, "nombre": "Ballica perenne / persistente", "nombre_cientifico": "Lolium perenne"},
+        {"id": 29, "nombre": "Cebada forrajera (incluye silo)", "nombre_cientifico": "Hordeum vulgare"},
+        {"id": 30, "nombre": "Centeno forrajero", "nombre_cientifico": "Secale cereale"},
+        {"id": 31, "nombre": "Falaris", "nombre_cientifico": "Phalaris spp."},
+        {"id": 32, "nombre": "Festuca", "nombre_cientifico": "Festuca spp."},
+        {"id": 33, "nombre": "Fromental", "nombre_cientifico": "Bromus inermis"},
+        {"id": 34, "nombre": "Maíz para silo", "nombre_cientifico": "Zea mays silage"},
+        {"id": 35, "nombre": "Mijo forrajero", "nombre_cientifico": "Panicum spp."},
+        {"id": 36, "nombre": "Pasto Canario", "nombre_cientifico": "Phalaris spp."},
+        {"id": 37, "nombre": "Pasto Miel", "nombre_cientifico": "Phleum pratense"},
+        {"id": 38, "nombre": "Pasto Ovillo", "nombre_cientifico": "Dactylis glomerata"},
+        {"id": 39, "nombre": "Raygrass inglés", "nombre_cientifico": "Lolium perenne"},
+        {"id": 40, "nombre": "Raygrass italiano", "nombre_cientifico": "Lolium multiflorum"},
+        {"id": 41, "nombre": "Trébol en mezcla graminácea", "nombre_cientifico": ""},
+        {"id": 42, "nombre": "Otros gramíneas anuales", "nombre_cientifico": ""},
+        {"id": 43, "nombre": "Otros gramíneas permanentes", "nombre_cientifico": ""}
+      ]
+    },
+    {
+      "nombre": "FORRAJERAS - LEGUMINOSAS",
+      "especies": [
+        {"id": 44, "nombre": "Alfalfa", "nombre_cientifico": "Medicago sativa"},
+        {"id": 45, "nombre": "Arveja forrajera", "nombre_cientifico": "Pisum sativum"},
+        {"id": 46, "nombre": "Arvejilla", "nombre_cientifico": "Lathyrus spp."},
+        {"id": 47, "nombre": "Haba forrajera", "nombre_cientifico": "Vicia faba"},
+        {"id": 48, "nombre": "Hualputra / Trébol rojo nativo", "nombre_cientifico": "Trifolium repens nativo"},
+        {"id": 49, "nombre": "Lotera / Alfalfa chilota", "nombre_cientifico": "Trifolium spp."},
+        {"id": 50, "nombre": "Trébol Alejandrino", "nombre_cientifico": "Trifolium alexandrinum"},
+        {"id": 51, "nombre": "Trébol Balansa", "nombre_cientifico": "Trifolium michelianum"},
+        {"id": 52, "nombre": "Trébol Blanco", "nombre_cientifico": "Trifolium repens"},
+        {"id": 53, "nombre": "Trébol Encarnado / Rojo", "nombre_cientifico": "Trifolium pratense"},
+        {"id": 54, "nombre": "Trébol Ladino", "nombre_cientifico": "Trifolium repens var. giganteum"},
+        {"id": 55, "nombre": "Trébol Rosado", "nombre_cientifico": "Trifolium rubens"},
+        {"id": 56, "nombre": "Trébol Subterráneo", "nombre_cientifico": "Trifolium subterraneum"},
+        {"id": 57, "nombre": "Vicia", "nombre_cientifico": "Vicia spp. forrajeras"},
+        {"id": 58, "nombre": "Lupino forrajero", "nombre_cientifico": "Lupinus spp."}
+      ]
+    },
+    {
+      "nombre": "FORRAJERAS - CRUCÍFERAS Y OTROS",
+      "especies": [
+        {"id": 59, "nombre": "Betarraga forrajera", "nombre_cientifico": "Beta vulgaris"},
+        {"id": 60, "nombre": "Col forrajera", "nombre_cientifico": "Brassica oleracea var. acephala"},
+        {"id": 61, "nombre": "Nabo forrajero (incluye silo)", "nombre_cientifico": "Brassica rapa"},
+        {"id": 62, "nombre": "Pimpinela", "nombre_cientifico": "Sanguisorba minor"},
+        {"id": 63, "nombre": "Raps forrajero", "nombre_cientifico": "Brassica napus var. forrajera"},
+        {"id": 64, "nombre": "Topinambur forrajero", "nombre_cientifico": "Helianthus tuberosus"},
+        {"id": 65, "nombre": "Mezcla de forrajeras", "nombre_cientifico": ""},
+        {"id": 66, "nombre": "Otras forrajeras anuales", "nombre_cientifico": ""},
+        {"id": 67, "nombre": "Otras forrajeras permanentes", "nombre_cientifico": ""}
+      ]
+    }
+  ],
+  "metadata": {
+    "fuente": "SAG 2021",
+    "total_especies": 67,
+    "region_relevancia": "Aysén",
+    "top_especies_aysen": [
+      {"posicion": 1, "especie": "Avena forrajera", "hectareas": 2800},
+      {"posicion": 2, "especie": "Ballica perenne", "hectareas": 1200},
+      {"posicion": 3, "especie": "Raps / Canola", "hectareas": 850},
+      {"posicion": 4, "especie": "Alfalfa", "hectareas": 650},
+      {"posicion": 5, "especie": "Trébol blanco", "hectareas": 420},
+      {"posicion": 6, "especie": "Cebada forrajera", "hectareas": 380},
+      {"posicion": 7, "especie": "Lupino dulce", "hectareas": 250},
+      {"posicion": 8, "especie": "Maíz silo", "hectareas": 180},
+      {"posicion": 9, "especie": "Trigo", "hectareas": 120},
+      {"posicion": 10, "especie": "Festuca", "hectareas": 95}
+    ]
+  }
+}

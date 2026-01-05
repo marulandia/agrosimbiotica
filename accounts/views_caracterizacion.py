@@ -35,7 +35,7 @@ def normalizar_codigo(texto):
 
 @login_required
 def caracterizacion_productiva(request, establecimiento_pk):
-    """Vista principal: muestra caracterizaciones por actividad económica del establecimiento"""
+    """Vista principal: muestra estado de caracterizaciones o página de inicio"""
     establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_pk)
     empresa = establecimiento.empresa
     
@@ -51,28 +51,74 @@ def caracterizacion_productiva(request, establecimiento_pk):
         messages.warning(request, 'Debes agregar actividades económicas a la empresa primero.')
         return redirect('usuarios:editar_empresa', pk=empresa.pk)
     
-    # Obtener o crear caracterizaciones para cada actividad del establecimiento
-    caracterizaciones = []
-    for actividad in actividades:
-        codigo_actividad = normalizar_codigo(actividad)
-        caract, created = CaracterizacionProductiva.objects.get_or_create(
-            establecimiento=establecimiento,
-            actividad_economica=actividad,
-            defaults={'actividad_economica_codigo': codigo_actividad}
-        )
-        caracterizaciones.append(caract)
+    # Obtener caracterizaciones existentes para este establecimiento
+    caracterizaciones = CaracterizacionProductiva.objects.filter(
+        establecimiento=establecimiento
+    )
     
     context = {
         'empresa': empresa,
         'establecimiento': establecimiento,
         'caracterizaciones': caracterizaciones,
+        'tiene_caracterizaciones': caracterizaciones.exists(),
     }
     return render(request, 'caracterizacion/inicio.html', context)
 
 
 @login_required
+def iniciar_caracterizacion(request, establecimiento_pk):
+    """Crea las caracterizaciones y redirige al primer paso"""
+    if request.method != 'POST':
+        return redirect('usuarios:caracterizacion_productiva', establecimiento_pk=establecimiento_pk)
+    
+    establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_pk)
+    empresa = establecimiento.empresa
+    
+    # Verificar que el usuario sea dueño
+    if empresa.user != request.user:
+        messages.error(request, 'No tienes permiso para acceder a este establecimiento.')
+        return redirect('usuarios:perfil_usuario')
+    
+    # Obtener actividades económicas de la empresa
+    actividades = empresa.actividades_economicas or []
+    
+    # Verificar que no existan caracterizaciones ya
+    caracterizaciones_existentes = CaracterizacionProductiva.objects.filter(
+        establecimiento=establecimiento
+    )
+    
+    if caracterizaciones_existentes.exists():
+        messages.warning(request, 'Ya existen caracterizaciones para este establecimiento.')
+        return redirect('usuarios:caracterizacion_productiva', establecimiento_pk=establecimiento.pk)
+    
+    # Crear caracterizaciones para cada actividad económica
+    caracterizaciones_creadas = []
+    for actividad in actividades:
+        codigo_actividad = normalizar_codigo(actividad)
+        caract = CaracterizacionProductiva.objects.create(
+            establecimiento=establecimiento,
+            actividad_economica=actividad,
+            actividad_economica_codigo=codigo_actividad
+        )
+        caracterizaciones_creadas.append(caract)
+    
+    # Redirigir al primer paso de la primera caracterización
+    if caracterizaciones_creadas:
+        primera_caracterizacion = caracterizaciones_creadas[0]
+        messages.success(request, 'Caracterización iniciada. Complete los 4 pasos.')
+        return redirect('usuarios:caracterizacion_especies', caracterizacion_pk=primera_caracterizacion.pk)
+    
+    messages.error(request, 'No se pudieron crear las caracterizaciones.')
+    return redirect('usuarios:caracterizacion_productiva', establecimiento_pk=establecimiento.pk)
+
+
+@login_required
 def caracterizacion_especies(request, caracterizacion_pk):
     """Paso 1: Selección de especies producidas"""
+    import json
+    import os
+    from django.conf import settings
+    
     caracterizacion = get_object_or_404(CaracterizacionProductiva, pk=caracterizacion_pk)
     
     # Verificar que el usuario sea dueño
@@ -80,15 +126,76 @@ def caracterizacion_especies(request, caracterizacion_pk):
         messages.error(request, 'No tienes permiso para acceder a esta caracterización.')
         return redirect('usuarios:perfil_usuario')
     
-    # Cargar especies disponibles
-    especies_config = cargar_configuracion('especies_por_actividad.json')
-    codigo_actividad = caracterizacion.actividad_economica_codigo
-    especies_disponibles = especies_config.get(codigo_actividad, especies_config.get('default', {})).get('especies', [])
+    # Cargar especies desde el JSON específico
+    json_path = os.path.join(settings.BASE_DIR, 'accounts', 'static', 'data', 'especies_cereales_oleaginosas_forrajeras.json')
+    
+    try:
+        with open(json_path, 'r', encoding='utf-8') as f:
+            especies_config = json.load(f)
+        
+        # Organizar especies por categoría principal
+        categorias_organizadas = {
+            'CEREALES': [],
+            'OLEAGINOSAS': [],
+            'FORRAJERAS': {
+                'GRAMÍNEAS': [],
+                'LEGUMINOSAS': [],
+                'CRUCÍFERAS': []
+            }
+        }
+        
+        for categoria in especies_config['categorias']:
+            nombre_cat = categoria['nombre']
+            especies = [{
+                'codigo': str(esp['id']),
+                'nombre': esp['nombre'],
+                'nombre_cientifico': esp.get('nombre_cientifico', '')
+            } for esp in categoria['especies']]
+            
+            if 'CEREALES' in nombre_cat:
+                categorias_organizadas['CEREALES'].extend(especies)
+            elif 'OLEAGINOSAS' in nombre_cat:
+                categorias_organizadas['OLEAGINOSAS'].extend(especies)
+            elif 'GRAMÍNEAS' in nombre_cat:
+                categorias_organizadas['FORRAJERAS']['GRAMÍNEAS'].extend(especies)
+            elif 'LEGUMINOSAS' in nombre_cat:
+                categorias_organizadas['FORRAJERAS']['LEGUMINOSAS'].extend(especies)
+            elif 'CRUCÍFERAS' in nombre_cat or 'OTROS' in nombre_cat:
+                categorias_organizadas['FORRAJERAS']['CRUCÍFERAS'].extend(especies)
+        
+        # Mantener compatibilidad con código existente
+        especies_disponibles = []
+        for cat_principal, contenido in categorias_organizadas.items():
+            if cat_principal == 'FORRAJERAS':
+                for subcat, especies in contenido.items():
+                    especies_disponibles.extend(especies)
+            else:
+                especies_disponibles.extend(contenido)
+                
+    except FileNotFoundError:
+        messages.error(request, 'No se encontró el archivo de especies.')
+        categorias_organizadas = {'CEREALES': [], 'OLEAGINOSAS': [], 'FORRAJERAS': {'GRAMÍNEAS': [], 'LEGUMINOSAS': [], 'CRUCÍFERAS': []}}
+        especies_disponibles = []
     
     # Obtener especies ya seleccionadas
     especies_seleccionadas = EspecieProducida.objects.filter(caracterizacion=caracterizacion)
-    especies_seleccionadas_codigos = [normalizar_codigo(esp.nombre_especie) for esp in especies_seleccionadas]
-    especies_data = {normalizar_codigo(esp.nombre_especie): esp for esp in especies_seleccionadas}
+    especies_seleccionadas_codigos = [str(esp.codigo_especie) if hasattr(esp, 'codigo_especie') else normalizar_codigo(esp.nombre_especie) for esp in especies_seleccionadas]
+    
+    # Crear diccionario con datos completos de especies guardadas (usando código como key)
+    especies_guardadas = {}
+    for esp in especies_seleccionadas:
+        # Buscar el código correspondiente en especies_disponibles
+        codigo = None
+        for esp_disp in especies_disponibles:
+            if esp_disp['nombre'] == esp.nombre_especie:
+                codigo = esp_disp['codigo']
+                break
+        if codigo:
+            especies_guardadas[codigo] = {
+                'cantidad': float(esp.cantidad) if esp.cantidad else 0,  # Convertir Decimal a float
+                'unidad': esp.unidad,
+                'nombre': esp.nombre_especie
+            }
     
     if request.method == 'POST':
         # Procesar formulario
@@ -154,11 +261,16 @@ def caracterizacion_especies(request, caracterizacion_pk):
         messages.success(request, 'Especies guardadas correctamente.')
         return redirect('usuarios:caracterizacion_temporalidad', caracterizacion_pk=caracterizacion.pk)
     
+    # Serializar especies_guardadas a JSON para el template
+    import json as json_lib
+    especies_guardadas_json = json_lib.dumps(especies_guardadas)
+    
     context = {
         'caracterizacion': caracterizacion,
         'especies_disponibles': especies_disponibles,
+        'categorias_organizadas': categorias_organizadas,
         'especies_seleccionadas': especies_seleccionadas_codigos,
-        'especies_data': especies_data,
+        'especies_guardadas': especies_guardadas_json,
     }
     return render(request, 'caracterizacion/especies.html', context)
 
@@ -255,35 +367,53 @@ def caracterizacion_residuos(request, caracterizacion_pk):
     labores_info = labores_config.get(codigo_actividad, labores_config.get('default', {})).get('labores', [])
     labores_dict = {labor['codigo']: labor['nombre'] for labor in labores_info}
     
-    # Derivar residuos posibles
-    residuos_vistos = set()
+    # Primero, obtener todos los residuos existentes
+    residuos_existentes = ResiduoDerivado.objects.filter(caracterizacion=caracterizacion)
+    
+    # Actualizar o limpiar labores_asociadas de residuos existentes
+    for residuo_obj in residuos_existentes:
+        # Filtrar solo las labores que siguen activas
+        labores_actualizadas = [
+            labor for labor in (residuo_obj.labores_asociadas or [])
+            if labor in labores_activas
+        ]
+        residuo_obj.labores_asociadas = labores_actualizadas
+        residuo_obj.save()
+        
+        # Si no quedan labores asociadas, eliminar el residuo
+        if not labores_actualizadas:
+            residuo_obj.delete()
+    
+    # Derivar residuos posibles desde las labores activas
+    residuos_por_codigo = {}  # {codigo_residuo: config_residuo}
     
     for labor_codigo in labores_activas:
         residuos_labor = residuos_config.get(labor_codigo, [])
         for residuo in residuos_labor:
             codigo = residuo['codigo']
-            if codigo not in residuos_vistos:
-                residuos_vistos.add(codigo)
-                # Obtener o crear residuo derivado
-                residuo_obj, created = ResiduoDerivado.objects.get_or_create(
-                    caracterizacion=caracterizacion,
-                    residuo_codigo=codigo,
-                    defaults={
-                        'tipo_residuo': residuo['nombre'],
-                        'descripcion': residuo.get('descripcion', ''),
-                        'estado': 'propuesto',
-                        'labores_asociadas': [labor_codigo]
-                    }
-                )
-                if not created:
-                    # Actualizar labores asociadas
-                    labores = residuo_obj.labores_asociadas or []
-                    if labor_codigo not in labores:
-                        labores.append(labor_codigo)
-                        residuo_obj.labores_asociadas = labores
-                        residuo_obj.save()
+            if codigo not in residuos_por_codigo:
+                residuos_por_codigo[codigo] = residuo
+            
+            # Obtener o crear residuo derivado
+            residuo_obj, created = ResiduoDerivado.objects.get_or_create(
+                caracterizacion=caracterizacion,
+                residuo_codigo=codigo,
+                defaults={
+                    'tipo_residuo': residuo['nombre'],
+                    'descripcion': residuo.get('descripcion', ''),
+                    'estado': 'propuesto',
+                    'labores_asociadas': [labor_codigo]
+                }
+            )
+            if not created:
+                # Actualizar labores asociadas solo si no está ya en la lista
+                labores = residuo_obj.labores_asociadas or []
+                if labor_codigo not in labores:
+                    labores.append(labor_codigo)
+                    residuo_obj.labores_asociadas = labores
+                    residuo_obj.save()
     
-    # Obtener residuos existentes con información estructurada
+    # Obtener residuos actualizados después de la limpieza
     residuos_existentes = ResiduoDerivado.objects.filter(caracterizacion=caracterizacion)
     
     # Preparar datos para template
@@ -383,3 +513,45 @@ def caracterizacion_comercializacion(request, caracterizacion_pk):
         'regiones_choices': regiones_chile,
     }
     return render(request, 'caracterizacion/comercializacion.html', context)
+
+
+@login_required
+def eliminar_caracterizacion(request, caracterizacion_pk):
+    """Eliminar una caracterización productiva y todos sus datos relacionados"""
+    caracterizacion = get_object_or_404(CaracterizacionProductiva, pk=caracterizacion_pk)
+    
+    # Verificar que el usuario sea dueño
+    if caracterizacion.establecimiento.empresa.user != request.user:
+        messages.error(request, 'No tienes permiso para eliminar esta caracterización.')
+        return redirect('usuarios:perfil_usuario')
+    
+    if request.method == 'POST':
+        establecimiento_pk = caracterizacion.establecimiento.pk
+        actividad = caracterizacion.actividad_economica
+        
+        # Limpiar sesión si hay wizard state guardado
+        if 'caracterizacion_id' in request.session:
+            if request.session['caracterizacion_id'] == caracterizacion_pk:
+                del request.session['caracterizacion_id']
+        
+        if 'wizard_step' in request.session:
+            del request.session['wizard_step']
+        
+        # Eliminar explícitamente los relacionados (aunque CASCADE debería hacerlo)
+        # Esto asegura que todo se borre correctamente
+        caracterizacion.especies_producidas.all().delete()
+        caracterizacion.temporalidades.all().delete()
+        caracterizacion.residuos_derivados.all().delete()
+        # Comercialización (si existe el modelo)
+        if hasattr(caracterizacion, 'comercializaciones'):
+            caracterizacion.comercializaciones.all().delete()
+        
+        # Finalmente eliminar la caracterización
+        caracterizacion.delete()
+        
+        messages.success(request, f'Caracterización de "{actividad}" eliminada exitosamente.')
+        # Redirigir SIN ?crear=true para evitar recreación
+        return redirect('usuarios:detalle_establecimiento', establecimiento_id=establecimiento_pk)
+    
+    # Si no es POST, redirigir al detalle del establecimiento
+    return redirect('usuarios:detalle_establecimiento', establecimiento_id=caracterizacion.establecimiento.pk)

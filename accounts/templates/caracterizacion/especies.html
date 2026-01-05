@@ -5,18 +5,78 @@
 
 {% block extra_css %}
 <style>
-    .especie-item {
+    .categoria-card {
         transition: all 0.3s ease;
+        border: 2px solid #dee2e6;
+    }
+    .categoria-card:hover {
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .categoria-card.has-selections {
+        border-color: #0d6efd;
+        background-color: #f8f9ff;
+    }
+    .especie-item {
+        padding: 8px 12px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+        border: 1px solid transparent;
+    }
+    .especie-item:hover {
+        background-color: #f8f9fa;
     }
     .especie-item.selected {
         background-color: #e7f3ff;
-        border-left: 4px solid #0d6efd;
+        border-color: #0d6efd;
     }
     .cantidad-inputs {
         display: none;
+        animation: slideDown 0.3s ease;
     }
     .cantidad-inputs.active {
         display: block;
+    }
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .subcategoria-toggle {
+        cursor: pointer;
+        padding: 12px;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+        background-color: #f8f9fa;
+    }
+    .subcategoria-toggle:hover {
+        background-color: #e9ecef;
+        border-color: #adb5bd;
+    }
+    .subcategoria-toggle.active {
+        background-color: #0d6efd;
+        color: white;
+        border-color: #0d6efd;
+    }
+    .subcategoria-content {
+        display: none !important;
+        margin-top: 12px;
+        padding: 12px;
+        background-color: #f8f9fa;
+        border-radius: 6px;
+        animation: slideDown 0.3s ease;
+    }
+    .subcategoria-content.show {
+        display: block !important;
+    }
+    .badge-count {
+        font-size: 0.85rem;
+        padding: 4px 8px;
     }
 </style>
 {% endblock %}
@@ -29,7 +89,7 @@
             <div class="mb-4">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <h6 class="text-muted mb-0">Paso 1 de 4</h6>
-                    <a href="{% url 'usuarios:caracterizacion_productiva' caracterizacion.empresa.pk %}" 
+                    <a href="{% url 'usuarios:caracterizacion_productiva' caracterizacion.establecimiento.pk %}" 
                        class="btn btn-sm btn-outline-secondary">
                         <i class="bi bi-arrow-left"></i> Volver
                     </a>
@@ -59,28 +119,38 @@
             <form method="post" id="especiesForm">
                 {% csrf_token %}
                 
-                <div class="card shadow-sm mb-4">
-                    <div class="card-header bg-primary text-white">
-                        <h5 class="mb-0">Seleccione Especies</h5>
-                    </div>
-                    <div class="card-body">
-                        <div class="row">
-                            {% for especie in especies_disponibles %}
-                            <div class="col-md-6 mb-3">
-                                <div class="especie-item p-3 border rounded">
+                <div class="row g-4">
+                    <!-- CEREALES -->
+                    <div class="col-lg-4">
+                        <div class="card categoria-card h-100" id="card-cereales">
+                            <div class="card-header bg-warning bg-opacity-10 border-bottom border-warning border-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0 fw-bold text-decoration-underline">
+                                        <i class="bi bi-grain"></i> CEREALES
+                                    </h5>
+                                    <span class="badge bg-warning badge-count" id="count-cereales">0 de {{ categorias_organizadas.CEREALES|length }}</span>
+                                </div>
+                            </div>
+                            <div class="card-body" style="max-height: 500px; overflow-y: auto;">
+                                {% for especie in categorias_organizadas.CEREALES %}
+                                <div class="especie-item mb-2" data-categoria="cereales">
                                     <div class="form-check">
                                         <input class="form-check-input especie-checkbox" 
                                                type="checkbox" 
                                                name="especies_seleccionadas" 
                                                value="{{ especie.codigo }}"
                                                id="especie_{{ especie.codigo }}"
+                                               data-categoria="cereales"
                                                {% if especie.codigo in especies_seleccionadas %}checked{% endif %}>
-                                        <label class="form-check-label" for="especie_{{ especie.codigo }}">
+                                        <label class="form-check-label w-100" for="especie_{{ especie.codigo }}">
                                             <strong>{{ especie.nombre }}</strong>
+                                            {% if especie.nombre_cientifico %}
+                                            <br><small class="text-muted fst-italic">{{ especie.nombre_cientifico }}</small>
+                                            {% endif %}
                                         </label>
                                     </div>
                                     
-                                    <div class="cantidad-inputs mt-3 {% if especie.codigo in especies_seleccionadas %}active{% endif %}" 
+                                    <div class="cantidad-inputs mt-2 {% if especie.codigo in especies_seleccionadas %}active{% endif %}" 
                                          id="inputs_{{ especie.codigo }}">
                                         <div class="row g-2">
                                             <div class="col-7">
@@ -96,32 +166,255 @@
                                                         name="unidad_{{ especie.codigo }}">
                                                     <option value="kg/año">kg/año</option>
                                                     <option value="ton/año">ton/año</option>
-                                                    <option value="unidades/año">unid/año</option>
+                                                    <option value="qq/año">qq/año</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OLEAGINOSAS -->
+                    <div class="col-lg-4">
+                        <div class="card categoria-card h-100" id="card-oleaginosas">
+                            <div class="card-header bg-success bg-opacity-10 border-bottom border-success border-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0 fw-bold text-decoration-underline">
+                                        <i class="bi bi-droplet-fill"></i> OLEAGINOSAS
+                                    </h5>
+                                    <span class="badge bg-success badge-count" id="count-oleaginosas">0 de {{ categorias_organizadas.OLEAGINOSAS|length }}</span>
+                                </div>
+                            </div>
+                            <div class="card-body" style="max-height: 500px; overflow-y: auto;">
+                                {% for especie in categorias_organizadas.OLEAGINOSAS %}
+                                <div class="especie-item mb-2" data-categoria="oleaginosas">
+                                    <div class="form-check">
+                                        <input class="form-check-input especie-checkbox" 
+                                               type="checkbox" 
+                                               name="especies_seleccionadas" 
+                                               value="{{ especie.codigo }}"
+                                               id="especie_{{ especie.codigo }}"
+                                               data-categoria="oleaginosas"
+                                               {% if especie.codigo in especies_seleccionadas %}checked{% endif %}>
+                                        <label class="form-check-label w-100" for="especie_{{ especie.codigo }}">
+                                            <strong>{{ especie.nombre }}</strong>
+                                            {% if especie.nombre_cientifico %}
+                                            <br><small class="text-muted fst-italic">{{ especie.nombre_cientifico }}</small>
+                                            {% endif %}
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="cantidad-inputs mt-2 {% if especie.codigo in especies_seleccionadas %}active{% endif %}" 
+                                         id="inputs_{{ especie.codigo }}">
+                                        <div class="row g-2">
+                                            <div class="col-7">
+                                                <input type="number" 
+                                                       class="form-control form-control-sm" 
+                                                       name="cantidad_{{ especie.codigo }}"
+                                                       placeholder="Cantidad"
+                                                       step="0.01"
+                                                       min="0">
+                                            </div>
+                                            <div class="col-5">
+                                                <select class="form-select form-select-sm" 
+                                                        name="unidad_{{ especie.codigo }}">
+                                                    <option value="kg/año">kg/año</option>
+                                                    <option value="ton/año">ton/año</option>
                                                     <option value="litros/año">l/año</option>
                                                 </select>
                                             </div>
                                         </div>
-                                        
-                                        {% if especie.codigo == 'otro' %}
-                                        <input type="text" 
-                                               class="form-control form-control-sm mt-2" 
-                                               name="descripcion_otro"
-                                               placeholder="Especifique qué produce">
-                                        {% endif %}
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FORRAJERAS -->
+                    <div class="col-lg-4">
+                        <div class="card categoria-card h-100" id="card-forrajeras">
+                            <div class="card-header bg-info bg-opacity-10 border-bottom border-info border-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0 fw-bold text-decoration-underline">
+                                        <i class="bi bi-flower2"></i> FORRAJERAS
+                                    </h5>
+                                    <span class="badge bg-info badge-count" id="count-forrajeras">0 de 62</span>
+                                </div>
+                            </div>
+                            <div class="card-body" style="max-height: 500px; overflow-y: auto;">
+                                <!-- Subcategoría GRAMÍNEAS -->
+                                <div class="mb-3">
+                                    <div class="subcategoria-toggle" data-subcategoria="gramineas">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <strong><i class="bi bi-chevron-right me-2"></i> Gramíneas</strong>
+                                            <span class="badge bg-secondary" id="count-gramineas">0 de {{ categorias_organizadas.FORRAJERAS.GRAMÍNEAS|length }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="subcategoria-content" id="content-gramineas">
+                                        {% for especie in categorias_organizadas.FORRAJERAS.GRAMÍNEAS %}
+                                        <div class="especie-item mb-2" data-categoria="forrajeras" data-subcategoria="gramineas">
+                                            <div class="form-check">
+                                                <input class="form-check-input especie-checkbox" 
+                                                       type="checkbox" 
+                                                       name="especies_seleccionadas" 
+                                                       value="{{ especie.codigo }}"
+                                                       id="especie_{{ especie.codigo }}"
+                                                       data-categoria="forrajeras"
+                                                       {% if especie.codigo in especies_seleccionadas %}checked{% endif %}>
+                                                <label class="form-check-label w-100" for="especie_{{ especie.codigo }}">
+                                                    <strong>{{ especie.nombre }}</strong>
+                                                    {% if especie.nombre_cientifico %}
+                                                    <br><small class="text-muted fst-italic">{{ especie.nombre_cientifico }}</small>
+                                                    {% endif %}
+                                                </label>
+                                            </div>
+                                            
+                                            <div class="cantidad-inputs mt-2 {% if especie.codigo in especies_seleccionadas %}active{% endif %}" 
+                                                 id="inputs_{{ especie.codigo }}">
+                                                <div class="row g-2">
+                                                    <div class="col-7">
+                                                        <input type="number" 
+                                                               class="form-control form-control-sm" 
+                                                               name="cantidad_{{ especie.codigo }}"
+                                                               placeholder="Cantidad"
+                                                               step="0.01"
+                                                               min="0">
+                                                    </div>
+                                                    <div class="col-5">
+                                                        <select class="form-select form-select-sm" 
+                                                                name="unidad_{{ especie.codigo }}">
+                                                            <option value="kg/año">kg/año</option>
+                                                            <option value="ton/año">ton/año</option>
+                                                            <option value="ha">ha</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
+                                <!-- Subcategoría LEGUMINOSAS -->
+                                <div class="mb-3">
+                                    <div class="subcategoria-toggle" data-subcategoria="leguminosas">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <strong><i class="bi bi-chevron-right me-2"></i> Leguminosas</strong>
+                                            <span class="badge bg-secondary" id="count-leguminosas">0 de {{ categorias_organizadas.FORRAJERAS.LEGUMINOSAS|length }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="subcategoria-content" id="content-leguminosas">
+                                        {% for especie in categorias_organizadas.FORRAJERAS.LEGUMINOSAS %}
+                                        <div class="especie-item mb-2" data-categoria="forrajeras" data-subcategoria="leguminosas">
+                                            <div class="form-check">
+                                                <input class="form-check-input especie-checkbox" 
+                                                       type="checkbox" 
+                                                       name="especies_seleccionadas" 
+                                                       value="{{ especie.codigo }}"
+                                                       id="especie_{{ especie.codigo }}"
+                                                       data-categoria="forrajeras"
+                                                       {% if especie.codigo in especies_seleccionadas %}checked{% endif %}>
+                                                <label class="form-check-label w-100" for="especie_{{ especie.codigo }}">
+                                                    <strong>{{ especie.nombre }}</strong>
+                                                    {% if especie.nombre_cientifico %}
+                                                    <br><small class="text-muted fst-italic">{{ especie.nombre_cientifico }}</small>
+                                                    {% endif %}
+                                                </label>
+                                            </div>
+                                            
+                                            <div class="cantidad-inputs mt-2 {% if especie.codigo in especies_seleccionadas %}active{% endif %}" 
+                                                 id="inputs_{{ especie.codigo }}">
+                                                <div class="row g-2">
+                                                    <div class="col-7">
+                                                        <input type="number" 
+                                                               class="form-control form-control-sm" 
+                                                               name="cantidad_{{ especie.codigo }}"
+                                                               placeholder="Cantidad"
+                                                               step="0.01"
+                                                               min="0">
+                                                    </div>
+                                                    <div class="col-5">
+                                                        <select class="form-select form-select-sm" 
+                                                                name="unidad_{{ especie.codigo }}">
+                                                            <option value="kg/año">kg/año</option>
+                                                            <option value="ton/año">ton/año</option>
+                                                            <option value="ha">ha</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
+                                <!-- Subcategoría CRUCÍFERAS/OTROS -->
+                                <div class="mb-3">
+                                    <div class="subcategoria-toggle" data-subcategoria="cruciferas">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <strong><i class="bi bi-chevron-right me-2"></i> Crucíferas y Otros</strong>
+                                            <span class="badge bg-secondary" id="count-cruciferas">0 de {{ categorias_organizadas.FORRAJERAS.CRUCÍFERAS|length }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="subcategoria-content" id="content-cruciferas">
+                                        {% for especie in categorias_organizadas.FORRAJERAS.CRUCÍFERAS %}
+                                        <div class="especie-item mb-2" data-categoria="forrajeras" data-subcategoria="cruciferas">
+                                            <div class="form-check">
+                                                <input class="form-check-input especie-checkbox" 
+                                                       type="checkbox" 
+                                                       name="especies_seleccionadas" 
+                                                       value="{{ especie.codigo }}"
+                                                       id="especie_{{ especie.codigo }}"
+                                                       data-categoria="forrajeras"
+                                                       {% if especie.codigo in especies_seleccionadas %}checked{% endif %}>
+                                                <label class="form-check-label w-100" for="especie_{{ especie.codigo }}">
+                                                    <strong>{{ especie.nombre }}</strong>
+                                                    {% if especie.nombre_cientifico %}
+                                                    <br><small class="text-muted fst-italic">{{ especie.nombre_cientifico }}</small>
+                                                    {% endif %}
+                                                </label>
+                                            </div>
+                                            
+                                            <div class="cantidad-inputs mt-2 {% if especie.codigo in especies_seleccionadas %}active{% endif %}" 
+                                                 id="inputs_{{ especie.codigo }}">
+                                                <div class="row g-2">
+                                                    <div class="col-7">
+                                                        <input type="number" 
+                                                               class="form-control form-control-sm" 
+                                                               name="cantidad_{{ especie.codigo }}"
+                                                               placeholder="Cantidad"
+                                                               step="0.01"
+                                                               min="0">
+                                                    </div>
+                                                    <div class="col-5">
+                                                        <select class="form-select form-select-sm" 
+                                                                name="unidad_{{ especie.codigo }}">
+                                                            <option value="kg/año">kg/año</option>
+                                                            <option value="ton/año">ton/año</option>
+                                                            <option value="ha">ha</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
                                     </div>
                                 </div>
                             </div>
-                            {% endfor %}
                         </div>
                     </div>
                 </div>
 
-                <div class="d-flex justify-content-between">
-                    <a href="{% url 'usuarios:caracterizacion_productiva' caracterizacion.empresa.pk %}" 
-                       class="btn btn-outline-secondary">
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="{% url 'usuarios:caracterizacion_productiva' caracterizacion.establecimiento.pk %}" 
+                       class="btn btn-outline-secondary btn-cancelar">
                         <i class="bi bi-arrow-left"></i> Cancelar
                     </a>
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn btn-primary" id="btn-guardar-especies">
                         Siguiente: Temporalidad <i class="bi bi-arrow-right"></i>
                     </button>
                 </div>
@@ -133,15 +426,121 @@
 
 {% block extra_js %}
 <script>
+// Datos de especies guardadas
+var especiesGuardadas = {{ especies_guardadas|safe }};
+
 document.addEventListener('DOMContentLoaded', function() {
-    // Manejar checkboxes de especies
-    const checkboxes = document.querySelectorAll('.especie-checkbox');
+    // Cargar valores guardados en los inputs
+    for (var codigo in especiesGuardadas) {
+        var cantidadInput = document.querySelector('input[name="cantidad_' + codigo + '"]');
+        var unidadSelect = document.querySelector('select[name="unidad_' + codigo + '"]');
+        
+        if (cantidadInput && especiesGuardadas[codigo].cantidad) {
+            cantidadInput.value = especiesGuardadas[codigo].cantidad;
+        }
+        if (unidadSelect && especiesGuardadas[codigo].unidad) {
+            unidadSelect.value = especiesGuardadas[codigo].unidad;
+        }
+    }
     
-    checkboxes.forEach(checkbox => {
+    // Manejar botón Cancelar con confirmación
+    var btnsCancelar = document.querySelectorAll('.btn-cancelar');
+    btnsCancelar.forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            var url = this.href;
+            if (confirm('¿Está seguro que desea cancelar?\n\nSe perderán todos los datos no guardados de esta caracterización.')) {
+                window.location.href = url;
+            }
+        });
+    });
+    
+    // Manejar toggle de subcategorías
+    var toggles = document.querySelectorAll('.subcategoria-toggle');
+    toggles.forEach(function(toggle) {
+        toggle.addEventListener('click', function() {
+            var subcategoria = this.getAttribute('data-subcategoria');
+            var content = document.getElementById('content-' + subcategoria);
+            var icon = this.querySelector('i.bi-chevron-right, i.bi-chevron-down');
+            
+            if (content.classList.contains('show')) {
+                content.classList.remove('show');
+                this.classList.remove('active');
+                if (icon) {
+                    icon.classList.remove('bi-chevron-down');
+                    icon.classList.add('bi-chevron-right');
+                }
+            } else {
+                content.classList.add('show');
+                this.classList.add('active');
+                if (icon) {
+                    icon.classList.remove('bi-chevron-right');
+                    icon.classList.add('bi-chevron-down');
+                }
+            }
+        });
+    });
+    
+    // Función para actualizar contadores
+    function actualizarContadores() {
+        // Cereales
+        var cerealesChecked = document.querySelectorAll('input[data-categoria="cereales"]:checked').length;
+        var cerealesTotal = document.querySelectorAll('input[data-categoria="cereales"]').length;
+        document.getElementById('count-cereales').textContent = cerealesChecked + ' de ' + cerealesTotal;
+        
+        // Oleaginosas
+        var oleaginosasChecked = document.querySelectorAll('input[data-categoria="oleaginosas"]:checked').length;
+        var oleaginosasTotal = document.querySelectorAll('input[data-categoria="oleaginosas"]').length;
+        document.getElementById('count-oleaginosas').textContent = oleaginosasChecked + ' de ' + oleaginosasTotal;
+        
+        // Forrajeras - subcategorías
+        var gramineasChecked = document.querySelectorAll('.especie-item[data-subcategoria="gramineas"] input:checked').length;
+        var gramineasTotal = document.querySelectorAll('.especie-item[data-subcategoria="gramineas"] input').length;
+        document.getElementById('count-gramineas').textContent = gramineasChecked + ' de ' + gramineasTotal;
+        
+        var leguminosasChecked = document.querySelectorAll('.especie-item[data-subcategoria="leguminosas"] input:checked').length;
+        var leguminosasTotal = document.querySelectorAll('.especie-item[data-subcategoria="leguminosas"] input').length;
+        document.getElementById('count-leguminosas').textContent = leguminosasChecked + ' de ' + leguminosasTotal;
+        
+        var cruciferasChecked = document.querySelectorAll('.especie-item[data-subcategoria="cruciferas"] input:checked').length;
+        var cruciferasTotal = document.querySelectorAll('.especie-item[data-subcategoria="cruciferas"] input').length;
+        document.getElementById('count-cruciferas').textContent = cruciferasChecked + ' de ' + cruciferasTotal;
+        
+        // Total forrajeras
+        var forrajerasChecked = gramineasChecked + leguminosasChecked + cruciferasChecked;
+        document.getElementById('count-forrajeras').textContent = forrajerasChecked + ' de 62';
+        
+        // Actualizar apariencia de las cards principales
+        var cardCereales = document.getElementById('card-cereales');
+        if (cerealesChecked > 0) {
+            cardCereales.classList.add('has-selections');
+        } else {
+            cardCereales.classList.remove('has-selections');
+        }
+        
+        var cardOleaginosas = document.getElementById('card-oleaginosas');
+        if (oleaginosasChecked > 0) {
+            cardOleaginosas.classList.add('has-selections');
+        } else {
+            cardOleaginosas.classList.remove('has-selections');
+        }
+        
+        var cardForrajeras = document.getElementById('card-forrajeras');
+        if (forrajerasChecked > 0) {
+            cardForrajeras.classList.add('has-selections');
+        } else {
+            cardForrajeras.classList.remove('has-selections');
+        }
+    }
+    
+    // Manejar checkboxes de especies
+    var checkboxes = document.querySelectorAll('.especie-checkbox');
+    
+    checkboxes.forEach(function(checkbox) {
         checkbox.addEventListener('change', function() {
-            const codigo = this.value;
-            const inputsDiv = document.getElementById('inputs_' + codigo);
-            const especieItem = this.closest('.especie-item');
+            var codigo = this.value;
+            var inputsDiv = document.getElementById('inputs_' + codigo);
+            var especieItem = this.closest('.especie-item');
             
             if (this.checked) {
                 inputsDiv.classList.add('active');
@@ -150,14 +549,22 @@ document.addEventListener('DOMContentLoaded', function() {
                 inputsDiv.classList.remove('active');
                 especieItem.classList.remove('selected');
                 // Limpiar inputs
-                inputsDiv.querySelectorAll('input').forEach(input => input.value = '');
+                var inputs = inputsDiv.querySelectorAll('input');
+                inputs.forEach(function(input) {
+                    input.value = '';
+                });
             }
+            
+            actualizarContadores();
         });
     });
+    
+    // Inicializar contadores
+    actualizarContadores();
 
     // Validación del formulario
     document.getElementById('especiesForm').addEventListener('submit', function(e) {
-        const checkedBoxes = document.querySelectorAll('.especie-checkbox:checked');
+        var checkedBoxes = document.querySelectorAll('.especie-checkbox:checked');
         
         if (checkedBoxes.length === 0) {
             e.preventDefault();
@@ -166,10 +573,10 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         // Validar que cada especie seleccionada tenga cantidad
-        let valid = true;
-        checkedBoxes.forEach(checkbox => {
-            const codigo = checkbox.value;
-            const cantidadInput = document.querySelector(`input[name="cantidad_${codigo}"]`);
+        var valid = true;
+        checkedBoxes.forEach(function(checkbox) {
+            var codigo = checkbox.value;
+            var cantidadInput = document.querySelector('input[name="cantidad_' + codigo + '"]');
             
             if (!cantidadInput.value || parseFloat(cantidadInput.value) <= 0) {
                 valid = false;
@@ -182,6 +589,12 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!valid) {
             e.preventDefault();
             alert('Debe indicar una cantidad válida para cada especie seleccionada.');
+            return false;
+        }
+        
+        // Confirmación antes de guardar
+        if (!confirm('¿Desea guardar las especies seleccionadas y continuar al siguiente paso?')) {
+            e.preventDefault();
             return false;
         }
     });

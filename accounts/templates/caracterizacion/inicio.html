@@ -19,7 +19,7 @@
 
             <div class="alert alert-info">
                 <i class="bi bi-info-circle"></i>
-                <strong>Sobre este formulario:</strong> Caracterice qué produce este establecimiento, cuándo y cómo lo hace.
+                <strong>Sobre este formulario:</strong> Caracterice qué produce este establecimiento (<strong>{{ establecimiento.nombre_establecimiento }}</strong>), cuándo y cómo lo hace.
                 Complete un formulario para cada actividad económica que realiza.
             </div>
 
@@ -32,6 +32,8 @@
                 {% endfor %}
             {% endif %}
 
+            {% if tiene_caracterizaciones %}
+            <!-- ESTADO 2: Mostrar cards de caracterizaciones existentes -->
             <div class="row">
                 {% for caracterizacion in caracterizaciones %}
                 <div class="col-md-6 col-lg-4 mb-4">
@@ -54,21 +56,26 @@
                             <div class="small text-muted mb-3">
                                 <div><strong>Especies:</strong> {{ caracterizacion.especieproducida_set.count }}</div>
                                 <div><strong>Labores:</strong> {{ caracterizacion.temporalidadproductiva_set.count }}</div>
-                                <div><strong>Residuos confirmados:</strong> {{ caracterizacion.residuoderivado_set.filter|length }}</div>
+                                <div><strong>Residuos confirmados:</strong> {{ caracterizacion.residuoderivado_set.count }}</div>
                             </div>
 
-                            <div class="d-grid gap-2">
+                            <div class="d-flex gap-2">
                                 {% if caracterizacion.completado %}
                                 <a href="{% url 'usuarios:caracterizacion_especies' caracterizacion.pk %}" 
-                                   class="btn btn-outline-primary btn-sm">
+                                   class="btn btn-outline-primary btn-sm flex-grow-1">
                                     <i class="bi bi-pencil"></i> Editar
                                 </a>
                                 {% else %}
                                 <a href="{% url 'usuarios:caracterizacion_especies' caracterizacion.pk %}" 
-                                   class="btn btn-primary btn-sm">
+                                   class="btn btn-primary btn-sm flex-grow-1">
                                     <i class="bi bi-play-circle"></i> Continuar
                                 </a>
                                 {% endif %}
+                                <button type="button" class="btn btn-outline-danger btn-sm btn-eliminar-caract" 
+                                        data-id="{{ caracterizacion.pk }}" 
+                                        data-nombre="{{ caracterizacion.get_actividad_economica_display }}">
+                                    <i class="bi bi-trash"></i>
+                                </button>
                             </div>
                         </div>
                         <div class="card-footer bg-light small text-muted">
@@ -77,17 +84,144 @@
                     </div>
                 </div>
                 {% empty %}
-                <div class="col-12">
-                    <div class="alert alert-warning">
-                        <i class="bi bi-exclamation-triangle"></i>
-                        No hay actividades económicas registradas para esta empresa.
-                        <a href="{% url 'usuarios:editar_empresa' empresa.pk %}">Edite el perfil de empresa</a> 
-                        para agregar actividades económicas.
+                <!-- Esto nunca debería mostrarse porque tiene_caracterizaciones es True -->
+                {% endfor %}
+            </div>
+            
+            {% else %}
+            <!-- ESTADO 1: No hay caracterizaciones - Mostrar explicación e INICIAR -->
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body p-5">
+                            <div class="text-center mb-4">
+                                <i class="bi bi-clipboard-data text-primary" style="font-size: 4rem;"></i>
+                                <h3 class="mt-3">Caracterización Productiva</h3>
+                                <p class="text-muted">{{ establecimiento.nombre_establecimiento }}</p>
+                            </div>
+                            
+                            <div class="alert alert-info">
+                                <h5><i class="bi bi-info-circle"></i> ¿Qué es la Caracterización Productiva?</h5>
+                                <p class="mb-0">
+                                    La caracterización productiva permite describir en detalle las actividades económicas 
+                                    que realiza su establecimiento. Esta información es fundamental para identificar 
+                                    oportunidades de economía circular y conectarse con potenciales compradores de sus residuos.
+                                </p>
+                            </div>
+                            
+                            <div class="my-4">
+                                <h5>¿Qué información necesito proporcionar?</h5>
+                                <div class="row mt-3">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3">
+                                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                    <strong>1</strong>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h6>Especies o Tipos Producidos</h6>
+                                                <small class="text-muted">Qué produce y en qué cantidades anuales</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3">
+                                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                    <strong>2</strong>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h6>Temporalidad de Labores</h6>
+                                                <small class="text-muted">Cuándo realiza cada actividad productiva</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3">
+                                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                    <strong>3</strong>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h6>Residuos Generados</h6>
+                                                <small class="text-muted">Qué residuos produce su actividad</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="d-flex">
+                                            <div class="me-3">
+                                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                    <strong>4</strong>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h6>Comercialización</h6>
+                                                <small class="text-muted">Dónde y cómo comercializa su producción</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-warning">
+                                <i class="bi bi-clock-history"></i>
+                                <strong>Tiempo estimado:</strong> 10-15 minutos por actividad económica.
+                                Puede guardar su progreso y continuar más tarde.
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <form method="post" action="{% url 'usuarios:iniciar_caracterizacion' establecimiento.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-success btn-lg px-5">
+                                        <i class="bi bi-play-circle"></i> INICIAR Caracterización
+                                    </button>
+                                </form>
+                                <div class="mt-3">
+                                    <a href="{% url 'usuarios:detalle_establecimiento' establecimiento.id %}" class="text-muted">
+                                        <i class="bi bi-arrow-left"></i> Volver al perfil del establecimiento
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                {% endfor %}
+            </div>
+            {% endif %}
             </div>
         </div>
     </div>
 </div>
+
+<!-- Formulario oculto para eliminar -->
+<form id="formEliminarCaracterizacion" method="post" style="display: none;">
+    {% csrf_token %}
+    <input type="hidden" name="caracterizacion_id" id="caracterizacion_id_eliminar">
+</form>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var botonesEliminar = document.querySelectorAll('.btn-eliminar-caract');
+    
+    botonesEliminar.forEach(function(boton) {
+        boton.addEventListener('click', function() {
+            var id = this.getAttribute('data-id');
+            var nombre = this.getAttribute('data-nombre');
+            var mensaje = '¿Está seguro que desea eliminar la caracterización de "' + nombre + '"?\n\nEsta acción no se puede deshacer.';
+            
+            if (confirm(mensaje)) {
+                var form = document.getElementById('formEliminarCaracterizacion');
+                var input = document.getElementById('caracterizacion_id_eliminar');
+                
+                input.value = id;
+                form.action = '/accounts/caracterizacion/' + id + '/eliminar/';
+                form.submit();
+            }
+        });
+    });
+});
+</script>
 {% endblock %}

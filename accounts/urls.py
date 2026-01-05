@@ -25,8 +25,10 @@ urlpatterns = [
     
     # Caracterización productiva (por establecimiento)
     path('establecimiento/<int:establecimiento_pk>/caracterizacion/', views_caracterizacion.caracterizacion_productiva, name='caracterizacion_productiva'),
+    path('establecimiento/<int:establecimiento_pk>/caracterizacion/iniciar/', views_caracterizacion.iniciar_caracterizacion, name='iniciar_caracterizacion'),
     path('caracterizacion/<int:caracterizacion_pk>/especies/', views_caracterizacion.caracterizacion_especies, name='caracterizacion_especies'),
     path('caracterizacion/<int:caracterizacion_pk>/temporalidad/', views_caracterizacion.caracterizacion_temporalidad, name='caracterizacion_temporalidad'),
     path('caracterizacion/<int:caracterizacion_pk>/residuos/', views_caracterizacion.caracterizacion_residuos, name='caracterizacion_residuos'),
     path('caracterizacion/<int:caracterizacion_pk>/comercializacion/', views_caracterizacion.caracterizacion_comercializacion, name='caracterizacion_comercializacion'),
+    path('caracterizacion/<int:caracterizacion_pk>/eliminar/', views_caracterizacion.eliminar_caracterizacion, name='eliminar_caracterizacion'),
 ]
