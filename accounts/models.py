@@ -373,14 +373,16 @@ class GestionResiduo(models.Model):
 
 class CaracterizacionProductiva(models.Model):
     """
-    Caracterización productiva por actividad económica.
-    Una empresa puede tener múltiples caracterizaciones (una por cada actividad económica).
+    Caracterización productiva por establecimiento.
+    Cada establecimiento tiene su propia caracterización productiva.
     """
-    empresa = models.ForeignKey(
-        EmpresaProfile,
+    establecimiento = models.ForeignKey(
+        Establecimiento,
         on_delete=models.CASCADE,
         related_name='caracterizaciones_productivas',
-        verbose_name="Empresa"
+        verbose_name="Establecimiento",
+        null=True,
+        blank=True
     )
     actividad_economica = models.CharField(
         max_length=200,
@@ -432,10 +434,10 @@ class CaracterizacionProductiva(models.Model):
         verbose_name = "Caracterización Productiva"
         verbose_name_plural = "Caracterizaciones Productivas"
         ordering = ['-fecha_actualizacion']
-        unique_together = ['empresa', 'actividad_economica']
+        unique_together = ['establecimiento', 'actividad_economica']
     
     def __str__(self):
-        return f"{self.empresa.empresa} - {self.actividad_economica}"
+        return f"{self.establecimiento.nombre_establecimiento} - {self.actividad_economica}"
 
 
 class EspecieProducida(models.Model):

@@ -10,7 +10,7 @@ from django.contrib import messages
 from django.shortcuts import render, redirect, get_object_or_404
 from django.conf import settings
 from .models import (
-    EmpresaProfile, CaracterizacionProductiva, EspecieProducida,
+    EmpresaProfile, Establecimiento, CaracterizacionProductiva, EspecieProducida,
     TemporalidadProductiva, ResiduoDerivado
 )
 
@@ -34,13 +34,14 @@ def normalizar_codigo(texto):
 
 
 @login_required
-def caracterizacion_productiva(request, empresa_pk):
-    """Vista principal: muestra caracterizaciones por actividad económica"""
-    empresa = get_object_or_404(EmpresaProfile, pk=empresa_pk)
+def caracterizacion_productiva(request, establecimiento_pk):
+    """Vista principal: muestra caracterizaciones por actividad económica del establecimiento"""
+    establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_pk)
+    empresa = establecimiento.empresa
     
     # Verificar que el usuario sea dueño
     if empresa.user != request.user:
-        messages.error(request, 'No tienes permiso para acceder a esta empresa.')
+        messages.error(request, 'No tienes permiso para acceder a este establecimiento.')
         return redirect('usuarios:perfil_usuario')
     
     # Obtener actividades económicas de la empresa
@@ -48,14 +49,14 @@ def caracterizacion_productiva(request, empresa_pk):
     
     if not actividades:
         messages.warning(request, 'Debes agregar actividades económicas a la empresa primero.')
-        return redirect('usuarios:editar_empresa', pk=empresa_pk)
+        return redirect('usuarios:editar_empresa', pk=empresa.pk)
     
-    # Obtener o crear caracterizaciones para cada actividad
+    # Obtener o crear caracterizaciones para cada actividad del establecimiento
     caracterizaciones = []
     for actividad in actividades:
         codigo_actividad = normalizar_codigo(actividad)
         caract, created = CaracterizacionProductiva.objects.get_or_create(
-            empresa=empresa,
+            establecimiento=establecimiento,
             actividad_economica=actividad,
             defaults={'actividad_economica_codigo': codigo_actividad}
         )
@@ -63,6 +64,7 @@ def caracterizacion_productiva(request, empresa_pk):
     
     context = {
         'empresa': empresa,
+        'establecimiento': establecimiento,
         'caracterizaciones': caracterizaciones,
     }
     return render(request, 'caracterizacion/inicio.html', context)
@@ -74,7 +76,7 @@ def caracterizacion_especies(request, caracterizacion_pk):
     caracterizacion = get_object_or_404(CaracterizacionProductiva, pk=caracterizacion_pk)
     
     # Verificar que el usuario sea dueño
-    if caracterizacion.empresa.user != request.user:
+    if caracterizacion.establecimiento.empresa.user != request.user:
         messages.error(request, 'No tienes permiso para acceder a esta caracterización.')
         return redirect('usuarios:perfil_usuario')
     
@@ -167,7 +169,7 @@ def caracterizacion_temporalidad(request, caracterizacion_pk):
     caracterizacion = get_object_or_404(CaracterizacionProductiva, pk=caracterizacion_pk)
     
     # Verificar que el usuario sea dueño
-    if caracterizacion.empresa.user != request.user:
+    if caracterizacion.establecimiento.empresa.user != request.user:
         messages.error(request, 'No tienes permiso para acceder a esta caracterización.')
         return redirect('usuarios:perfil_usuario')
     
@@ -231,7 +233,7 @@ def caracterizacion_residuos(request, caracterizacion_pk):
     caracterizacion = get_object_or_404(CaracterizacionProductiva, pk=caracterizacion_pk)
     
     # Verificar que el usuario sea dueño
-    if caracterizacion.empresa.user != request.user:
+    if caracterizacion.establecimiento.empresa.user != request.user:
         messages.error(request, 'No tienes permiso para acceder a esta caracterización.')
         return redirect('usuarios:perfil_usuario')
     
@@ -323,7 +325,7 @@ def caracterizacion_comercializacion(request, caracterizacion_pk):
     caracterizacion = get_object_or_404(CaracterizacionProductiva, pk=caracterizacion_pk)
     
     # Verificar que el usuario sea dueño
-    if caracterizacion.empresa.user != request.user:
+    if caracterizacion.establecimiento.empresa.user != request.user:
         messages.error(request, 'No tienes permiso para acceder a esta caracterización.')
         return redirect('usuarios:perfil_usuario')
     

@@ -1,7 +1,7 @@
 {% extends 'home/base.html' %}
 {% load static %}
 
-{% block title %}Caracterización Productiva - {{ empresa.razon_social }}{% endblock %}
+{% block title %}Caracterización Productiva - {{ establecimiento.nombre_establecimiento }}{% endblock %}
 
 {% block content %}
 <div class="container mt-4">
@@ -10,7 +10,7 @@
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
                     <h2>Caracterización Productiva</h2>
-                    <p class="text-muted">{{ empresa.razon_social }}</p>
+                    <p class="text-muted">{{ establecimiento.nombre_establecimiento }} - {{ empresa.empresa }}</p>
                 </div>
                 <a href="{% url 'usuarios:perfil_empresa' empresa.pk %}" class="btn btn-outline-secondary">
                     <i class="bi bi-arrow-left"></i> Volver
@@ -19,7 +19,7 @@
 
             <div class="alert alert-info">
                 <i class="bi bi-info-circle"></i>
-                <strong>Sobre este formulario:</strong> Caracterice qué produce su empresa, cuándo y cómo lo hace.
+                <strong>Sobre este formulario:</strong> Caracterice qué produce este establecimiento, cuándo y cómo lo hace.
                 Complete un formulario para cada actividad económica que realiza.
             </div>
 
