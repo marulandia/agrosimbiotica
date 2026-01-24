@@ -47,7 +47,11 @@
                 {% else %}
                     <div class="alert alert-info">
                         <i class="bi bi-info-circle"></i> No tienes establecimientos registrados. 
-                        <a href="{% url 'usuarios:crear_establecimiento' %}" class="alert-link">Crear un establecimiento</a>
+                        {% if empresa_pk %}
+                            <a href="{% url 'usuarios:crear_establecimiento' empresa_pk=empresa_pk %}" class="alert-link">Crear un establecimiento</a>
+                        {% else %}
+                            <span class="text-danger">No tienes empresa registrada para asociar un establecimiento.</span>
+                        {% endif %}
                     </div>
                 {% endif %}
             </div>

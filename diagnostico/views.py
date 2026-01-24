@@ -170,11 +170,16 @@ def diagnostico(request):
 	return render(request, 'diagnostico/diagnostico.html')
 
 # 2. iniciar_diagnostico
-@login_required
+@login_required(login_url='usuarios:login')
 def iniciar_diagnostico(request, establecimiento_id=None):
 	from accounts.models import EmpresaProfile
 	# Obtener establecimientos del usuario (a través de todas sus empresas)
 	establecimientos = Establecimiento.objects.filter(empresa__user=request.user).select_related('empresa')
+	# Obtener la primera empresa del usuario (para crear establecimiento)
+	empresa_pk = None
+	empresas_usuario = request.user.empresa_profiles.all()
+	if empresas_usuario.exists():
+		empresa_pk = empresas_usuario.first().pk
 	
 	# Si se proporciona establecimiento_id en la URL, pre-seleccionar ese establecimiento
 	establecimiento_preseleccionado = None
@@ -222,7 +227,8 @@ def iniciar_diagnostico(request, establecimiento_id=None):
 		'establecimientos': establecimientos,
 		'establecimiento_preseleccionado': establecimiento_preseleccionado,
 		'mensaje': mensaje_error,
-		'mostrar_registro': False
+		'mostrar_registro': False,
+		'empresa_pk': empresa_pk
 	})
 
 
