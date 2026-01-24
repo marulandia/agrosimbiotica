@@ -120,6 +120,22 @@ def run():
                 nombre=u["first_name"],
                 apellido=u["last_name"],
                 telefono=u["telefono"],
-                **empresa
+                empresa=empresa.get("empresa", ""),
+                empresa_contacto_nombre=empresa.get("empresa_contacto_nombre", ""),
+                empresa_contacto_apellido=empresa.get("empresa_contacto_apellido", ""),
+                empresa_contacto_email=empresa.get("empresa_contacto_email", ""),
+                empresa_contacto_telefono=empresa.get("empresa_contacto_telefono", ""),
+                rol=empresa.get("rol", ""),
+                macrosector=empresa.get("macrosector", ""),
+                sectorial=empresa.get("sectorial", ""),
+                actividades_economicas=[empresa.get("actividad_economica", "")],
+                actividad_economica_codigos=[empresa.get("actividad_economica_codigo", "")],
+                roles_secundarios=empresa.get("roles_secundarios", []),
+                rol_otro=empresa.get("rol_otro", ""),
+                correo=empresa.get("correo", ""),
+                region=empresa.get("region", ""),
+                provincia=empresa.get("provincia", ""),
+                comuna=empresa.get("comuna", ""),
+                calle_numero=empresa.get("calle_numero", ""),
             )
     print(f"✅ {len(usuarios)} usuarios PJ y empresas cargados. Password: {DEFAULT_PASSWORD}")

@@ -4,8 +4,17 @@ from accounts.models import EmpresaProfile, Establecimiento
 
 
 def run():
-    empresa1 = EmpresaProfile.objects.get(user__username="vallefrutal")
-    empresa2 = EmpresaProfile.objects.get(user__username="packingandino")
+
+    try:
+        empresa1 = EmpresaProfile.objects.get(user__username="vallefrutal")
+    except EmpresaProfile.DoesNotExist:
+        print("❌ Empresa/usuario 'vallefrutal' no existe. Ejecuta primero el script de usuarios/empresas.")
+        return
+    try:
+        empresa2 = EmpresaProfile.objects.get(user__username="packingandino")
+    except EmpresaProfile.DoesNotExist:
+        print("❌ Empresa/usuario 'packingandino' no existe. Ejecuta primero el script de usuarios/empresas.")
+        return
 
     # Empresa 1: 3 establecimientos
     Establecimiento.objects.create(
@@ -15,7 +24,7 @@ def run():
         comuna="Rengo",
         region="O’Higgins",
         provincia="Cachapoal",
-        tipo_establecimiento="Planta de proceso",
+        tipo_establecimiento="planta_produccion",
     )
     Establecimiento.objects.create(
         empresa=empresa1,
@@ -24,7 +33,7 @@ def run():
         comuna="Rengo",
         region="O’Higgins",
         provincia="Cachapoal",
-        tipo_establecimiento="Centro de acopio",
+        tipo_establecimiento="bodega",
     )
     Establecimiento.objects.create(
         empresa=empresa1,
@@ -33,7 +42,7 @@ def run():
         comuna="Rengo",
         region="O’Higgins",
         provincia="Cachapoal",
-        tipo_establecimiento="Predio agrícola",
+        tipo_establecimiento="otro",
     )
 
     # Empresa 2: 2 establecimientos
@@ -44,7 +53,7 @@ def run():
         comuna="Teno",
         region="Maule",
         provincia="Curicó",
-        tipo_establecimiento="Packing",
+        tipo_establecimiento="packing",
     )
     Establecimiento.objects.create(
         empresa=empresa2,
@@ -53,7 +62,7 @@ def run():
         comuna="Teno",
         region="Maule",
         provincia="Curicó",
-        tipo_establecimiento="Bodega de frío",
+        tipo_establecimiento="bodega",
     )
 
     print("✅ 3 establecimientos para vallefrutal y 2 para packingandino cargados correctamente.")
