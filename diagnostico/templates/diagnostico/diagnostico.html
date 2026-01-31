@@ -3,23 +3,22 @@
 {% load static %}
 {% block title %}Diagnóstico Circular | AgroSimBiótica{% endblock %}
 {% block content %}
-<div class="container d-flex flex-column align-items-center justify-content-center py-5" style="min-height: 90vh;">
-    <div class="w-100" style="max-width: 900px;">
-        <h1 class="display-4 mb-4 text-center">Diagnóstico de Economía Circular</h1>
-        <p class="lead text-center mb-5">Evalúa el nivel de madurez en economía circular de tu empresa en menos de 10 minutos. Responde preguntas clave y obtén un informe visual con recomendaciones personalizadas.</p>
-        <section class="bg-light rounded-4 shadow-sm py-5 px-4 mb-5">
-            <ul class="list-unstyled mx-auto mb-4 text-center" style="font-size: 1.25rem; font-weight: 500;">
-                <li class="mb-2">📊 Un despliegue visual de tus resultados en cada ámbito</li>
-                <li class="mb-2">📈 Un indicador gráfico de tu nivel global</li>
-                <li class="mb-2">🏅 Una clasificación en nivel Inicial, Medio o Alto</li>
-                <li class="mb-2">💡 Recomendaciones para avanzar al máximo nivel a tu propio ritmo</li>
-            </ul>
-            <div class="d-flex justify-content-center">
-                <a href="{% url 'diagnostico:iniciar_diagnostico' %}" class="btn btn-success btn-lg px-5 py-2">Comenzar diagnóstico</a>
-            </div>
-        </section>
-        <section class="my-5">
-            <h2 class="mb-4 text-center">Áreas temáticas evaluadas</h2>
+<section class="diagnostico-hero d-flex align-items-center justify-content-center" style="min-height: 80vh; background: radial-gradient(ellipse at 60% 40%, #1ed76033 0%, #0a192f 80%), #0a192f;">
+    <div class="container text-center position-relative">
+        <div class="mb-2 hero-subtitle" style="color: #1ed760; letter-spacing: 0.15em; font-weight: 700; text-transform: uppercase;">Sistema Integral</div>
+        <h1 class="fw-bold mb-2" style="font-size: 3.5rem; background: linear-gradient(90deg, #1ed760 0%, #eaff6b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Diagnóstico<br>Circular</h1>
+        <p class="lead mb-4" style="color: #fff; font-size: 1.3rem; max-width: 600px; margin: 0 auto;">Evalúa la salud integral de tus sistemas agroecológicos a través de un enfoque circular y regenerativo</p>
+        <div class="d-flex justify-content-center mb-4 gap-3">
+            <a href="{% url 'diagnostico:iniciar_diagnostico' %}" class="btn btn-success btn-lg px-5 py-2" style="background: linear-gradient(90deg, #1ed760 0%, #1ed7a0 100%); color: #003a1b; font-weight: 700; border-radius: 0.75em; box-shadow: 0 2px 16px #1ed76044;">Comenzar Diagnóstico →</a>
+            <a href="#areas" class="btn btn-outline-light btn-lg px-5 py-2" style="border: 2px solid #b6e2c7; color: #fff; font-weight: 700; border-radius: 0.75em;">Conocer Más</a>
+        </div>
+    </div>
+</section>
+
+<div class="py-5" style="background: radial-gradient(ellipse at 60% 40%, #1ed76022 0%, #0a192f 100%), #0a192f;">
+    <div class="container">
+        <div class="bg-dark rounded-4 shadow-lg p-4 p-md-5 mx-auto" style="max-width: 1100px;">
+            <h2 class="fw-bold text-center mb-4" style="color: #fff; font-size: 2.2rem;">Áreas temáticas evaluadas</h2>
             <div class="row g-4 justify-content-center">
                 <div class="col-md-6 col-lg-6">
                     <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
@@ -112,7 +111,7 @@
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
     </div>
 </div>
 {% endblock %}
