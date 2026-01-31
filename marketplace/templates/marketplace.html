@@ -6,14 +6,15 @@
 {% endblock %}
 {% block content %}
 
-<div class="hero-section">
-    <h1>Plataforma facilitadora</h1>
-    <h2>Marketplace diseñado facilitar y acelerar negocios circulares entre empresas, valorizadores y actores
-        territoriales del sector agroindustrial, transformando residuos y subproductos en nuevas oportunidades
-        productivas y comerciales.</h2>
-    <div class="mb-4">
-        <a href="{% url 'usuarios:crear_usuario' %}" class="btn btn-lg me-2">Registrarse</a>
-        <a href="{% url 'usuarios:login' %}" class="btn btn-lg btn-outline-light">Iniciar Sesión</a>
+<div class="marketplace-hero">
+    <div class="marketplace-hero-title">PLATAFORMA FACILITADORA</div>
+    <div class="marketplace-hero-subtitle">
+        Marketplace que facilita y acelera negocios circulares entre empresas, valorizadores y actores territoriales del sector agroindustrial.<br>
+        Transforma residuos y subproductos en nuevas oportunidades productivas y comerciales.
+    </div>
+    <div>
+        <a href="{% url 'usuarios:crear_usuario' %}" class="marketplace-hero-btn">Registrarse</a>
+        <a href="{% url 'usuarios:login' %}" class="marketplace-hero-btn marketplace-hero-btn-outline">Iniciar Sesión</a>
     </div>
 
 

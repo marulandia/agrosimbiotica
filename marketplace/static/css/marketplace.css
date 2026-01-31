@@ -1,3 +1,76 @@
+/* === HERO MARKETPLACE ESTILO DIAGNÓSTICO CIRCULAR === */
+.marketplace-hero {
+    min-height: 70vh;
+    background: radial-gradient(ellipse at 60% 40%, #1ed76033 0%, #0a192f 80%), #0a192f;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 5rem 2rem 4rem 2rem;
+    border-radius: 0 0 2rem 2rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.marketplace-hero .marketplace-hero-label {
+    color: #1ed760;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+}
+.marketplace-hero .marketplace-hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #1ed760 0%, #eaff6b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    letter-spacing: -2px;
+    text-shadow: 0 2px 16px #0a192f99;
+}
+.marketplace-hero .marketplace-hero-subtitle {
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 2.2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.marketplace-hero .marketplace-hero-btn {
+    background: linear-gradient(90deg, #1ed760 0%, #1ed7a0 100%);
+    color: #003a1b;
+    border: none;
+    box-shadow: 0 2px 16px #1ed76044;
+    font-size: 1.2rem;
+    padding: 0.7rem 2.2rem;
+    margin: 0 0.5rem;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.marketplace-hero .marketplace-hero-btn:hover {
+    background: #1ed760;
+    color: #0a192f;
+    transform: scale(1.05);
+}
+.marketplace-hero .marketplace-hero-btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #b6e2c7;
+    box-shadow: none;
+    font-weight: 700;
+    transition: background 0.2s, color 0.2s, border 0.2s;
+}
+.marketplace-hero .marketplace-hero-btn-outline:hover {
+    background: #23211e;
+    color: #1ed760;
+    border-color: #1ed760;
+}
 /* Centrado y estilo para todos los h3 principales */
 .market-h3-title {
     text-align: center;

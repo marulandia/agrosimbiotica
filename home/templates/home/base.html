@@ -41,8 +41,7 @@
                 <div class="d-flex align-items-center gap-2 ms-auto">
                     {% if user.is_authenticated %}
                     <span class="fw-bold text-white me-2"
-                        style="border: 2px solid #1ed760; border-radius: 50%; padding: 0.25em 0.75em; background: #0a192f;">{{
-                        user.username|slice:":2"|upper }}</span>
+                        style="border: 2px solid #1ed760; border-radius: 50%; padding: 0.25em 0.75em; background: #0a192f;">{{ user.username|slice:":2"|upper }}</span>
                     <a href="{% url 'usuarios:logout' %}" class="btn btn-outline-danger btn-sm">Cerrar sesión</a>
                     {% else %}
                     <a href="{% url 'usuarios:login' %}" class="btn btn-success">Iniciar sesión</a>

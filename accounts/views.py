@@ -159,6 +159,17 @@ def crear_usuario(request):
                     comuna=request.POST.get('comuna_empresa', ''),
                     calle_numero=request.POST.get('calle_numero_empresa', ''),
                 )
+                # Crear el primer establecimiento automáticamente
+                from .models import Establecimiento
+                Establecimiento.objects.create(
+                    empresa=empresa,
+                    nombre_establecimiento=request.POST.get('empresa', ''),
+                    direccion=request.POST.get('calle_numero_empresa', ''),
+                    comuna=request.POST.get('comuna_empresa', ''),
+                    region=request.POST.get('region_empresa', ''),
+                    provincia=request.POST.get('provincia_empresa', ''),
+                    tipo_establecimiento='casa_matriz',
+                )
                 return redirect('usuarios:perfil_empresa', pk=empresa.pk)
 
             return redirect('usuarios:login')
