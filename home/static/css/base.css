@@ -1,3 +1,62 @@
+/* === MODO CLARO === */
+body.light-mode {
+    background: #f8fafc !important;
+    color: #222 !important;
+}
+body.light-mode .navbar {
+    background: #fff !important;
+    color: #222 !important;
+    border-bottom: 2px solid #1ed760;
+}
+body.light-mode .navbar .nav-link,
+body.light-mode .navbar .navbar-brand {
+    color: #222 !important;
+}
+body.light-mode .btn-dark {
+    background: #e0e0e0 !important;
+    color: #222 !important;
+}
+body.light-mode .btn-success {
+    background: #1ed760 !important;
+    color: #fff !important;
+    border-color: #1ed760 !important;
+}
+body.light-mode .btn-outline-primary {
+    color: #1ed760 !important;
+    border-color: #1ed760 !important;
+}
+body.light-mode .btn-outline-primary:hover {
+    background: #1ed760 !important;
+    color: #fff !important;
+}
+body.light-mode footer {
+    background: linear-gradient(180deg, #e0fbe6 60%, #b6e2c7 100%) !important;
+    color: #222 !important;
+}
+body.light-mode .scorecard {
+    background: #fff !important;
+    border-left: 15px solid #1ed760;
+}
+body.light-mode .scorecard h5 {
+    color: #1ed760;
+}
+body.light-mode section,
+body.light-mode .container {
+    background: transparent !important;
+}
+
+/* Botón lunita */
+#toggle-theme {
+    background: #23272f !important;
+    color: #fff !important;
+    border: none;
+    box-shadow: 0 2px 8px #0002;
+    transition: background 0.2s;
+}
+#toggle-theme:hover {
+    background: #1ed760 !important;
+    color: #23272f !important;
+}
 /* === ESTILOS GENERALES Y DE NAVBAR === */
 body {
     background: #f8f9fa;

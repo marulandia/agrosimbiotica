@@ -94,7 +94,7 @@ else:
             'NAME': 'agrodb',
             'USER': 'agro',
             'PASSWORD': 'REMOVIDO',
-            'HOST': 'localhost',
+            'HOST': 'db',  # Usar el nombre del servicio Docker Compose
             'PORT': '5432',
         }
     }

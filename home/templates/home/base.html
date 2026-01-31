@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,107 +11,161 @@
     <link rel="stylesheet" href="{% static 'css/base.css' %}" />
     {% block extra_head %}{% endblock %}
 </head>
+
 <body class="d-flex flex-column min-vh-100">
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
-        <div class="container">
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm"
+        style="background: linear-gradient(90deg, #0a192f 60%, #0f2c1e 100%); border-bottom: 2px solid #1ed760;">
+        <div class="container-fluid px-4">
             <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
-                <img src="{% static 'img/logotch.png' %}" alt="Logo Circular Hub" width="40" height="40" class="me-2">
-                Fundación The Circular Hub
+                <img src="{% static 'img/logotch.png' %}" alt="Logo AgroSimbiótica" width="40" height="40" class="me-2"
+                    style="background: #1ed76020; border-radius: 50%;">
+                <span style="color: #1ed760; font-weight: 700; font-size: 1.5rem;">Agro</span><span
+                    style="color: #fff; font-weight: 700; font-size: 1.5rem;">Simbiótica</span>
             </a>
-            {% if request.path != '/' and request.path != '/index/' %}
-                <a href="{% url 'home:index' %}" class="btn btn-outline-light ms-3">Volver al inicio</a>
-            {% endif %}
-            <div class="d-flex gap-2 align-items-center ms-auto">
-                {% if user.is_authenticated %}
-                    <a href="{% url 'diagnostico:historico_establecimiento' %}" class="btn btn-outline-light">
-                        <i class="bi bi-clock-history"></i> Historial
-                    </a>
-                {% endif %}
-                {% if user.is_superuser %}
-                    <a href="/admin/" class="btn btn-outline-light">Admin</a>
-                {% endif %}
-                {% if user.is_authenticated %}
-                    <span class="fw-bold me-2">{{ user.username }}</span>
-                    {% if request.path != '/accounts/usuario/perfil/' %}
-                        <a href="{% url 'usuarios:perfil_usuario' %}" class="btn btn-outline-light">Ir a mi sitio</a>
-                    {% endif %}
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+                    <li class="nav-item"><a class="nav-link text-white fw-semibold" href="#beneficios">Beneficios</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link text-white fw-semibold" href="#como-funciona">Cómo
+                            funciona</a></li>
+                    <li class="nav-item"><a class="nav-link text-white fw-semibold" href="#casos">Casos</a></li>
+                    <li class="nav-item"><a class="nav-link text-white fw-semibold" href="/diagnostico/">Diagnóstico</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link text-white fw-semibold" href="/marketplace/">Marketplace</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-2 ms-auto">
+                    {% if user.is_authenticated %}
+                    <span class="fw-bold text-white me-2"
+                        style="border: 2px solid #1ed760; border-radius: 50%; padding: 0.25em 0.75em; background: #0a192f;">{{
+                        user.username|slice:":2"|upper }}</span>
                     <a href="{% url 'usuarios:logout' %}" class="btn btn-outline-danger btn-sm">Cerrar sesión</a>
-                {% else %}
+                    {% else %}
                     <a href="{% url 'usuarios:login' %}" class="btn btn-success">Iniciar sesión</a>
                     <a href="{% url 'usuarios:crear_usuario' %}" class="btn btn-outline-primary">Registrarse</a>
-                {% endif %}
+                    {% endif %}
+                                        <button id="toggle-theme" class="btn btn-dark ms-2" title="Modo oscuro" style="border-radius: 0.75em;">
+                                            <i class="bi bi-moon"></i>
+                                        </button>
+                </div>
             </div>
         </div>
     </nav>
-    
+
     <!-- Toast Container para mensajes -->
     <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 11000;">
         {% if messages %}
-            {% for message in messages %}
-                <div class="toast align-items-center text-white border-0 {% if message.tags == 'error' %}bg-danger{% elif message.tags == 'warning' %}bg-warning{% elif message.tags == 'success' %}bg-success{% else %}bg-info{% endif %}" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="5000">
-                    <div class="d-flex">
-                        <div class="toast-body">
-                            <i class="bi {% if message.tags == 'success' %}bi-check-circle{% elif message.tags == 'error' %}bi-x-circle{% elif message.tags == 'warning' %}bi-exclamation-triangle{% else %}bi-info-circle{% endif %} me-2"></i>
-                            {{ message }}
-                        </div>
-                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-                    </div>
+        {% for message in messages %}
+        <div class="toast align-items-center text-white border-0 {% if message.tags == 'error' %}bg-danger{% elif message.tags == 'warning' %}bg-warning{% elif message.tags == 'success' %}bg-success{% else %}bg-info{% endif %}"
+            role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="5000">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i
+                        class="bi {% if message.tags == 'success' %}bi-check-circle{% elif message.tags == 'error' %}bi-x-circle{% elif message.tags == 'warning' %}bi-exclamation-triangle{% else %}bi-info-circle{% endif %} me-2"></i>
+                    {{ message }}
                 </div>
-            {% endfor %}
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+        {% endfor %}
         {% endif %}
     </div>
-    
+
     <main class="flex-grow-1 mb-4">
         {% block content %}{% endblock %}
     </main>
 
-<!-- FOOTER -->
-<footer class="bg-dark text-light pt-4 pb-3 mt-auto">
-    <div class="container">
-        <div class="row">
-            <!-- Columna 1: Información -->
-            <div class="col-md-10 mb-3">
-                <h5 class="fw-bold">Fundación The Circular Hub</h5>
-                <p class="mb-1">ECONOMIA CIRCULAR EN ACCIÓN: Promovemos la sostenibilidad a través de la colaboración entre todos los sectores de la sociedad.</p>
-                <p class="small mb-0">Dirección: Av. Ejemplo 1234, Santiago, Chile</p>
-                <p class="small mb-0">contacto@circularhub.org</p>
-                <p class="small">+56 9 1234 5678</p>
-                <p class="small"><a href="https://www.thecircularhub.cl" target="_blank" class="text-light text-decoration-none">www.thecircularhub.cl</a></p>
+    <!-- FOOTER -->
+    <!-- FOOTER NUEVO -->
+    <footer
+        style="background: linear-gradient(180deg, #0a192f 60%, #1a6c3a 100%); color: #e0fbe6; padding-top: 3rem; padding-bottom: 1.5rem; margin-top: auto;">
+        <div class="container">
+            <div class="row align-items-start">
+                <!-- Columna 1: Logo y descripción -->
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <div class="d-flex align-items-center mb-2">
+                        <img src="{% static 'img/logotch.png' %}" alt="Logo AgroSimbiótica" width="40" height="40"
+                            class="me-2" style="background: #1ed76020; border-radius: 50%;">
+                        <span class="fw-bold" style="color: #1ed760; font-size: 1.3rem;">Agrosimbiótica</span>
+                    </div>
+                    <div class="mb-3" style="color: #e0fbe6;">Plataforma de gestión sostenible para empresas agrícolas
+                        en Chile</div>
+                    <div class="d-flex gap-2 mb-2">
+                        <span class="badge rounded-pill px-3 py-2"
+                            style="background: #0a192f; color: #e0fbe6; border: 1px solid #1ed760;"><i
+                                class="bi bi-geo-alt-fill me-1"></i>CL Chile</span>
+                        <span class="badge rounded-pill px-3 py-2"
+                            style="background: #0a192f; color: #1ed760; border: 1px solid #1ed760;"><i
+                                class="bi bi-recycle me-1"></i>Circular</span>
+                    </div>
+                </div>
+                <!-- Columna 2: Navegación -->
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <div class="fw-bold mb-2" style="color: #fff;">NAVEGACIÓN</div>
+                    <ul class="list-unstyled" style="color: #b6e2c7;">
+                        <li class="mb-1"><i class="bi bi-dot" style="color: #1ed760;"></i> Inicio</li>
+                        <li class="mb-1"><i class="bi bi-dot" style="color: #1ed760;"></i> Diagnóstico Circular</li>
+                        <li class="mb-1"><i class="bi bi-dot" style="color: #1ed760;"></i> Acerca de</li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Contacto -->
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <div class="fw-bold mb-2" style="color: #fff;">CONTACTO</div>
+                    <ul class="list-unstyled" style="color: #b6e2c7;">
+                        <li class="mb-1"><i class="bi bi-envelope-fill" style="color: #a3ffb0;"></i>
+                            contacto@agrosimbiotica.cl</li>
+                        <li class="mb-1"><i class="bi bi-geo-alt-fill" style="color: #a3ffb0;"></i> Chile</li>
+                    </ul>
+                </div>
+                <div class="mt-3">
+                    <a href="https://www.linkedin.com/company/agrosimbiotica" target="_blank" class="me-3"
+                        title="LinkedIn AgroSimbiótica" style="color: #1ed760; font-size: 1.7rem;"><i
+                            class="bi bi-linkedin"></i></a>
+                    <a href="https://www.instagram.com/agrosimbiotica" target="_blank" class="me-3"
+                        title="Instagram AgroSimbiótica" style="color: #1ed760; font-size: 1.7rem;"><i
+                            class="bi bi-instagram"></i></a>
+                    <a href="https://www.facebook.com/agrosimbiotica" target="_blank" class="me-3"
+                        title="Facebook AgroSimbiótica" style="color: #1ed760; font-size: 1.7rem;"><i
+                            class="bi bi-facebook"></i></a>
+                    <a href="https://twitter.com/agrosimbiotica" target="_blank" title="Twitter AgroSimbiótica"
+                        style="color: #1ed760; font-size: 1.7rem;"><i class="bi bi-twitter"></i></a>
+                </div>
             </div>
-            <!-- Columna 2: Redes sociales -->
-            <div class="col-md-2 mb-3 text-md-end text-center">
-                <h5 class="fw-bold">Síguenos</h5>
-                <a href="https://www.facebook.com" target="_blank" class="text-light me-3">
-                    <i class="bi bi-facebook fs-3"></i>
-                </a>
-                <a href="https://www.twitter.com" target="_blank" class="text-light me-3">
-                    <i class="bi bi-twitter fs-3"></i>
-                </a>
-                <a href="https://www.instagram.com" target="_blank" class="text-light me-3">
-                    <i class="bi bi-instagram fs-3"></i>
-                </a>
-                <a href="https://www.linkedin.com/company/76150212/" target="_blank" class="text-light">
-                    <i class="bi bi-linkedin fs-3"></i>
-                </a>
+            <hr style="border-color: #1ed76033; margin: 2rem 0 1rem 0;">
+            <div class="d-flex flex-wrap justify-content-between align-items-center"
+                style="color: #b6e2c7; font-size: 0.95rem;">
+                <div>
+                    © 2026 The Circular Hub – AgroSimbiótica · Plataforma facilitadora de simbiosis industrial
+                </div>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-decoration-none" style="color: #b6e2c7;">Privacidad</a>
+                    <a href="#" class="text-decoration-none" style="color: #b6e2c7;">Términos</a>
+                    <a href="#" class="text-decoration-none" style="color: #b6e2c7;">Soporte</a>
+                </div>
             </div>
         </div>
-        <!-- Línea final -->
-        <div class="text-center border-top pt-3 mt-3">
-            <p class="small mb-0">&copy; 2025 Fundación The Circular Hub. Todos los derechos reservados.</p>
-        </div>
-    </div>
-</footer>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    // Mostrar todos los toasts automáticamente
-    document.addEventListener('DOMContentLoaded', function() {
-        var toastElList = [].slice.call(document.querySelectorAll('.toast'));
-        var toastList = toastElList.map(function(toastEl) {
-            var toast = new bootstrap.Toast(toastEl);
-            toast.show();
-            return toast;
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script>
+        // Mostrar todos los toasts automáticamente
+        document.addEventListener('DOMContentLoaded', function () {
+            var toastElList = [].slice.call(document.querySelectorAll('.toast'));
+            var toastList = toastElList.map(function (toastEl) {
+                var toast = new bootstrap.Toast(toastEl);
+                toast.show();
+                return toast;
+            });
         });
-    });
-</script>
+    </script>
 </body>
+
 </html>

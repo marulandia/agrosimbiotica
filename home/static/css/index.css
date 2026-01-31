@@ -1,0 +1,168 @@
+/* Subtítulo del hero */
+.hero-subtitle {
+    letter-spacing: 2px;
+    color: #a3ffb0;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+.text-green {
+    color: #1ed760;
+}
+/* Panel de sinergias */
+.panel-section {
+    background: radial-gradient(ellipse at 60% 40%, #1ed76022 0%, #0a192f 100%), #0a192f;
+}
+.panel-card {
+    background: #23211e;
+    border-radius: 2rem;
+    box-shadow: 0 4px 32px #0006;
+    padding: 2rem;
+    width: 100%;
+    max-width: 1100px;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* Steps section */
+.steps-section {
+    background: #23211e;
+    padding: 4rem 0;
+}
+.step-circle {
+    background: #00f59f;
+    color: #fff;
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    min-height: 56px;
+    max-width: 56px;
+    max-height: 56px;
+    font-size: 1.7rem;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+/* Ecosystem section */
+.ecosystem-section {
+    background: radial-gradient(ellipse at 60% 40%, #1ed76022 0%, #0a192f 100%), #0a192f;
+    padding-top: 4rem;
+}
+.ecosystem-actors-section {
+    background: #23211e;
+    padding: 3rem 0 3.5rem 0;
+}
+.actor-badge {
+    background: #014c3a;
+    color: #1ed760;
+    font-size: 1.2rem;
+    border-radius: 50rem;
+    padding: 0.75rem 2rem;
+}
+/* CTA section */
+.cta-section {
+    background: linear-gradient(135deg, #009e51 60%, #7bb32e 100%);
+    color: #fff;
+    padding: 5rem 0;
+}
+.cta-btn-outline {
+    background: transparent;
+    border: 2px solid #b6e2c7;
+    color: #e0fbe6;
+    border-radius: 0.75em;
+    font-size: 1.2rem;
+}
+.cta-btn-alt {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid #4ad66d;
+    color: #e0fbe6;
+    border-radius: 0.75em;
+    font-size: 1.2rem;
+}
+/* index.css: estilos específicos de la página de inicio */
+
+.hero-section {
+    min-height: 80vh;
+    background: radial-gradient(ellipse at 60% 40%, #1ed76033 0%, #0a192f 80%), #0a192f;
+    position: relative;
+    overflow: hidden;
+}
+.hero-section .container {
+    z-index: 2;
+}
+.hero-section h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    color: #f6fff7;
+    text-shadow: 0 2px 16px #0a192f99;
+}
+.hero-section h2 {
+    font-size: 2.5rem;
+    color: #fff;
+}
+.hero-section .lead {
+    color: #b6e2c7;
+    max-width: 700px;
+    margin: 0 auto;
+}
+.hero-section .btn {
+    background: linear-gradient(90deg, #1ed760 0%, #1ed7a0 100%);
+    color: #003a1b;
+    border: none;
+    box-shadow: 0 2px 16px #1ed76044;
+    font-size: 1.3rem;
+}
+.hero-section .background-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../img/grid.svg');
+    opacity: 0.15;
+    z-index: 1;
+}
+
+/* Secciones generales */
+section {
+    padding-top: 3.5rem;
+    padding-bottom: 2.5rem;
+}
+
+/* Métricas destacadas */
+.metrics-section {
+    background: #23211e;
+}
+.metrics-section .fw-bold {
+    font-size: 3rem;
+    color: #1ed760;
+}
+.metrics-section .fs-5 {
+    color: #b6e2c7;
+}
+
+/* Features y paneles */
+.features-section {
+    background: #23211e;
+}
+.features-section .card {
+    background: #23211e;
+    border-radius: 1rem;
+    box-shadow: 0 2px 16px #0004;
+    color: #e0e0e0;
+}
+
+/* CTA final */
+.cta-section {
+    background: linear-gradient(135deg, #009e51 60%, #7bb32e 100%);
+    color: #fff;
+    padding: 5rem 0;
+}
+.cta-section .btn {
+    border-radius: 0.75em;
+    font-size: 1.2rem;
+}
