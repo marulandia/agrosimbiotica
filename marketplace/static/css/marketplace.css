@@ -1,0 +1,450 @@
+/* Centrado y estilo para todos los h3 principales */
+.market-h3-title {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 2.5rem;
+    font-size: 2.2rem;
+    font-weight: 700;
+    width: 100%;
+    display: block;
+}
+
+
+button,
+input[type="submit"],
+input[type="button"],
+input[type="submit" i],
+input[type="button" i],
+.btn,
+.btn-primary,
+.btn-success,
+.btn-outline-primary,
+.btn-outline-success,
+form button,
+form input[type="submit"],
+form input[type="button"] {
+    background: #0a192f !important;
+    color: #fff !important;
+    border: none !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px #0a192f22 !important;
+    transition: background 0.2s, color 0.2s, transform 0.2s !important;
+}
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.btn:hover,
+.btn-primary:hover,
+.btn-success:hover,
+.btn-outline-primary:hover,
+.btn-outline-success:hover,
+form button:hover,
+form input[type="submit"]:hover,
+form input[type="button"]:hover {
+    background: #132c4a !important;
+    color: #fff !important;
+    transform: scale(1.05);
+}
+button:active,
+input[type="submit"]:active,
+input[type="button"]:active,
+.btn:active,
+.btn-primary:active,
+.btn-success:active,
+.btn-outline-primary:active,
+.btn-outline-success:active,
+form button:active,
+form input[type="submit"]:active,
+form input[type="button"]:active {
+    background: #0a192f !important;
+    color: #fff !important;
+    transform: scale(0.97);
+}
+.hero-section {
+    min-height: 70vh;
+    background: radial-gradient(ellipse at 60% 40%, #1ed76033 0%, #0a192f 80%), #0a192f;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 5rem 2rem 4rem 2rem;
+    border-radius: 0 0 2rem 2rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.hero-section h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #1ed760;
+    margin-bottom: 0.5rem;
+    letter-spacing: -2px;
+    text-shadow: 0 2px 16px #0a192f99;
+}
+.hero-section h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.2rem;
+}
+.hero-section .mb-4 {
+    margin-top: 2rem;
+}
+.hero-section .btn {
+    background: linear-gradient(90deg, #1ed760 0%, #1ed7a0 100%);
+    color: #003a1b;
+    border: none;
+    box-shadow: 0 2px 16px #1ed76044;
+    font-size: 1.2rem;
+    padding: 0.7rem 2.2rem;
+    margin: 0 0.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.hero-section .btn:hover {
+    background: #1ed760;
+    color: #0a192f;
+    transform: scale(1.05);
+}
+.hero-section .btn-outline-light {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #b6e2c7;
+    box-shadow: none;
+}
+.hero-section .btn-outline-light:hover {
+    background: #1ed760;
+    color: #0a192f;
+    border-color: #1ed760;
+}
+
+/* CONTENEDORES DE OFERTA Y DEMANDA */
+.market-section {
+    padding: 3.5rem 0 2.5rem 0;
+    background: none;
+}
+.market-title {
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: #1ed760;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+.market-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+.market-card {
+    background: #23211e;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 32px #0006;
+    padding: 2rem 1.5rem;
+    min-width: 320px;
+    max-width: 420px;
+    color: #e0e0e0;
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+.market-card .card-title {
+    color: #1ed760;
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 0.7rem;
+}
+.market-card .card-text {
+    color: #b6e2c7;
+    margin-bottom: 1.2rem;
+}
+.market-card .btn {
+    align-self: flex-end;
+    background: linear-gradient(90deg, #1ed760 0%, #1ed7a0 100%);
+    color: #003a1b;
+    border: none;
+    font-size: 1rem;
+    border-radius: 0.75em;
+    font-weight: 600;
+    box-shadow: 0 2px 16px #1ed76044;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.market-card .btn:hover {
+    background: #1ed760;
+    color: #0a192f;
+    transform: scale(1.05);
+}
+
+/* UTILIDADES */
+.text-green {
+    color: #1ed760;
+}
+.fw-bold {
+    font-weight: 700;
+}
+
+/* FOOTER */
+footer {
+    background: #0a192f;
+    color: #fff;
+    padding: 2rem 0 1rem 0;
+    text-align: center;
+    border-top: 2px solid #1ed760;
+    margin-top: 3rem;
+}
+footer a {
+    color: #1ed760;
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+footer a:hover {
+    color: #fff;
+}
+
+/* Bloques horizontales de marketplace */
+.marketplace-block {
+    background: #181a1b;
+    color: #fff;
+    border-radius: 0;
+    min-height: 120px;
+    padding: 3rem 2rem;
+    font-size: 2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0;
+}
+/* === ESTILOS MARKETPLACE: IDENTIDAD VISUAL HOME === */
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', Arial, sans-serif;
+    background: #0a192f;
+    color: #fff;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Contenedores horizontales de ancho completo */
+.marketplace-full-section {
+    width: 100vw;
+    background: #181a1b;
+    padding: 4rem 0 3rem 0;
+    border-radius: 0;
+    box-shadow: none;
+    margin-bottom: 64px;
+    display: block;
+    margin-inline: auto;
+    overflow-x: hidden;
+}
+.marketplace-full-section:last-of-type {
+    margin-bottom: 64px;
+}
+.marketplace-full-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+button,
+input[type="submit"],
+input[type="button"],
+input[type="submit" i],
+input[type="button" i],
+.btn,
+.btn-primary,
+.btn-success,
+.btn-outline-primary,
+.btn-outline-success,
+form button,
+form input[type="submit"],
+form input[type="button"] {
+    background: #0a192f !important;
+    color: #fff !important;
+    border: none !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px #0a192f22 !important;
+    transition: background 0.2s, color 0.2s, transform 0.2s !important;
+}
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.btn:hover,
+.btn-primary:hover,
+.btn-success:hover,
+.btn-outline-primary:hover,
+.btn-outline-success:hover,
+form button:hover,
+form input[type="submit"]:hover,
+form input[type="button"]:hover {
+    background: #132c4a !important;
+    color: #fff !important;
+    transform: scale(1.05);
+}
+button:active,
+input[type="submit"]:active,
+input[type="button"]:active,
+.btn:active,
+.btn-primary:active,
+.btn-success:active,
+.btn-outline-primary:active,
+.btn-outline-success:active,
+form button:active,
+form input[type="submit"]:active,
+form input[type="button"]:active {
+    background: #0a192f !important;
+    color: #fff !important;
+    transform: scale(0.97);
+}
+.hero-section {
+    min-height: 70vh;
+    background: radial-gradient(ellipse at 60% 40%, #1ed76033 0%, #0a192f 80%), #0a192f;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 5rem 2rem 4rem 2rem;
+    border-radius: 0 0 2rem 2rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.hero-section h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #1ed760;
+    margin-bottom: 0.5rem;
+    letter-spacing: -2px;
+    text-shadow: 0 2px 16px #0a192f99;
+}
+.hero-section h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.2rem;
+}
+.hero-section .mb-4 {
+    margin-top: 2rem;
+}
+.hero-section .btn {
+    background: linear-gradient(90deg, #1ed760 0%, #1ed7a0 100%);
+    color: #003a1b;
+    border: none;
+    box-shadow: 0 2px 16px #1ed76044;
+    font-size: 1.2rem;
+    padding: 0.7rem 2.2rem;
+    margin: 0 0.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.hero-section .btn:hover {
+    background: #1ed760;
+    color: #0a192f;
+    transform: scale(1.05);
+}
+.hero-section .btn-outline-light {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #b6e2c7;
+    box-shadow: none;
+}
+.hero-section .btn-outline-light:hover {
+    background: #1ed760;
+    color: #0a192f;
+    border-color: #1ed760;
+}
+
+/* CONTENEDORES DE OFERTA Y DEMANDA */
+.market-section {
+    padding: 3.5rem 0 2.5rem 0;
+    background: none;
+}
+.market-title {
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: #1ed760;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+.market-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+.market-card {
+    background: #23211e;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 32px #0006;
+    padding: 2rem 1.5rem;
+    min-width: 320px;
+    max-width: 420px;
+    color: #e0e0e0;
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+.market-card .card-title {
+    color: #1ed760;
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 0.7rem;
+}
+.market-card .card-text {
+    color: #b6e2c7;
+    margin-bottom: 1.2rem;
+}
+.market-card .btn {
+    align-self: flex-end;
+    background: linear-gradient(90deg, #1ed760 0%, #1ed7a0 100%);
+    color: #003a1b;
+    border: none;
+    font-size: 1rem;
+    border-radius: 0.75em;
+    font-weight: 600;
+    box-shadow: 0 2px 16px #1ed76044;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.market-card .btn:hover {
+    background: #1ed760;
+    color: #0a192f;
+    transform: scale(1.05);
+}
+
+/* UTILIDADES */
+.text-green {
+    color: #1ed760;
+}
+.fw-bold {
+    font-weight: 700;
+}
+
+/* FOOTER */
+footer {
+    background: #0a192f;
+    color: #fff;
+    padding: 2rem 0 1rem 0;
+    text-align: center;
+    border-top: 2px solid #1ed760;
+    margin-top: 3rem;
+}
+footer a {
+    color: #1ed760;
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+footer a:hover {
+    color: #fff;
+}

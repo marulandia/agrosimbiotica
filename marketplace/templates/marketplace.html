@@ -1,94 +1,151 @@
 {% extends 'home/base.html' %}
 {% load static %}
 {% block title %}Marketplace de Residuos{% endblock %}
-{% block content %}
-<div class="container-fluid bg-primary text-white py-5">
-    <div class="container">
-        <h1 class="display-3 fw-bold">Marketplace de Residuos</h1>
-        <p class="lead">Transforma residuos en oportunidades</p>
-        <div class="mb-4">
-            <a href="{% url 'usuarios:crear_usuario' %}" class="btn btn-light btn-lg me-2">Registrarse</a>
-            <a href="{% url 'usuarios:login' %}" class="btn btn-outline-light btn-lg">Iniciar Sesión</a>
-        </div>
-    </div>
-</div>
-
-<div class="container my-5">
-    <h2 class="mb-4">Ofertas recientes</h2>
-    <div class="row">
-        {% for oferta in ofertas %}
-        <div class="col-md-4 mb-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5 class="card-title">{{ oferta.tipo }}</h5>
-                    <p class="card-text">
-                        <strong>Cantidad:</strong> {{ oferta.cantidad }} {{ oferta.unidad }}<br>
-                        <strong>Establecimiento:</strong> {{ oferta.establecimiento.nombre_establecimiento }}<br>
-                        <strong>Ubicación:</strong> {{ oferta.establecimiento.comuna }}, {{ oferta.establecimiento.region }}
-                    </p>
-                    <a href="{% url 'marketplace:detalle_oferta' oferta.pk %}" class="btn btn-primary btn-sm">Ver detalles</a>
-                </div>
-            </div>
-        </div>
-        {% empty %}
-        <div class="col-12"><p>No hay ofertas disponibles.</p></div>
-        {% endfor %}
-    </div>
-    <div class="text-end mb-5">
-        <a href="{% url 'marketplace:lista_ofertas' %}" class="btn btn-outline-primary">Ver todas las ofertas</a>
-    </div>
-
-    <h2 class="mb-4">Demandas recientes</h2>
-    <div class="row">
-        {% for demanda in demandas %}
-        <div class="col-md-4 mb-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5 class="card-title">{{ demanda.tipo }}</h5>
-                    <p class="card-text">
-                        <strong>Cantidad mínima:</strong> {{ demanda.cantidad_minima }} {{ demanda.unidad }}<br>
-                        <strong>Establecimiento:</strong> {{ demanda.establecimiento.nombre_establecimiento }}<br>
-                        <strong>Ubicación:</strong> {{ demanda.establecimiento.comuna }}, {{ demanda.establecimiento.region }}
-                    </p>
-                    <a href="{% url 'marketplace:detalle_demanda' demanda.pk %}" class="btn btn-primary btn-sm">Ver detalles</a>
-                </div>
-            </div>
-        </div>
-        {% empty %}
-        <div class="col-12"><p>No hay demandas disponibles.</p></div>
-        {% endfor %}
-    </div>
-    <div class="text-end">
-        <a href="{% url 'marketplace:lista_demandas' %}" class="btn btn-outline-primary">Ver todas las demandas</a>
-    </div>
-</div>
-
-<div class="container-fluid bg-light py-5">
-    <div class="container">
-        <h2 class="mb-4 text-center">¿Por qué elegirnos?</h2>
-        <div class="row text-center mb-5">
-            <div class="col-md-4">
-                <i class="bi bi-shield-check" style="font-size: 2rem;"></i>
-                <h5 class="mt-2">Gestión Certificada</h5>
-                <p>Todos nuestros procesos cumplen con la normativa vigente</p>
-            </div>
-            <div class="col-md-4">
-                <i class="bi bi-graph-up" style="font-size: 2rem;"></i>
-                <h5 class="mt-2">Trazabilidad Completa</h5>
-                <p>Seguimiento en tiempo real de tus residuos</p>
-            </div>
-            <div class="col-md-4">
-                <i class="bi bi-people" style="font-size: 2rem;"></i>
-                <h5 class="mt-2">Red Confiable</h5>
-                <p>Conectamos empresas con gestores certificados</p>
-            </div>
-        </div>
-        <div class="text-center">
-            <h3 class="mb-3">¿Listo para empezar?</h3>
-            <p>Únete a la red líder en gestión de residuos en Chile</p>
-            <a href="{% url 'usuarios:crear_usuario' %}" class="btn btn-primary btn-lg me-2">Crear Cuenta</a>
-            <a href="#" class="btn btn-outline-primary btn-lg">Conocer Más</a>
-        </div>
-    </div>
-</div>
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/marketplace.css' %}">
 {% endblock %}
+{% block content %}
+
+<div class="hero-section">
+    <h1>Plataforma facilitadora</h1>
+    <h2>Marketplace diseñado facilitar y acelerar negocios circulares entre empresas, valorizadores y actores
+        territoriales del sector agroindustrial, transformando residuos y subproductos en nuevas oportunidades
+        productivas y comerciales.</h2>
+    <div class="mb-4">
+        <a href="{% url 'usuarios:crear_usuario' %}" class="btn btn-lg me-2">Registrarse</a>
+        <a href="{% url 'usuarios:login' %}" class="btn btn-lg btn-outline-light">Iniciar Sesión</a>
+    </div>
+
+
+    <!-- Contenedores horizontales de ancho completo -->
+    <section class="marketplace-full-section">
+        <div class="marketplace-full-content">
+            <div class="marketplace-block p-0" style="background:transparent; box-shadow:none;">
+                <div class="d-flex flex-column align-items-center justify-content-between w-100"
+                    style="min-height:320px;">
+                    <div class="w-100 mb-4">
+                        <h3 class="market-h3-title" style="color:#1ed760;">Ofertas recientes</h3>
+                    </div>
+                    <div class="flex-grow-1 d-flex align-items-center justify-content-center w-100">
+                        {% if ofertas %}
+                        <div class="market-cards flex-row justify-content-center w-100">
+                            {% for oferta in ofertas %}
+                            <div class="market-card mx-2 my-0">
+                                <div class="card-title">{{ oferta.tipo }}</div>
+                                <div class="card-text">
+                                    <strong>Cantidad:</strong> {{ oferta.cantidad }} {{ oferta.unidad }}<br>
+                                    <strong>Establecimiento:</strong> {{ oferta.establecimiento.nombre_establecimiento
+                                    }}<br>
+                                    <strong>Ubicación:</strong> {{ oferta.establecimiento.comuna }}, {{
+                                    oferta.establecimiento.region }}
+                                </div>
+                                <a href="{% url 'marketplace:detalle_oferta' oferta.pk %}" class="btn btn-sm">Ver
+                                    detalles</a>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="market-card mx-2 my-0 d-flex align-items-center justify-content-center"
+                            style="min-width:320px; min-height:120px; font-size:2rem; font-weight:700; background:#23211e; color:#b6e2c7;">
+                            No hay ofertas disponibles.</div>
+                        {% endif %}
+                    </div>
+                    <div class="w-100 text-center mt-4">
+                        <a href="{% url 'marketplace:lista_ofertas' %}" class="btn btn-lg px-4 py-3"
+                            style="background:#06142a; color:#fff; border-radius:1rem; font-weight:700;">Ver todas las
+                            ofertas</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="marketplace-full-section">
+        <div class="marketplace-full-content">
+            <div class="marketplace-block p-0" style="background:transparent; box-shadow:none;">
+                <div class="d-flex flex-column align-items-center justify-content-between w-100"
+                    style="min-height:320px;">
+                    <div class="w-100 mb-4">
+                        <h3 class="market-h3-title" style="color:#1ed760;">Demandas recientes</h3>
+                    </div>
+                    <div class="flex-grow-1 d-flex align-items-center justify-content-center w-100">
+                        {% if demandas %}
+                        <div class="market-cards flex-row justify-content-center w-100">
+                            {% for demanda in demandas %}
+                            <div class="market-card mx-2 my-0">
+                                <div class="card-title">{{ demanda.tipo }}</div>
+                                <div class="card-text">
+                                    <strong>Cantidad mínima:</strong> {{ demanda.cantidad_minima }} {{ demanda.unidad
+                                    }}<br>
+                                    <strong>Establecimiento:</strong> {{ demanda.establecimiento.nombre_establecimiento
+                                    }}<br>
+                                    <strong>Ubicación:</strong> {{ demanda.establecimiento.comuna }}, {{
+                                    demanda.establecimiento.region }}
+                                </div>
+                                <a href="{% url 'marketplace:detalle_demanda' demanda.pk %}" class="btn btn-sm">Ver
+                                    detalles</a>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="market-card mx-2 my-0 d-flex align-items-center justify-content-center"
+                            style="min-width:320px; min-height:120px; font-size:2rem; font-weight:700; background:#23211e; color:#b6e2c7;">
+                            No hay demandas disponibles.</div>
+                        {% endif %}
+                    </div>
+                    <div class="w-100 text-center mt-4">
+                        <a href="{% url 'marketplace:lista_demandas' %}" class="btn btn-lg px-4 py-3"
+                            style="background:#06142a; color:#fff; border-radius:1rem; font-weight:700;">Ver todas las
+                            demandas</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="marketplace-full-section">
+        <div class="marketplace-full-content">
+            <div class="marketplace-block p-0" style="background:transparent; box-shadow:none;">
+                <div class="d-flex flex-column align-items-center justify-content-between w-100"
+                    style="min-height:320px;">
+                    <div class="w-100 mb-4">
+                        <h3 class="market-h3-title" style="color:#1ed760;">¿Por qué elegirnos?</h3>
+                    </div>
+
+                    <div class="row w-100 text-center d-flex flex-row justify-content-center align-items-stretch gap-0">
+                        <div
+                            class="col-12 col-md-4 d-flex flex-column align-items-center justify-content-start mb-4 mb-md-0">
+                            <i class="bi bi-shield-check" style="font-size: 2rem;"></i>
+                            <h5 class="mt-2">Gestión Certificada</h5>
+                            <p class="mb-0">Todos nuestros procesos cumplen con la normativa vigente</p>
+                        </div>
+                        <div
+                            class="col-12 col-md-4 d-flex flex-column align-items-center justify-content-start mb-4 mb-md-0">
+                            <i class="bi bi-graph-up" style="font-size: 2rem;"></i>
+                            <h5 class="mt-2">Trazabilidad Completa</h5>
+                            <p class="mb-0">Seguimiento en tiempo real de tus residuos</p>
+                        </div>
+                        <div class="col-12 col-md-4 d-flex flex-column align-items-center justify-content-start">
+                            <i class="bi bi-people" style="font-size: 2rem;"></i>
+                            <h5 class="mt-2">Red Confiable</h5>
+                            <p class="mb-0">Conectamos empresas con gestores certificados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+
+
+
+    <div class="text-center">
+        <h3 class="market-h3-title mb-5 mt-0">¿Listo para empezar?</h3>
+        <p>Únete a la red líder en gestión de residuos en Chile</p>
+        <a href="{% url 'usuarios:crear_usuario' %}" class="btn btn-primary btn-lg me-2">Crear Cuenta</a>
+        <a href="#" class="btn btn-outline-primary btn-lg">Conocer Más</a>
+    </div>
+
+    {% endblock %}

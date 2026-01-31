@@ -2,27 +2,33 @@
 {% extends 'home/base.html' %}
 {% load static %}
 {% block title %}Diagnóstico Circular | AgroSimBiótica{% endblock %}
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/diagnostico.css' %}">
+{% endblock %}
 {% block content %}
-<div class="container d-flex flex-column align-items-center justify-content-center py-5" style="min-height: 90vh;">
-    <div class="w-100" style="max-width: 900px;">
-        <h1 class="display-4 mb-4 text-center">Diagnóstico de Economía Circular</h1>
-        <p class="lead text-center mb-5">Evalúa el nivel de madurez en economía circular de tu empresa en menos de 10 minutos. Responde preguntas clave y obtén un informe visual con recomendaciones personalizadas.</p>
-        <section class="bg-light rounded-4 shadow-sm py-5 px-4 mb-5">
-            <ul class="list-unstyled mx-auto mb-4 text-center" style="font-size: 1.25rem; font-weight: 500;">
-                <li class="mb-2">📊 Un despliegue visual de tus resultados en cada ámbito</li>
-                <li class="mb-2">📈 Un indicador gráfico de tu nivel global</li>
-                <li class="mb-2">🏅 Una clasificación en nivel Inicial, Medio o Alto</li>
-                <li class="mb-2">💡 Recomendaciones para avanzar al máximo nivel a tu propio ritmo</li>
+<section class="diagnostico-hero">
+    <div class="container">
+        <h1>Diagnóstico de Economía Circular</h1>
+        <p class="lead">Evalúa el nivel de madurez en economía circular de tu empresa en menos de 10 minutos. Responde preguntas clave y obtén un informe visual con recomendaciones personalizadas.</p>
+        <div class="diagnostico-card">
+            <ul>
+                <li>📊 Un despliegue visual de tus resultados en cada ámbito</li>
+                <li>📈 Un indicador gráfico de tu nivel global</li>
+                <li>🏅 Una clasificación en nivel Inicial, Medio o Alto</li>
+                <li>💡 Recomendaciones para avanzar al máximo nivel a tu propio ritmo</li>
             </ul>
             <div class="d-flex justify-content-center">
-                <a href="{% url 'iniciar_diagnostico' %}" class="btn btn-success btn-lg px-5 py-2">Comenzar diagnóstico</a>
+                <a href="{% url 'iniciar_diagnostico' %}" class="btn">Comenzar diagnóstico</a>
             </div>
-        </section>
-        <section class="my-5">
-            <h2 class="mb-4 text-center">Áreas temáticas evaluadas</h2>
-            <div class="row g-4 justify-content-center">
+        </div>
+    </div>
+</section>
+<section>
+    <div class="container">
+        <h2 class="diagnostico-section-title">Áreas temáticas evaluadas</h2>
+        <div class="row g-4 justify-content-center">
                 <div class="col-md-6 col-lg-6">
-                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white diagnostico-area">
                         <img src="{% static 'img/estrategiacircular.png' %}" class="me-4" width="64" height="64" alt="Estrategia Circular" />
                         <div>
                             <h5 class="fw-bold mb-1">1. Estrategia circular</h5>
@@ -31,7 +37,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-6">
-                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white diagnostico-area">
                         <img src="{% static 'img/vinculacion.png' %}" class="me-4" width="64" height="64" alt="Vinculación con el entorno" />
                         <div>
                             <h5 class="fw-bold mb-1">2. Vinculación con el entorno</h5>
@@ -40,7 +46,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-6">
-                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white diagnostico-area">
                         <img src="{% static 'img/gestionrecursos.png' %}" class="me-4" width="64" height="64" alt="Gestión de recursos" />
                         <div>
                             <h5 class="fw-bold mb-1">3. Gestión de recursos</h5>
@@ -49,7 +55,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-6">
-                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white diagnostico-area">
                         <img src="{% static 'img/gestionresiduos.png' %}" class="me-4" width="64" height="64" alt="Gestión de residuos" />
                         <div>
                             <h5 class="fw-bold mb-1">4. Gestión de residuos</h5>
@@ -58,7 +64,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-6">
-                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white diagnostico-area">
                         <img src="{% static 'img/innovacion.png' %}" class="me-4" width="64" height="64" alt="Diseño e innovación circular" />
                         <div>
                             <h5 class="fw-bold mb-1">5. Diseño circular e innovación</h5>
@@ -67,7 +73,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-6">
-                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white diagnostico-area">
                         <img src="{% static 'img/colaboracion.png' %}" class="me-4" width="64" height="64" alt="Colaboración industrial" />
                         <div>
                             <h5 class="fw-bold mb-1">6. Colaboración e intercambio industrial</h5>
@@ -76,7 +82,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-6">
-                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white diagnostico-area">
                         <img src="{% static 'img/reparabilidad.png' %}" class="me-4" width="64" height="64" alt="Reparabilidad y ciclo de vida" />
                         <div>
                             <h5 class="fw-bold mb-1">7. Reparabilidad y ciclo de vida</h5>
@@ -85,7 +91,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-6">
-                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white diagnostico-area">
                         <img src="{% static 'img/energiarenovable.png' %}" class="me-4" width="64" height="64" alt="Energía renovable" />
                         <div>
                             <h5 class="fw-bold mb-1">8. Energía renovable y eficiencia energética</h5>
@@ -94,7 +100,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-6">
-                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white diagnostico-area">
                         <img src="{% static 'img/socioambiental.png' %}" class="me-4" width="64" height="64" alt="Impacto ambiental y social" />
                         <div>
                             <h5 class="fw-bold mb-1">9. Impacto ambiental y social</h5>
@@ -103,7 +109,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-6">
-                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white">
+                    <div class="d-flex flex-row align-items-center border rounded-4 p-4 shadow-sm h-100 bg-white diagnostico-area">
                         <img src="{% static 'img/educacion.png' %}" class="me-4" width="64" height="64" alt="Educación interna" />
                         <div>
                             <h5 class="fw-bold mb-1">10. Educación y sensibilización interna</h5>

@@ -1,0 +1,235 @@
+
+
+/* HERO principal */
+.diagnostico-hero {
+    min-height: 80vh;
+    background: radial-gradient(ellipse at 60% 40%, #1ed76033 0%, #0a192f 80%), #0a192f;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+}
+.diagnostico-hero .container {
+    z-index: 2;
+    text-align: center;
+}
+.diagnostico-hero h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    color: #f6fff7;
+    text-shadow: 0 2px 16px #0a192f99;
+    font-weight: 700;
+}
+.diagnostico-hero p.lead {
+    color: #b6e2c7;
+    max-width: 700px;
+    margin: 0 auto 2rem auto;
+    font-size: 1.25rem;
+}
+.diagnostico-hero .btn {
+    background: linear-gradient(90deg, #1ed760 0%, #1ed7a0 100%);
+    color: #003a1b;
+    border: none;
+    box-shadow: 0 2px 16px #1ed76044;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 0.75em;
+    padding: 0.75em 2.5em;
+}
+
+/* CARD central */
+.diagnostico-card {
+    background: #23211e;
+    border-radius: 1.5rem;
+    box-shadow: 0 2px 16px #0004;
+    color: #e0e0e0;
+    padding: 2rem 2.5rem;
+    margin: 2rem auto;
+    max-width: 700px;
+}
+.diagnostico-card ul {
+    list-style: none;
+    padding-left: 0;
+}
+.diagnostico-card li {
+    margin-bottom: 0.7em;
+    font-size: 1.1rem;
+}
+
+/* Título de sección */
+.diagnostico-section-title {
+    color: #1ed760;
+    font-weight: 700;
+    font-size: 2.3rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Áreas temáticas (tarjetas) */
+.diagnostico-area {
+    background: #23211e !important;
+    color: #e0e0e0 !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 2px 16px #0004 !important;
+    border: none !important;
+}
+.diagnostico-area h5 {
+    color: #1ed760;
+    font-weight: 600;
+}
+.diagnostico-area img {
+    background: #1ed76020;
+    border-radius: 50%;
+    padding: 0.3em;
+}
+
+/* Light mode para diagnóstico */
+body.light-mode .diagnostico-hero {
+    background: radial-gradient(ellipse at 60% 40%, #e0fbe6 0%, #fff 80%), #fff;
+}
+body.light-mode .diagnostico-hero h1 {
+    color: #23211e;
+    text-shadow: none;
+}
+body.light-mode .diagnostico-card {
+    background: #fff;
+    color: #23211e;
+    box-shadow: 0 2px 16px #1ed76033;
+}
+body.light-mode .diagnostico-section-title {
+    color: #009e51;
+}
+body.light-mode .diagnostico-area {
+    background: #fff !important;
+    color: #23211e !important;
+    box-shadow: 0 2px 16px #1ed76033 !important;
+}
+body.light-mode .diagnostico-area h5 {
+    color: #009e51;
+}
+body.light-mode .diagnostico-area img {
+    background: #e0fbe6;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .diagnostico-hero h1 {
+        font-size: 2.1rem;
+    }
+    .diagnostico-card {
+        padding: 1.2rem 0.7rem;
+    }
+}
+
+select, select option {
+    color: #222 !important;
+    background: #fff !important;
+    font-size: 1rem;
+}
+/* === CARDS FLIP DE RESULTADOS POR DIMENSIÓN === */
+.card-flip { perspective: 1000px; cursor: pointer; }
+.card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+.card-flip.flipped .card-inner, .card-flip:hover .card-inner { transform: rotateY(180deg); }
+.card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; }
+.card-back { transform: rotateY(180deg); }
+.status-circle { display: inline-block; width: 32px; height: 32px; border-radius: 50%; }
+.success { background: #198754!important; }
+.warning { background: #ffc107!important; }
+.danger { background: #dc3545!important; }
+/* === ESTILOS CSS PARA EL MÓDULO DE DIAGNÓSTICO === */
+
+body {
+    background: #f8f9fa;
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+.container, .container-fluid {
+    margin-left: 8vw;
+    margin-right: 8vw;
+    max-width: 1200px;
+}
+
+nav.navbar {
+    background-color: #37684a;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+nav.navbar .navbar-brand,
+nav.navbar .nav-link,
+nav.navbar .btn {
+    color: #ffffff !important;
+}
+nav.navbar .btn-success {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #37684a !important;
+    font-weight: bold;
+}
+nav.navbar .btn-success:hover {
+    background-color: #37684a;
+    border-color: #37684a;
+    color: #ffffff !important;
+}
+nav.navbar .btn-outline-primary,
+nav.navbar .btn-outline-danger {
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+nav.navbar .btn-outline-primary:hover,
+nav.navbar .btn-outline-danger:hover {
+    background-color: #ffffff !important;
+    color: #37684a !important;
+    border-color: #ffffff !important;
+}
+
+/* === SCORECARDS === */
+.scorecard {
+    background-color: #ffffff;
+    border-left: 15px solid #37684a;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    border-radius: 6px;
+}
+.scorecard:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    transform: scale(1.15);
+}
+.scorecard img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.scorecard h5 {
+    font-weight: 600;
+    color: #37684a;
+}
+.btn {
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.btn:hover {
+    transform: scale(1.05);
+}
+.btn:active {
+    transform: scale(0.97);
+}
+.row.g-4:hover .scorecard {
+    opacity: 0.5;
+}
+.row.g-4:hover .scorecard:hover {
+    opacity: 1;
+}
+footer.bg-dark {
+    background-color: #37684a !important;
+    color: #ffffff !important;
+}
+footer a:hover {
+    color: #37684a !important;
+}
+#infoUsuario {
+    color: #ffffff !important;
+    font-weight: bold;
+}
