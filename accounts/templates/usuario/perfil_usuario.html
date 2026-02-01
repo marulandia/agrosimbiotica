@@ -35,9 +35,9 @@
 
       <div class="d-flex gap-2 flex-wrap align-items-center">
         {% if not user.empresa_profile %}
-          <button id="btnMostrarEmpresa" type="button" class="btn btn-success">
+          <a href="{% url 'usuarios:crear_empresa' %}" class="btn btn-success">
             <i class="bi bi-building-add"></i> Crear empresa
-          </button>
+          </a>
         {% endif %}
 
         <a href="{% url 'usuarios:editar_usuario' user.pk %}" class="btn btn-primary">
