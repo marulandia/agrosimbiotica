@@ -1,28 +1,62 @@
 {% extends 'home/base.html' %}
 {% block content %}
 <h1>Demandas de Residuo</h1>
-<a href="{% url 'marketplace:crear_demanda' %}">Crear nueva demanda</a>
-<table>
-    <tr>
-        <th>Tipo</th>
-        <th>Cantidad mínima</th>
-        <th>Unidad</th>
-        <th>Activa</th>
-        <th>Acciones</th>
-    </tr>
-    {% for demanda in demandas %}
-    <tr>
-        <td>{{ demanda.tipo }}</td>
-        <td>{{ demanda.cantidad_minima }}</td>
-        <td>{{ demanda.unidad }}</td>
-        <td>{{ demanda.activa|yesno:"Sí,No" }}</td>
-        <td>
-            <a href="{% url 'marketplace:detalle_demanda' demanda.pk %}">Ver</a> |
-            <a href="{% url 'marketplace:eliminar_demanda' demanda.pk %}">Eliminar</a>
-        </td>
-    </tr>
-    {% empty %}
-    <tr><td colspan="5">No hay demandas registradas.</td></tr>
-    {% endfor %}
-</table>
+<div style="display: flex; gap: 2rem; margin-bottom: 2rem;">
+    <div style="flex: 1; background: #23211e; color: #fff; border-radius: 1rem; padding: 1.5rem; min-width: 220px;">
+        <h3 style="margin-top:0;">Mis Demandas</h3>
+        <a href="{% url 'marketplace:crear_demanda' %}">Crear nueva demanda</a>
+        <table style="margin-top:1rem; width:100%; color:#fff;">
+            <tr>
+                <th>Tipo</th>
+                <th>Cantidad mínima</th>
+                <th>Unidad</th>
+                <th>Activa</th>
+                <th>Acciones</th>
+            </tr>
+            {% for demanda in mis_demandas %}
+            <tr>
+                <td>{{ demanda.tipo }}</td>
+                <td>{{ demanda.cantidad_minima }}</td>
+                <td>{{ demanda.unidad }}</td>
+                <td>{{ demanda.activa|yesno:"Sí,No" }}</td>
+                <td>
+                    <a href="{% url 'marketplace:detalle_demanda' demanda.pk %}">Ver</a> |
+                    <a href="{% url 'marketplace:eliminar_demanda' demanda.pk %}">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No tienes demandas registradas.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    <div style="flex: 1; background: #23211e; color: #fff; border-radius: 1rem; padding: 1.5rem; min-width: 220px;">
+        <h3 style="margin-top:0;">Demandas disponibles de materiales</h3>
+        <table>
+            <tr>
+                <th>Tipo</th>
+                <th>Cantidad mínima</th>
+                <th>Unidad</th>
+                <th>Activa</th>
+                <th>Acciones</th>
+            </tr>
+            {% for demanda in otras_demandas %}
+            <tr>
+                <td>{{ demanda.tipo }}</td>
+                <td>{{ demanda.cantidad_minima }}</td>
+                <td>{{ demanda.unidad }}</td>
+                <td>{{ demanda.activa|yesno:"Sí,No" }}</td>
+                <td>
+                    <a href="{% url 'marketplace:detalle_demanda' demanda.pk %}">Ver</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No hay demandas disponibles.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
 {% endblock %}

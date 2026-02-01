@@ -78,8 +78,14 @@ def eliminar_oferta(request, pk):
 # DEMANDAS DE RESIDUO
 @login_required
 def lista_demandas(request):
-	demandas = DemandaResiduo.objects.filter(empresa__user=request.user)
-	return render(request, 'lista_demandas.html', {'demandas': demandas})
+	empresas = request.user.empresa_profiles.all()
+	if empresas.exists():
+		mis_demandas = DemandaResiduo.objects.filter(empresa__in=empresas).order_by('-fecha_publicacion')
+		otras_demandas = DemandaResiduo.objects.exclude(empresa__in=empresas).order_by('-fecha_publicacion')
+	else:
+		mis_demandas = DemandaResiduo.objects.none()
+		otras_demandas = DemandaResiduo.objects.all().order_by('-fecha_publicacion')
+	return render(request, 'lista_demandas.html', {'mis_demandas': mis_demandas, 'otras_demandas': otras_demandas})
 
 @login_required
 def crear_demanda(request):
