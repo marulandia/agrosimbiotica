@@ -18,67 +18,81 @@ const macrosectoresConNivelExtra = [
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
-    // --- Empresa: datos de contacto ---
-    const contactoCheckbox = document.getElementById("empresa_contacto_mismo");
-    const contactoCampos = document.getElementById("empresaContactoCampos");
-    const contactoInputs = contactoCampos ? Array.from(contactoCampos.querySelectorAll("input")) : [];
-
-    // Obtén los datos del usuario
-    function getUserContactData() {
-      return {
-        nombre: document.getElementById("id_nombre")?.value || "",
-        apellido: document.getElementById("id_apellido")?.value || "",
-        email: document.getElementById("id_email")?.value || "",
-        telefono: document.getElementById("id_telefono")?.value || ""
-      };
-    }
-
-    function setEmpresaContactoVisible(hide) {
-      if (!contactoCampos) return;
-      contactoCampos.style.display = hide ? "none" : "";
-      contactoInputs.forEach((el) => {
-        el.required = !hide;
-        if (hide) el.value = "";
-      });
-      // Si se oculta y el checkbox está marcado, copiar datos usuario
-      if (hide && contactoCheckbox.checked) {
-        const userData = getUserContactData();
-        document.getElementById("id_empresa_contacto_nombre").value = userData.nombre;
-        document.getElementById("id_empresa_contacto_apellido").value = userData.apellido;
-        document.getElementById("id_empresa_contacto_email").value = userData.email;
-        document.getElementById("id_empresa_contacto_telefono").value = userData.telefono;
-      }
-    }
-
-    if (contactoCheckbox) {
-      contactoCheckbox.addEventListener("change", function () {
-        setEmpresaContactoVisible(this.checked);
-      });
-      // Estado inicial: campos visibles, solo se ocultan si el checkbox está marcado
-      setEmpresaContactoVisible(contactoCheckbox.checked);
-    }
-
-    // Si el usuario cambia sus datos, actualiza los campos de contacto si el checkbox está marcado
-    ["id_nombre", "id_apellido", "id_email", "id_telefono"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener("input", function () {
-          if (contactoCheckbox && contactoCheckbox.checked) {
-            setEmpresaContactoVisible(true);
-          }
-        });
-      }
+  // -----------------------------
+  // Poblar macrosector visible desde macrosector_dict
+  const uiMacrosector = document.getElementById("ui_macrosector");
+  function populateMacrosectorSelect() {
+    if (!uiMacrosector || !window.MACROSECTOR_DICT) return;
+    resetSelect(uiMacrosector, "Selecciona un macrosector", { disabled: false });
+    Object.entries(window.MACROSECTOR_DICT).forEach(([key, obj]) => {
+      const opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = obj.label;
+      uiMacrosector.appendChild(opt);
     });
-    // --- Mostrar campo texto si rol principal es 'otro' ---
-    const rolPrincipalSelect2 = document.getElementById("id_rol");
-    const rolOtroBlock = document.getElementById("rol_otro_block");
-    if (rolPrincipalSelect2 && rolOtroBlock) {
-      function updateRolOtroVisibility() {
-        rolOtroBlock.style.display = rolPrincipalSelect2.value === "otro" ? "" : "none";
-      }
-      rolPrincipalSelect2.addEventListener("change", updateRolOtroVisibility);
-      updateRolOtroVisibility();
+  }
+  populateMacrosectorSelect();
+  // --- Empresa: datos de contacto ---
+  const contactoCheckbox = document.getElementById("empresa_contacto_mismo");
+  const contactoCampos = document.getElementById("empresaContactoCampos");
+  const contactoInputs = contactoCampos ? Array.from(contactoCampos.querySelectorAll("input")) : [];
+
+  // Obtén los datos del usuario
+  function getUserContactData() {
+    return {
+      nombre: document.getElementById("id_nombre")?.value || "",
+      apellido: document.getElementById("id_apellido")?.value || "",
+      email: document.getElementById("id_email")?.value || "",
+      telefono: document.getElementById("id_telefono")?.value || ""
+    };
+  }
+
+  function setEmpresaContactoVisible(hide) {
+    if (!contactoCampos) return;
+    contactoCampos.style.display = hide ? "none" : "";
+    contactoInputs.forEach((el) => {
+      el.required = !hide;
+      if (hide) el.value = "";
+    });
+    // Si se oculta y el checkbox está marcado, copiar datos usuario
+    if (hide && contactoCheckbox.checked) {
+      const userData = getUserContactData();
+      document.getElementById("id_empresa_contacto_nombre").value = userData.nombre;
+      document.getElementById("id_empresa_contacto_apellido").value = userData.apellido;
+      document.getElementById("id_empresa_contacto_email").value = userData.email;
+      document.getElementById("id_empresa_contacto_telefono").value = userData.telefono;
     }
+  }
+
+  if (contactoCheckbox) {
+    contactoCheckbox.addEventListener("change", function () {
+      setEmpresaContactoVisible(this.checked);
+    });
+    // Estado inicial: campos visibles, solo se ocultan si el checkbox está marcado
+    setEmpresaContactoVisible(contactoCheckbox.checked);
+  }
+
+  // Si el usuario cambia sus datos, actualiza los campos de contacto si el checkbox está marcado
+  ["id_nombre", "id_apellido", "id_email", "id_telefono"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", function () {
+        if (contactoCheckbox && contactoCheckbox.checked) {
+          setEmpresaContactoVisible(true);
+        }
+      });
+    }
+  });
+  // --- Mostrar campo texto si rol principal es 'otro' ---
+  const rolPrincipalSelect2 = document.getElementById("id_rol");
+  const rolOtroBlock = document.getElementById("rol_otro_block");
+  if (rolPrincipalSelect2 && rolOtroBlock) {
+    function updateRolOtroVisibility() {
+      rolOtroBlock.style.display = rolPrincipalSelect2.value === "otro" ? "" : "none";
+    }
+    rolPrincipalSelect2.addEventListener("change", updateRolOtroVisibility);
+    updateRolOtroVisibility();
+  }
   // -----------------------------
   // Helpers generales
   // -----------------------------
@@ -338,61 +352,61 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function fillActividadesCheckboxes(actividades) {
     if (!actividadesContainer) return;
-    
+
     actividadesContainer.innerHTML = "";
-    
+
     if (!Array.isArray(actividades) || actividades.length === 0) {
       hideCheckboxContainer();
       return;
     }
 
     // Ordenar actividades alfabéticamente
-    const sortedActividades = actividades.slice().sort((a, b) => 
-      a.name.localeCompare(b.name, 'es', {sensitivity:'base'})
+    const sortedActividades = actividades.slice().sort((a, b) =>
+      a.name.localeCompare(b.name, 'es', { sensitivity: 'base' })
     );
 
     sortedActividades.forEach(act => {
       const div = document.createElement("div");
       div.className = "form-check mb-2";
-      
+
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox";
       checkbox.className = "form-check-input actividad-checkbox";
       checkbox.id = `actividad_${act.code}`;
       checkbox.value = act.name;
       checkbox.dataset.code = act.code;
-      
+
       const label = document.createElement("label");
       label.className = "form-check-label";
       label.htmlFor = `actividad_${act.code}`;
       label.textContent = `${act.name} [${act.code}]`;
-      
+
       div.appendChild(checkbox);
       div.appendChild(label);
       actividadesContainer.appendChild(div);
-      
+
       // Listener para actualizar hidden inputs
       checkbox.addEventListener("change", updateHiddenActividades);
     });
 
     showCheckboxContainer();
-    
+
     // Marcar checkboxes existentes si estamos en modo edición
     markExistingCheckboxes();
   }
 
   function updateHiddenActividades() {
     if (!actividadesContainer || !actividadesHiddenInput || !codigosHiddenInput) return;
-    
+
     const checkedBoxes = actividadesContainer.querySelectorAll(".actividad-checkbox:checked");
     const nombres = [];
     const codigos = [];
-    
+
     checkedBoxes.forEach(cb => {
       nombres.push(cb.value);
       codigos.push(cb.dataset.code);
     });
-    
+
     actividadesHiddenInput.value = JSON.stringify(nombres);
     codigosHiddenInput.value = JSON.stringify(codigos);
   }
@@ -400,11 +414,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // Pre-cargar actividades existentes para edición
   function preloadExistingActividades() {
     if (!actividadesHiddenInput || !codigosHiddenInput) return;
-    
+
     try {
       const existingActividades = actividadesHiddenInput.value ? JSON.parse(actividadesHiddenInput.value) : [];
       const existingCodigos = codigosHiddenInput.value ? JSON.parse(codigosHiddenInput.value) : [];
-      
+
       if (existingActividades.length > 0 && existingCodigos.length > 0) {
         // Guardar para uso posterior cuando se generen los checkboxes
         window.EXISTING_ACTIVIDADES_CODIGOS = existingCodigos;
@@ -417,7 +431,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Marcar checkboxes existentes después de generarlos
   function markExistingCheckboxes() {
     if (!window.EXISTING_ACTIVIDADES_CODIGOS || !actividadesContainer) return;
-    
+
     setTimeout(() => {
       window.EXISTING_ACTIVIDADES_CODIGOS.forEach(codigo => {
         const checkbox = document.getElementById(`actividad_${codigo}`);
@@ -576,12 +590,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Económico
     const economicoData = await safeFetchJson(window.ESTRUCTURA_ECONOMICA_JSON, "ECONOMICO");
-    if (economicoData && Array.isArray(economicoData.macrosectors)) {
+
+    // Caso A: tu formato real (macrosector_dict)
+    if (economicoData && economicoData.macrosector_dict && typeof economicoData.macrosector_dict === "object") {
+      MACROSECTOR_DATA = Object.entries(economicoData.macrosector_dict).map(([key, obj]) => ({
+        key,             // "A"
+        value: obj.value, // "agricultura_ganaderia_silvicultura_y_pesca"
+        label: obj.label  // "AGRICULTURA, GANADERÍA..."
+      }));
+
+      populateMacrosectors();
+
+      if (uiMacrosector && macrosectorSelect) {
+  uiMacrosector.addEventListener("change", () => {
+    // ui_macrosector guarda "A/B/C..."
+    const chosenKey = uiMacrosector.value;
+
+    // Busca el "value" real dentro del JSON económico (si ya está cargado)
+    const found = MACROSECTOR_DATA.find(m => m.key === chosenKey);
+
+    if (found) {
+      macrosectorSelect.value = found.value; // setea id_macrosector
+      macrosectorSelect.dispatchEvent(new Event("change")); // dispara flujo económico
+    }
+  });
+}
+
+
+      // Caso B: formato antiguo (si algún día lo usas)
+    } else if (economicoData && Array.isArray(economicoData.macrosectors)) {
       MACROSECTOR_DATA = economicoData.macrosectors;
       populateMacrosectors();
+
     } else {
-      // fallback: si no viene el JSON, no revienta todo
-      console.error("[ECONOMICO] JSON inválido o sin 'macrosectors'");
+      console.error("[ECONOMICO] JSON inválido o sin 'macrosector_dict'/'macrosectors'");
     }
 
     // Listeners económicos (solo si existen los elementos)
