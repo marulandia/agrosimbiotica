@@ -9,6 +9,7 @@ urlpatterns = [
     path('ofertas/', views.lista_ofertas, name='lista_ofertas'),
     path('ofertas/crear/', views.crear_oferta, name='crear_oferta'),
     path('ofertas/<int:pk>/', views.detalle_oferta, name='detalle_oferta'),
+    path('ofertas/<int:pk>/editar/', views.editar_oferta, name='editar_oferta'),
     path('ofertas/<int:pk>/eliminar/', views.eliminar_oferta, name='eliminar_oferta'),
 
     # Demandas de residuo

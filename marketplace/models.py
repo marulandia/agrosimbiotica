@@ -14,7 +14,7 @@ class OfertaResiduo(models.Model):
 	disponible = models.BooleanField(default=True)
 
 	def __str__(self):
-		return f"Oferta de {self.tipo} ({self.volumen} {self.unidad}) - {self.empresa.empresa}"
+		return f"Oferta de {self.tipo} ({self.cantidad} {self.unidad}) - {self.empresa.empresa}"
 
 class DemandaResiduo(models.Model):
 	empresa = models.ForeignKey(EmpresaProfile, on_delete=models.CASCADE, related_name='demandas_residuo')
@@ -28,4 +28,4 @@ class DemandaResiduo(models.Model):
 	activa = models.BooleanField(default=True)
 
 	def __str__(self):
-		return f"Demanda de {self.tipo} ({self.volumen_minimo} {self.unidad}) - {self.empresa.empresa}"
+		return f"Demanda de {self.tipo} ({self.cantidad_minima} {self.unidad}) - {self.empresa.empresa}"

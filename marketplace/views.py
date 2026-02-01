@@ -1,5 +1,23 @@
+
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from django.http import HttpResponseForbidden
+
+# Vista para editar oferta
+@login_required
+def editar_oferta(request, pk):
+    oferta = get_object_or_404(OfertaResiduo, pk=pk)
+    empresas = request.user.empresa_profiles.all()
+    if oferta.empresa not in empresas:
+        return HttpResponseForbidden("No tienes permiso para editar esta oferta.")
+    if request.method == 'POST':
+        form = OfertaResiduoForm(request.POST, instance=oferta, empresa=oferta.empresa)
+        if form.is_valid():
+            form.save()
+            return redirect('marketplace:lista_ofertas')
+    else:
+        form = OfertaResiduoForm(instance=oferta, empresa=oferta.empresa)
+    return render(request, 'editar_oferta.html', {'form': form, 'oferta': oferta})
 
 from .models import OfertaResiduo, DemandaResiduo
 from .forms import OfertaResiduoForm, DemandaResiduoForm
@@ -15,10 +33,10 @@ def marketplace_publica(request):
 # OFERTAS DE RESIDUO
 @login_required
 def lista_ofertas(request):
-	user_empresa = getattr(request.user, 'empresaprofile', None)
-	if user_empresa:
-		mis_ofertas = OfertaResiduo.objects.filter(empresa=user_empresa).order_by('-fecha_publicacion')
-		otras_ofertas = OfertaResiduo.objects.exclude(empresa=user_empresa).order_by('-fecha_publicacion')
+	empresas = request.user.empresa_profiles.all()
+	if empresas.exists():
+		mis_ofertas = OfertaResiduo.objects.filter(empresa__in=empresas).order_by('-fecha_publicacion')
+		otras_ofertas = OfertaResiduo.objects.exclude(empresa__in=empresas).order_by('-fecha_publicacion')
 	else:
 		mis_ofertas = OfertaResiduo.objects.none()
 		otras_ofertas = OfertaResiduo.objects.all().order_by('-fecha_publicacion')
