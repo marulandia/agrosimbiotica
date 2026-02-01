@@ -22,6 +22,7 @@ urlpatterns = [
     path('establecimiento/<int:establecimiento_id>/eliminar/', views.eliminar_establecimiento, name='eliminar_establecimiento'),
     path('establecimiento/<int:establecimiento_id>/', views.detalle_establecimiento, name='detalle_establecimiento'),
     path('empresas/', views.lista_empresas, name='lista_empresas'),
+    path('establecimientos/', views.lista_establecimientos, name='lista_establecimientos'),
     
     # Caracterización productiva (por establecimiento)
     path('establecimiento/<int:establecimiento_pk>/caracterizacion/', views_caracterizacion.caracterizacion_productiva, name='caracterizacion_productiva'),

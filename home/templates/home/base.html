@@ -28,29 +28,31 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
-                    <li class="nav-item"><a class="nav-link text-white fw-semibold" href="#beneficios">Beneficios</a>
-                    </li>
-                    <li class="nav-item"><a class="nav-link text-white fw-semibold" href="#como-funciona">Cómo
-                            funciona</a></li>
+                    <li class="nav-item"><a class="nav-link text-white fw-semibold" href="#beneficios">Beneficios</a></li>
+                    <li class="nav-item"><a class="nav-link text-white fw-semibold" href="#como-funciona">Cómo funciona</a></li>
                     <li class="nav-item"><a class="nav-link text-white fw-semibold" href="#casos">Casos</a></li>
-                    <li class="nav-item"><a class="nav-link text-white fw-semibold" href="/diagnostico/">Diagnóstico</a>
-                    </li>
-                    <li class="nav-item"><a class="nav-link text-white fw-semibold" href="/marketplace/">Marketplace</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link text-white fw-semibold" href="/diagnostico/">Diagnóstico</a></li>
+                    <li class="nav-item"><a class="nav-link text-white fw-semibold" href="/marketplace/">Marketplace</a></li>
                 </ul>
+                {% if user.is_authenticated %}
                 <div class="d-flex align-items-center gap-2 ms-auto">
-                    {% if user.is_authenticated %}
-                    <span class="fw-bold text-white me-2"
-                        style="border: 2px solid #1ed760; border-radius: 50%; padding: 0.25em 0.75em; background: #0a192f;">{{ user.username|slice:":2"|upper }}</span>
-                    <a href="{% url 'usuarios:logout' %}" class="btn btn-outline-danger btn-sm">Cerrar sesión</a>
-                    {% else %}
+                    <span class="vr mx-2" style="height: 2.2em; background-color: #1ed760; opacity: 1;"></span>
+                    <span class="fw-bold text-white me-2" style="border: 2px solid #1ed760; border-radius: 50%; padding: 0.25em 0.75em; background: #0a192f;">{{ user.username|slice:":2"|upper }}</span>
+                    <a class="nav-link text-white fw-semibold px-2" href="{% url 'usuarios:perfil_usuario' %}">Ir a mi perfil</a>
+                    <a href="{% url 'usuarios:logout' %}" class="btn btn-outline-danger btn-sm ms-1">Cerrar sesión</a>
+                    <button id="toggle-theme" class="btn btn-dark ms-2" title="Modo oscuro" style="border-radius: 0.75em;">
+                        <i class="bi bi-moon"></i>
+                    </button>
+                </div>
+                {% else %}
+                <div class="d-flex align-items-center gap-2 ms-auto">
                     <a href="{% url 'usuarios:login' %}" class="btn btn-success">Iniciar sesión</a>
                     <a href="{% url 'usuarios:crear_usuario' %}" class="btn btn-outline-primary">Registrarse</a>
-                    {% endif %}
-                                        <button id="toggle-theme" class="btn btn-dark ms-2" title="Modo oscuro" style="border-radius: 0.75em;">
-                                            <i class="bi bi-moon"></i>
-                                        </button>
+                    <button id="toggle-theme" class="btn btn-dark ms-2" title="Modo oscuro" style="border-radius: 0.75em;">
+                        <i class="bi bi-moon"></i>
+                    </button>
                 </div>
+                {% endif %}
             </div>
         </div>
     </nav>

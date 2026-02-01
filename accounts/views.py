@@ -31,7 +31,10 @@ def pregunta_inscribir_empresa(request):
 def lista_establecimientos(request):
     empresa = get_object_or_404(EmpresaProfile, user=request.user)
     establecimientos = empresa.establecimientos.all()
-    return render(request, 'establecimientos/lista_establecimientos.html', {'establecimientos': establecimientos})
+    return render(request, 'establecimientos/lista_establecimientos.html', {
+        'establecimientos': establecimientos,
+        'empresa': empresa
+    })
 
 
 
