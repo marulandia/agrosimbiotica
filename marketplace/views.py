@@ -6,7 +6,7 @@ from .forms import OfertaResiduoForm, DemandaResiduoForm
 
 
 def marketplace_publica(request):
-	ofertas = OfertaResiduo.objects.filter(disponible=True).order_by('-fecha_publicacion')[:6]
+	ofertas = OfertaResiduo.objects.filter(disponible=True).order_by('-fecha_publicacion')[:3]
 	demandas = DemandaResiduo.objects.filter(activa=True).order_by('-fecha_publicacion')[:6]
 	return render(request, 'marketplace.html', {'ofertas': ofertas, 'demandas': demandas})
 
@@ -15,8 +15,14 @@ def marketplace_publica(request):
 # OFERTAS DE RESIDUO
 @login_required
 def lista_ofertas(request):
-	ofertas = OfertaResiduo.objects.filter(empresa__user=request.user)
-	return render(request, 'lista_ofertas.html', {'ofertas': ofertas})
+	user_empresa = getattr(request.user, 'empresaprofile', None)
+	if user_empresa:
+		mis_ofertas = OfertaResiduo.objects.filter(empresa=user_empresa).order_by('-fecha_publicacion')
+		otras_ofertas = OfertaResiduo.objects.exclude(empresa=user_empresa).order_by('-fecha_publicacion')
+	else:
+		mis_ofertas = OfertaResiduo.objects.none()
+		otras_ofertas = OfertaResiduo.objects.all().order_by('-fecha_publicacion')
+	return render(request, 'lista_ofertas.html', {'mis_ofertas': mis_ofertas, 'otras_ofertas': otras_ofertas})
 
 @login_required
 def crear_oferta(request):
