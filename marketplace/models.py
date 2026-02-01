@@ -5,8 +5,22 @@ class OfertaResiduo(models.Model):
 	empresa = models.ForeignKey(EmpresaProfile, on_delete=models.CASCADE, related_name='ofertas_residuo')
 	establecimiento = models.ForeignKey(Establecimiento, on_delete=models.CASCADE, related_name='ofertas_residuo')
 	tipo = models.CharField(max_length=100)
+	SUBTIPO_CHOICES = [
+		("subtipo1", "Subtipo 1"),
+		("subtipo2", "Subtipo 2"),
+		("subtipo3", "Subtipo 3"),
+	]
+	subtipo = models.CharField(max_length=100, choices=SUBTIPO_CHOICES, blank=True)
+	descripcion = models.TextField(blank=True)
 	cantidad = models.FloatField()
-	unidad = models.CharField(max_length=20)
+	UNIDAD_CHOICES = [
+		("kg", "kg"),
+		("ton", "ton"),
+		("unidades", "unidades"),
+		("m3", "m3"),
+		("L", "L"),
+	]
+	unidad = models.CharField(max_length=20, choices=UNIDAD_CHOICES)
 	estado_fisico = models.CharField(max_length=50)
 	restricciones = models.TextField(blank=True)
 	observaciones = models.TextField(blank=True)
