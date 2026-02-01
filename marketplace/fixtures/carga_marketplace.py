@@ -7,7 +7,7 @@ def run():
     empresa1 = EmpresaProfile.objects.get(user__username="vallefrutal")  # 1 establecimiento
     empresa2 = EmpresaProfile.objects.get(user__username="packingandino")  # 2 establecimientos
 
-    est1 = Establecimiento.objects.get(empresa=empresa1)
+    est1 = Establecimiento.objects.filter(empresa=empresa1).first()
     est2a, est2b = Establecimiento.objects.filter(empresa=empresa2)[:2]
 
     # Ofertas para empresa1 (1 establecimiento, 4 ofertas)
