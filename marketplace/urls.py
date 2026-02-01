@@ -16,5 +16,6 @@ urlpatterns = [
     path('demandas/', views.lista_demandas, name='lista_demandas'),
     path('demandas/crear/', views.crear_demanda, name='crear_demanda'),
     path('demandas/<int:pk>/', views.detalle_demanda, name='detalle_demanda'),
+    path('demandas/<int:pk>/editar/', views.editar_demanda, name='editar_demanda'),
     path('demandas/<int:pk>/eliminar/', views.eliminar_demanda, name='eliminar_demanda'),
 ]

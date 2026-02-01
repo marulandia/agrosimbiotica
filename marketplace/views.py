@@ -3,6 +3,21 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseForbidden
 
+@login_required
+def editar_demanda(request, pk):
+	demanda = get_object_or_404(DemandaResiduo, pk=pk)
+	empresas = request.user.empresa_profiles.all()
+	if demanda.empresa not in empresas:
+		return HttpResponseForbidden("No tienes permiso para editar esta demanda.")
+	if request.method == 'POST':
+		form = DemandaResiduoForm(request.POST, instance=demanda, empresa=demanda.empresa)
+		if form.is_valid():
+			form.save()
+			return redirect('marketplace:lista_demandas')
+	else:
+		form = DemandaResiduoForm(instance=demanda, empresa=demanda.empresa)
+	return render(request, 'editar_demanda.html', {'form': form, 'demanda': demanda})
+
 # Vista para editar oferta
 @login_required
 def editar_oferta(request, pk):
