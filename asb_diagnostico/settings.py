@@ -91,11 +91,11 @@ else:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
-            'NAME': 'agrodb',
-            'USER': 'agro',
-            'PASSWORD': 'REMOVIDO',
-            'HOST': 'localhost',  # Cambiado temporalmente para entorno local
-            'PORT': '5432',
+            'NAME': os.environ.get('POSTGRES_DB', 'agrodb'),
+            'USER': os.environ.get('POSTGRES_USER', 'agro'),
+            'PASSWORD': os.environ.get('POSTGRES_PASSWORD', 'REMOVIDO'),
+            'HOST': os.environ.get('POSTGRES_HOST', 'db'),  # 'db' para Docker, 'localhost' para local
+            'PORT': os.environ.get('POSTGRES_PORT', '5432'),
         }
     }
 
