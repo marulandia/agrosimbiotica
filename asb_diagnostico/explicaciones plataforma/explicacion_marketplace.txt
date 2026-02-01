@@ -2,8 +2,42 @@ Explicación integral del Marketplace
 ===================================
 
 1. ¿Qué es el Marketplace?
---------------------------
-El Marketplace es el módulo de la plataforma que permite a empresas y valorizadores publicar, buscar, ofertar y demandar residuos, facilitando el intercambio y la valorización de subproductos en el sector agroindustrial.
+MARKETPLACE AGROSIMBIÓTICA (2026)
+=================================
+
+El Marketplace es el módulo central para publicar, buscar y gestionar ofertas y demandas de residuos, subproductos y oportunidades de valorización entre empresas y gestores.
+
+Modelos principales:
+- OfertaResiduo: Publicaciones de residuos disponibles, con tipo, volumen, ubicación y restricciones.
+- DemandaResiduo: Publicaciones de necesidades de residuos, con requerimientos y contacto.
+- Valorizador: Empresas que buscan residuos para valorización, con zona geográfica y requerimientos.
+- Oportunidad: Matches entre oferta y demanda, con estado, volumen y observaciones.
+- EmpresaProfile y Establecimiento: Relacionan usuarios, empresas y ubicaciones.
+
+Relaciones clave:
+- EmpresaProfile puede tener varios Establecimientos.
+- Establecimiento publica ofertas y demandas.
+- OfertaResiduo y DemandaResiduo se vinculan a Establecimiento.
+- Oportunidad vincula OfertaResiduo y DemandaResiduo.
+
+Vistas y funcionalidades:
+- Listar, crear, editar y eliminar ofertas/demandas/valorizadores.
+- Visualizar oportunidades (matches) y su estado.
+- Filtrar y buscar publicaciones por tipo, ubicación y estado.
+- Contactar empresas y gestionar matches.
+
+Administración y permisos:
+- El admin gestiona todas las publicaciones y matches.
+- Permisos aseguran que cada usuario sólo edite sus publicaciones.
+- Managers y superusuarios pueden gestionar todo.
+
+Flujo de usuario:
+- Navega por el marketplace, publica ofertas/demandas, postula a oportunidades.
+- Al hacer match, se crea una oportunidad gestionable y trazable.
+- El sistema asegura trazabilidad y control de permisos.
+
+Resumen:
+El marketplace integra modelos, vistas, formularios y plantillas para facilitar el intercambio y valorización de residuos, promoviendo la economía circular y la colaboración entre empresas y gestores.
 
 2. Modelos principales involucrados
 -----------------------------------

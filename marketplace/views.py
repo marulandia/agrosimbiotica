@@ -24,17 +24,24 @@ def lista_ofertas(request):
 		otras_ofertas = OfertaResiduo.objects.all().order_by('-fecha_publicacion')
 	return render(request, 'lista_ofertas.html', {'mis_ofertas': mis_ofertas, 'otras_ofertas': otras_ofertas})
 
+
 @login_required
 def crear_oferta(request):
+	from accounts.models import EmpresaProfile
+	empresas = EmpresaProfile.objects.filter(user=request.user)
+	user_empresa = empresas.first() if empresas.exists() else None
+	print("Empresas del usuario logueado:", list(empresas))
+	if user_empresa:
+		print("Establecimientos asociados:", list(user_empresa.establecimientos.all()))
 	if request.method == 'POST':
-		form = OfertaResiduoForm(request.POST)
+		form = OfertaResiduoForm(request.POST, empresa=user_empresa)
 		if form.is_valid():
 			oferta = form.save(commit=False)
-			oferta.empresa = request.user.empresaprofile
+			oferta.empresa = user_empresa
 			oferta.save()
 			return redirect('marketplace:lista_ofertas')
 	else:
-		form = OfertaResiduoForm()
+		form = OfertaResiduoForm(empresa=user_empresa)
 	return render(request, 'crear_oferta.html', {'form': form})
 
 @login_required

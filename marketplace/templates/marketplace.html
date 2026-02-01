@@ -7,146 +7,169 @@
 {% block content %}
 
 <div class="marketplace-hero">
-    <div class="marketplace-hero-title">PLATAFORMA FACILITADORA</div>
+    <div class="marketplace-hero-title">
+        PLATAFORMA FACILITADORA
+    </div>
+
     <div class="marketplace-hero-subtitle">
-        Marketplace que facilita y acelera negocios circulares entre empresas, valorizadores y actores territoriales del sector agroindustrial.<br>
-        Transforma residuos y subproductos en nuevas oportunidades productivas y comerciales.
+        Marketplace que facilita y acelera negocios circulares entre empresas,
+        valorizadores y actores territoriales del sector agroindustrial.<br>
+        Transforma residuos y subproductos en nuevas oportunidades productivas
+        y comerciales.
     </div>
+
     <div>
-        <a href="{% url 'usuarios:crear_usuario' %}" class="marketplace-hero-btn">Registrarse</a>
-        <a href="{% url 'usuarios:login' %}" class="marketplace-hero-btn marketplace-hero-btn-outline">Iniciar Sesión</a>
+        <a href="{% url 'usuarios:crear_usuario' %}" class="marketplace-hero-btn">
+            Registrarse
+        </a>
+        <a href="{% url 'usuarios:login' %}" class="marketplace-hero-btn marketplace-hero-btn-outline">
+            Iniciar Sesión
+        </a>
     </div>
+</div>
 
-
-    <!-- Contenedores horizontales de ancho completo -->
-    <section class="marketplace-full-section">
-        <div class="marketplace-full-content">
-            <div class="marketplace-block p-0" style="background:transparent; box-shadow:none;">
-                <div class="d-flex flex-column align-items-center justify-content-between w-100"
-                    style="min-height:320px;">
-                    <div class="w-100 mb-4">
-                        <h3 class="market-h3-title" style="color:#1ed760;">Ofertas recientes</h3>
-                    </div>
-                    <div class="flex-grow-1 d-flex align-items-center justify-content-center w-100">
-                        {% if ofertas %}
-                        <div class="market-cards flex-row justify-content-center w-100">
-                            {% for oferta in ofertas %}
-                            <div class="market-card mx-2 my-0">
-                                <div class="card-title">{{ oferta.tipo }}</div>
-                                <div class="card-text">
-                                    <strong>Cantidad:</strong> {{ oferta.cantidad }} {{ oferta.unidad }}<br>
-                                    <strong>Establecimiento:</strong> {{ oferta.establecimiento.nombre_establecimiento
-                                    }}<br>
-                                    <strong>Ubicación:</strong> {{ oferta.establecimiento.comuna }}, {{
-                                    oferta.establecimiento.region }}
-                                </div>
-                                <a href="{% url 'marketplace:detalle_oferta' oferta.pk %}" class="btn btn-sm">Ver
-                                    detalles</a>
-                            </div>
-                            {% endfor %}
-                        </div>
-                        {% else %}
-                        <div class="market-card mx-2 my-0 d-flex align-items-center justify-content-center"
-                            style="min-width:320px; min-height:120px; font-size:2rem; font-weight:700; background:#23211e; color:#b6e2c7;">
-                            No hay ofertas disponibles.</div>
-                        {% endif %}
-                    </div>
-                    <div class="w-100 text-center mt-4">
-                        <a href="{% url 'marketplace:lista_ofertas' %}" class="btn btn-lg px-4 py-3"
-                            style="background:#06142a; color:#fff; border-radius:1rem; font-weight:700;">Ver todas las
-                            ofertas</a>
-                    </div>
-                </div>
-            </div>
+<!-- ================= OFERTAS ================= -->
+<section class="marketplace-full-section">
+    <div class="marketplace-full-content">
+        <div class="market-title">
+            Ofertas recientes
         </div>
-    </section>
+
+        <div class="market-cards w-100">
+            {% for oferta in ofertas %}
+            <div class="market-card">
+                <div class="market-card-title">
+                    {{ oferta.tipo }}
+                </div>
 
 
-    <section class="marketplace-full-section">
-        <div class="marketplace-full-content">
-            <div class="marketplace-block p-0" style="background:transparent; box-shadow:none;">
-                <div class="d-flex flex-column align-items-center justify-content-between w-100"
-                    style="min-height:320px;">
-                    <div class="w-100 mb-4">
-                        <h3 class="market-h3-title" style="color:#1ed760;">Demandas recientes</h3>
+                <div class="market-card-content">
+                    <div>
+                        <strong>Tipo de residuo:</strong>
+                        {{ oferta.tipo }}
                     </div>
-                    <div class="flex-grow-1 d-flex align-items-center justify-content-center w-100">
-                        {% if demandas %}
-                        <div class="market-cards flex-row justify-content-center w-100">
-                            {% for demanda in demandas %}
-                            <div class="market-card mx-2 my-0">
-                                <div class="card-title">{{ demanda.tipo }}</div>
-                                <div class="card-text">
-                                    <strong>Cantidad mínima:</strong> {{ demanda.cantidad_minima }} {{ demanda.unidad
-                                    }}<br>
-                                    <strong>Establecimiento:</strong> {{ demanda.establecimiento.nombre_establecimiento
-                                    }}<br>
-                                    <strong>Ubicación:</strong> {{ demanda.establecimiento.comuna }}, {{
-                                    demanda.establecimiento.region }}
-                                </div>
-                                <a href="{% url 'marketplace:detalle_demanda' demanda.pk %}" class="btn btn-sm">Ver
-                                    detalles</a>
-                            </div>
-                            {% endfor %}
-                        </div>
-                        {% else %}
-                        <div class="market-card mx-2 my-0 d-flex align-items-center justify-content-center"
-                            style="min-width:320px; min-height:120px; font-size:2rem; font-weight:700; background:#23211e; color:#b6e2c7;">
-                            No hay demandas disponibles.</div>
-                        {% endif %}
+                    <div>
+                        <strong>Cantidad:</strong>
+                        {{ oferta.cantidad }} {{ oferta.get_unidad_display }}
                     </div>
-                    <div class="w-100 text-center mt-4">
-                        <a href="{% url 'marketplace:lista_demandas' %}" class="btn btn-lg px-4 py-3"
-                            style="background:#06142a; color:#fff; border-radius:1rem; font-weight:700;">Ver todas las
-                            demandas</a>
+                    <div>
+                        <strong>Establecimiento:</strong>
+                        {{ oferta.establecimiento.nombre }}
+                    </div>
+                    <div>
+                        <strong>Ubicación:</strong>
+                        {{ oferta.establecimiento.comuna }}
                     </div>
                 </div>
+
+                <a href="{% url 'marketplace:detalle_oferta' oferta.id %}" class="market-card-btn">
+                    Ver detalle
+                </a>
             </div>
+            {% empty %}
+            <p>No hay ofertas publicadas.</p>
+            {% endfor %}
         </div>
-    </section>
-
-
-
-    <section class="marketplace-full-section">
-        <div class="marketplace-full-content">
-            <div class="marketplace-block p-0" style="background:transparent; box-shadow:none;">
-                <div class="d-flex flex-column align-items-center justify-content-between w-100"
-                    style="min-height:320px;">
-                    <div class="w-100 mb-4">
-                        <h3 class="market-h3-title" style="color:#1ed760;">¿Por qué elegirnos?</h3>
-                    </div>
-
-                    <div class="row w-100 text-center d-flex flex-row justify-content-center align-items-stretch gap-0">
-                        <div
-                            class="col-12 col-md-4 d-flex flex-column align-items-center justify-content-start mb-4 mb-md-0">
-                            <i class="bi bi-shield-check" style="font-size: 2rem;"></i>
-                            <h5 class="mt-2">Gestión Certificada</h5>
-                            <p class="mb-0">Todos nuestros procesos cumplen con la normativa vigente</p>
-                        </div>
-                        <div
-                            class="col-12 col-md-4 d-flex flex-column align-items-center justify-content-start mb-4 mb-md-0">
-                            <i class="bi bi-graph-up" style="font-size: 2rem;"></i>
-                            <h5 class="mt-2">Trazabilidad Completa</h5>
-                            <p class="mb-0">Seguimiento en tiempo real de tus residuos</p>
-                        </div>
-                        <div class="col-12 col-md-4 d-flex flex-column align-items-center justify-content-start">
-                            <i class="bi bi-people" style="font-size: 2rem;"></i>
-                            <h5 class="mt-2">Red Confiable</h5>
-                            <p class="mb-0">Conectamos empresas con gestores certificados</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-    </section>
-
-
-
-
-    <div class="text-center">
-        <h3 class="market-h3-title mb-5 mt-0">¿Listo para empezar?</h3>
-        <p>Únete a la red líder en gestión de residuos en Chile</p>
-        <a href="{% url 'usuarios:crear_usuario' %}" class="btn btn-primary btn-lg me-2">Crear Cuenta</a>
-        <a href="#" class="btn btn-outline-primary btn-lg">Conocer Más</a>
     </div>
+</section>
 
-    {% endblock %}
+<!-- ================= DEMANDAS ================= -->
+<section class="marketplace-full-section">
+    <div class="marketplace-full-content">
+        <div class="market-title">
+            Demandas recientes
+        </div>
+
+        <div class="market-cards w-100">
+            {% for demanda in demandas %}
+            <div class="market-card">
+                <div class="market-card-title">
+                    {{ demanda.tipo_residuo }}
+                </div>
+
+                <div class="market-card-content">
+                    <div>
+                        <strong>Cantidad requerida:</strong>
+                        {{ demanda.cantidad }} {{ demanda.get_unidad_display }}
+                    </div>
+
+                    <div>
+                        <strong>Empresa:</strong>
+                        {{ demanda.establecimiento.nombre }}
+                    </div>
+
+                    <div>
+                        <strong>Ubicación:</strong>
+                        {{ demanda.establecimiento.comuna }}
+                    </div>
+                </div>
+
+                <a href="{% url 'marketplace:detalle_demanda' demanda.id %}" class="market-card-btn">
+                    Ver detalle
+                </a>
+            </div>
+            {% empty %}
+            <p>No hay demandas publicadas.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= OPORTUNIDADES ================= -->
+<section class="marketplace-full-section">
+    <div class="marketplace-full-content">
+        <div class="market-title">
+            Oportunidades recientes
+        </div>
+
+        <div class="market-cards w-100">
+            {% for oportunidad in oportunidades %}
+            <div class="market-card">
+                <div class="market-card-title">
+                    Match disponible
+                </div>
+
+                <div class="market-card-content">
+                    <div>
+                        <strong>Residuo:</strong>
+                        {{ oportunidad.oferta.tipo_residuo }}
+                    </div>
+
+                    <div>
+                        <strong>Oferta:</strong>
+                        {{ oportunidad.oferta.establecimiento.nombre }}
+                    </div>
+
+                    <div>
+                        <strong>Demanda:</strong>
+                        {{ oportunidad.demanda.establecimiento.nombre }}
+                    </div>
+
+                    <div>
+                        <strong>Estado:</strong>
+                        {{ oportunidad.get_estado_display }}
+                    </div>
+                </div>
+
+                <a href="{% url 'marketplace:detalle_oportunidad' oportunidad.id %}" class="market-card-btn">
+                    Ver detalle
+                </a>
+            </div>
+            {% empty %}
+            <p>No hay oportunidades generadas aún.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<div class="text-center mb-5">
+    <a href="{% url 'marketplace:crear_oferta' %}" class="marketplace-hero-btn">
+        Publicar Oferta
+    </a>
+
+    <a href="{% url 'marketplace:crear_demanda' %}" class="marketplace-hero-btn marketplace-hero-btn-outline">
+        Publicar Demanda
+    </a>
+</div>
+
+{% endblock %}

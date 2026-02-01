@@ -4,45 +4,42 @@ CRUD del admin asociados sólo al diagnóstico
 A continuación se listan las configuraciones de Django Admin para los modelos directamente relacionados con el diagnóstico. Se excluyen los modelos de residuos, empresas y otros módulos no diagnósticos.
 
 1. Dimension
--------------
 @admin.register(Dimension)
-class DimensionAdmin(admin.ModelAdmin):
-    list_display = ('nombre', 'descripcion')
-    search_fields = ('nombre',)
-    ordering = ('nombre',)
 
 2. Pregunta
------------
 @admin.register(Pregunta)
-class PreguntaAdmin(admin.ModelAdmin):
-    list_display = ('texto', 'dimension', 'tipo')
-    search_fields = ('texto',)
-    list_filter = ('dimension', 'tipo')
-    ordering = ('dimension',)
 
 3. OpcionPregunta
------------------
 @admin.register(OpcionPregunta)
-class OpcionPreguntaAdmin(admin.ModelAdmin):
-    list_display = ('pregunta', 'texto', 'valor')
-    search_fields = ('texto',)
-    list_filter = ('pregunta',)
 
 4. Cuestionario
----------------
 @admin.register(Cuestionario)
-class CuestionarioAdmin(admin.ModelAdmin):
-    list_display = ('id', 'empresa', 'fecha_inicio', 'completado')
-    search_fields = ('empresa__empresa',)
-    list_filter = ('completado',)
-    ordering = ('-fecha_inicio',)
 
 5. Respuesta
-------------
 @admin.register(Respuesta)
-class RespuestaAdmin(admin.ModelAdmin):
-    list_display = ('cuestionario', 'pregunta', 'texto_respuesta', 'opcion')
-    search_fields = ('pregunta__texto', 'texto_respuesta')
-    list_filter = ('pregunta',)
 
 # Nota: Los modelos EmpresaProfile, Oportunidad, OfertaResiduo y DemandaResiduo no se incluyen aquí, ya que no forman parte directa del flujo de diagnóstico.
+ADMIN CRUD DIAGNÓSTICO (2026)
+==============================
+
+En el proyecto actual, el Django Admin gestiona los siguientes modelos clave del diagnóstico:
+
+1. Dimension
+    - Listado, búsqueda y orden por nombre y descripción.
+2. Pregunta
+    - Listado por texto, dimensión y tipo; filtros y búsqueda avanzada.
+3. OpcionPregunta
+    - Listado por pregunta, texto y valor; filtro por pregunta.
+4. Cuestionario
+    - Listado por empresa, fechas y estado; búsqueda por empresa; filtro por completado.
+5. Respuesta
+    - Listado por cuestionario, pregunta, respuesta y opción; búsqueda y filtro por pregunta.
+6. ResultadoDimension
+    - Listado por cuestionario, dimensión y puntaje.
+
+Los modelos EmpresaProfile, OfertaResiduo, DemandaResiduo y Oportunidad se administran en sus respectivos módulos (Marketplace y Empresas).
+
+Permisos y administración:
+- Los superusuarios pueden gestionar todos los modelos.
+- Los managers pueden ver y editar según permisos asignados.
+- Los usuarios sólo pueden ver sus propios cuestionarios y respuestas.
