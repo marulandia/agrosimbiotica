@@ -47,7 +47,12 @@ class OfertaResiduoForm(forms.ModelForm):
 
 class DemandaResiduoForm(forms.ModelForm):
 	def __init__(self, *args, **kwargs):
+		empresa = kwargs.pop('empresa', None)
 		super().__init__(*args, **kwargs)
+		if empresa is not None:
+			self.fields['establecimiento'].queryset = empresa.establecimientos.all()
+		else:
+			self.fields['establecimiento'].queryset = self.fields['establecimiento'].queryset.none()
 		self.fields['tipo'] = forms.ChoiceField(choices=[
 			("tipo1", "Tipo 1"),
 			("tipo2", "Tipo 2"),

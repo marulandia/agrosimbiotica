@@ -89,15 +89,17 @@ def lista_demandas(request):
 
 @login_required
 def crear_demanda(request):
+	empresas = request.user.empresa_profiles.all()
+	empresa = empresas.first() if empresas.exists() else None
 	if request.method == 'POST':
-		form = DemandaResiduoForm(request.POST)
+		form = DemandaResiduoForm(request.POST, empresa=empresa)
 		if form.is_valid():
 			demanda = form.save(commit=False)
-			demanda.empresa = request.user.empresaprofile
+			demanda.empresa = empresa
 			demanda.save()
 			return redirect('marketplace:lista_demandas')
 	else:
-		form = DemandaResiduoForm()
+		form = DemandaResiduoForm(empresa=empresa)
 	return render(request, 'crear_demanda.html', {'form': form})
 
 @login_required
