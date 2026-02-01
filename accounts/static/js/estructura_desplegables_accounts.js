@@ -38,208 +38,42 @@ document.addEventListener("DOMContentLoaded", () => {
   const contactoInputs = contactoCampos ? Array.from(contactoCampos.querySelectorAll("input")) : [];
 
   // Obtén los datos del usuario
-  function getUserContactData() {
-    return {
-      nombre: document.getElementById("id_nombre")?.value || "",
-      apellido: document.getElementById("id_apellido")?.value || "",
-      email: document.getElementById("id_email")?.value || "",
-      telefono: document.getElementById("id_telefono")?.value || ""
-    };
-  }
 
-  function setEmpresaContactoVisible(hide) {
-    if (!contactoCampos) return;
-    contactoCampos.style.display = hide ? "none" : "";
-    contactoInputs.forEach((el) => {
-      el.required = !hide;
-      if (hide) el.value = "";
-    });
-    // Si se oculta y el checkbox está marcado, copiar datos usuario
-    if (hide && contactoCheckbox.checked) {
-      const userData = getUserContactData();
-      document.getElementById("id_empresa_contacto_nombre").value = userData.nombre;
-      document.getElementById("id_empresa_contacto_apellido").value = userData.apellido;
-      document.getElementById("id_empresa_contacto_email").value = userData.email;
-      document.getElementById("id_empresa_contacto_telefono").value = userData.telefono;
-    }
-  }
+  // --- Helpers generales y funciones previas ---
+  // ...existing code...
 
-  if (contactoCheckbox) {
-    contactoCheckbox.addEventListener("change", function () {
-      setEmpresaContactoVisible(this.checked);
-    });
-    // Estado inicial: campos visibles, solo se ocultan si el checkbox está marcado
-    setEmpresaContactoVisible(contactoCheckbox.checked);
-  }
-
-  // Si el usuario cambia sus datos, actualiza los campos de contacto si el checkbox está marcado
-  ["id_nombre", "id_apellido", "id_email", "id_telefono"].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener("input", function () {
-        if (contactoCheckbox && contactoCheckbox.checked) {
-          setEmpresaContactoVisible(true);
-        }
+  // --- Inicialización principal ---
+  document.addEventListener("DOMContentLoaded", () => {
+    // ...existing code...
+    // Poblar macrosector visible desde macrosector_dict
+    const uiMacrosector = document.getElementById("ui_macrosector");
+    function populateMacrosectorSelect() {
+      if (!uiMacrosector || !window.MACROSECTOR_DICT) return;
+      resetSelect(uiMacrosector, "Selecciona un macrosector", { disabled: false });
+      Object.entries(window.MACROSECTOR_DICT).forEach(([key, obj]) => {
+        const opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = obj.label;
+        uiMacrosector.appendChild(opt);
       });
     }
+
+    // --- Cargar JSON y poblar macrosector ---
+    async function initAll() {
+      // Cargar estructura económica
+      const econUrl = window.ESTRUCTURA_ECONOMICA_JSON;
+      const econData = await safeFetchJson(econUrl, "estructura_economica");
+      if (econData && econData.macrosector_dict) {
+        window.MACROSECTOR_DICT = econData.macrosector_dict;
+        populateMacrosectorSelect();
+      }
+      // ...puedes agregar aquí otras inicializaciones si es necesario...
+    }
+
+    (async function() { await initAll(); })();
+
+    // ...existing code...
   });
-  // --- Mostrar campo texto si rol principal es 'otro' ---
-  const rolPrincipalSelect2 = document.getElementById("id_rol");
-  const rolOtroBlock = document.getElementById("rol_otro_block");
-  if (rolPrincipalSelect2 && rolOtroBlock) {
-    function updateRolOtroVisibility() {
-      rolOtroBlock.style.display = rolPrincipalSelect2.value === "otro" ? "" : "none";
-    }
-    rolPrincipalSelect2.addEventListener("change", updateRolOtroVisibility);
-    updateRolOtroVisibility();
-  }
-  // -----------------------------
-  // Helpers generales
-  // -----------------------------
-  function resetSelect(selectEl, placeholder, { disabled = true } = {}) {
-    if (!selectEl) return;
-    selectEl.innerHTML = "";
-    const opt = document.createElement("option");
-    opt.value = "";
-    opt.textContent = placeholder;
-    opt.disabled = true;
-    opt.selected = true;
-    selectEl.appendChild(opt);
-    selectEl.disabled = disabled;
-    selectEl.style.display = "";
-  }
-
-  function enableSelect(selectEl) {
-    if (selectEl) selectEl.disabled = false;
-  }
-
-  function hideSelect(selectEl) {
-    if (selectEl) selectEl.style.display = "none";
-  }
-
-  function showSelect(selectEl) {
-    if (selectEl) selectEl.style.display = "";
-  }
-
-  async function safeFetchJson(url, label) {
-    if (!url) {
-      console.error(`[${label}] URL no definida`);
-      return null;
-    }
-    try {
-      const r = await fetch(url, { cache: "no-store" });
-      if (!r.ok) throw new Error(`HTTP ${r.status} (${url})`);
-      return await r.json();
-    } catch (e) {
-      console.error(`[${label}] Error cargando JSON:`, e);
-      return null;
-    }
-  }
-
-  // -----------------------------
-  // 1) Card empresa: show/hide + required/disabled
-  // -----------------------------
-  const tipoUsuario = document.getElementById("tipo_usuario");
-  const empresaCard = document.getElementById("empresaCard");
-
-  const empresaFields = empresaCard
-    ? Array.from(empresaCard.querySelectorAll("input, select, textarea"))
-    : [];
-
-  function setEmpresaEnabled(enabled) {
-    if (!empresaCard) return;
-
-    empresaCard.style.display = enabled ? "" : "none";
-
-    empresaFields.forEach((el) => {
-      el.disabled = !enabled;
-
-      // Campos empresa que deben ser obligatorios cuando es jurídica
-      if (
-        el.id === "id_empresa" ||
-        el.id === "id_rol" ||
-        el.id === "id_macrosector" ||
-        el.id === "id_sectorial" ||
-        el.id === "id_actividad_economica" ||
-        el.id === "id_region_empresa" ||
-        el.id === "id_provincia_empresa" ||
-        el.id === "id_comuna_empresa" ||
-        el.id === "id_calle_numero_empresa"
-      ) {
-        el.required = enabled;
-      }
-
-      // si se deshabilita, limpiar valores
-      if (!enabled) {
-        if (el.type === "checkbox" || el.type === "radio") el.checked = false;
-        else el.value = "";
-      }
-    });
-  }
-
-  if (tipoUsuario && empresaCard) {
-    tipoUsuario.addEventListener("change", function () {
-      setEmpresaEnabled(this.value === "juridica");
-    });
-
-    // estado inicial
-    setEmpresaEnabled(tipoUsuario.value === "juridica");
-  }
-
-  // -----------------------------
-  // 2) Roles secundarios (solo si rol principal === "mixto")
-  // -----------------------------
-  const rolPrincipalSelect = document.getElementById("id_rol");
-  const rolesSecundariosBlock = document.getElementById("rolesSecundariosBlock");
-
-
-  function updateRolesSecundariosVisibility() {
-    if (!rolPrincipalSelect || !rolesSecundariosBlock) return;
-
-    const show = rolPrincipalSelect.value === "mixto";
-    rolesSecundariosBlock.style.display = show ? "" : "none";
-
-    // Ocultar 'mixto' y 'otro' en los checkboxes secundarios si el principal es mixto
-    rolesSecundariosBlock
-      .querySelectorAll('input[type="checkbox"]')
-      .forEach((cb) => {
-        if (show && (cb.value === "mixto" || cb.value === "otro")) {
-          cb.parentElement.style.display = "none";
-          cb.checked = false;
-        } else {
-          cb.parentElement.style.display = "";
-        }
-        if (!show) cb.checked = false;
-      });
-  }
-
-  if (rolPrincipalSelect && rolesSecundariosBlock) {
-    rolPrincipalSelect.addEventListener("change", updateRolesSecundariosVisibility);
-    updateRolesSecundariosVisibility();
-  }
-
-  // -----------------------------
-  // 3) Territorio: usuario y empresa
-  // -----------------------------
-  const territorioPairs = [
-    { region: "id_region", provincia: "id_provincia", comuna: "id_comuna" },
-    { region: "id_region_empresa", provincia: "id_provincia_empresa", comuna: "id_comuna_empresa" },
-  ];
-
-  function setupTerritorialSelects(regionId, provinciaId, comunaId, data) {
-    const regionSelect = document.getElementById(regionId);
-    const provinciaSelect = document.getElementById(provinciaId);
-    const comunaSelect = document.getElementById(comunaId);
-
-    if (!regionSelect || !provinciaSelect || !comunaSelect) return;
-
-    resetSelect(regionSelect, "Seleccione una región", { disabled: false });
-    resetSelect(provinciaSelect, "Seleccione una provincia");
-    resetSelect(comunaSelect, "Seleccione una comuna");
-
-    const regiones = (data && Array.isArray(data.regiones)) ? data.regiones : [];
-
-    // Tu JSON territorial real: { regiones:[{ codigo, nombre, provincias:[{ codigo, nombre, comunas:[{codigo,nombre}]}]}] }
     regiones.forEach((r) => {
       const opt = document.createElement("option");
       // guardamos nombre (simple para backend)
@@ -279,11 +113,14 @@ document.addEventListener("DOMContentLoaded", () => {
         comunaSelect.appendChild(opt);
       });
     });
-  }
+  });
 
   // -----------------------------
   // 4) Económico: macrosector -> sectorial/subsectorial -> actividad + código
   // -----------------------------
+  // Declaración única de selects económicos
+  // (Evita duplicidad y errores de sintaxis)
+  
   const macrosectorSelect = document.getElementById("id_macrosector");
   const sectorialSelect = document.getElementById("id_sectorial");
   const actividadesContainer = document.getElementById("actividades_checkboxes_container");
@@ -665,4 +502,4 @@ document.addEventListener("DOMContentLoaded", () => {
     // Pre-poblar checkboxes si hay datos existentes (para edición)
     preloadExistingActividades();
   })();
-});
+
