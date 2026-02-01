@@ -43,7 +43,13 @@ def lista_establecimientos(request):
 @login_required
 def detalle_establecimiento(request, establecimiento_id):
     establecimiento = get_object_or_404(Establecimiento, id=establecimiento_id, empresa__user=request.user)
-    return render(request, 'establecimientos/perfil_establecimiento.html', {'establecimiento': establecimiento})
+    ofertas_residuo = establecimiento.ofertas_residuo.all()
+    demandas_residuo = establecimiento.demandas_residuo.all()
+    return render(request, 'establecimientos/perfil_establecimiento.html', {
+        'establecimiento': establecimiento,
+        'ofertas_residuo': ofertas_residuo,
+        'demandas_residuo': demandas_residuo
+    })
 
 
 

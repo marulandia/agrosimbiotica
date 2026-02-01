@@ -1,2042 +1,1642 @@
 {
-  "macrosectors": [
-    {
-      "value": "agricultura_servicios_agricolas_caza_silvicultura_pesca",
-      "label": "AGRICULTURA, SERVICIOS AGRÍCOLAS, CAZA, SILVICULTURA Y PESCA",
-      "sectoriales": [
-        {
-          "value": "produccion_agropecuaria",
-          "label": "Producción agropecuaria",
-          "actividades": [
-            {
-              "code": "11111",
-              "name": "Cereales, oleaginosas, forrajeras"
-            },
-            {
-              "code": "11112",
-              "name": "Arroz"
-            },
-            {
-              "code": "11113",
-              "name": "Tabaco"
-            },
-            {
-              "code": "11114",
-              "name": "Hortalizas y legumbres"
-            },
-            {
-              "code": "11115",
-              "name": "Papas"
-            },
-            {
-              "code": "11119",
-              "name": "Otros productos agrícolas no clasificados en otra parte"
-            },
-            {
-              "code": "11121",
-              "name": "Cría de ganado bovino"
-            },
-            {
-              "code": "11122",
-              "name": "Cría de animales finos"
-            },
-            {
-              "code": "11123",
-              "name": "Producción de leche"
-            },
-            {
-              "code": "11124",
-              "name": "Cría de ganado ovino y su explotación lanera"
-            },
-            {
-              "code": "11125",
-              "name": "Cría de ganado porcino"
-            },
-            {
-              "code": "11126",
-              "name": "Cría de animales destinados a la producción de piel"
-            },
-            {
-              "code": "11127",
-              "name": "Cría de aves, para producción de carnes y huevos"
-            },
-            {
-              "code": "11128",
-              "name": "Apicultura"
-            },
-            {
-              "code": "11129",
-              "name": "Cría y explotación de animales no clasificados en otra parte"
-            },
-            {
-              "code": "11131",
-              "name": "Vid"
-            },
-            {
-              "code": "11132",
-              "name": "Frutales"
-            },
-            {
-              "code": "11139",
-              "name": "Olivos, nogales y frutos no clasificados en otra parte"
-            },
-            {
-              "code": "11151",
-              "name": "Sericultura"
-            },
-            {
-              "code": "11171",
-              "name": "Flores, plantas de interior y viveros"
-            },
-            {
-              "code": "11191",
-              "name": "Otros cultivos no clasificados en otra parte"
-            },
-            {
-              "code": "11192",
-              "name": "Elaboración de productos agropecuarios en explotación agrícola y plantaciones cuando no pueden separarse la producción y la elaboración"
-            }
-          ]
-        },
-        {
-          "value": "servicios_agricolas",
-          "label": "Servicios agrícolas",
-          "actividades": [
-            {
-              "code": "11201",
-              "name": "Recolección, empacado, trilla, descascaramiento y desgrane"
-            },
-            {
-              "code": "11202",
-              "name": "Roturación y siembra"
-            },
-            {
-              "code": "11203",
-              "name": "Destrucción de plagas; fumigación"
-            },
-            {
-              "code": "11205",
-              "name": "Otros servicios agrícolas"
-            }
-          ]
-        },
-        {
-          "value": "caza",
-          "label": "Caza",
-          "actividades": [
-            {
-              "code": "11301",
-              "name": "Caza ordinaria y mediante trampas"
-            },
-            {
-              "code": "11302",
-              "name": "Repoblación de animales"
-            }
-          ]
-        },
-        {
-          "value": "silvicultura",
-          "label": "Silvicultura",
-          "actividades": [
-            {
-              "code": "12101",
-              "name": "Explotación de bosques"
-            },
-            {
-              "code": "12102",
-              "name": "Servicios forestales"
-            },
-            {
-              "code": "12103",
-              "name": "Forestación"
-            },
-            {
-              "code": "12109",
-              "name": "Otras actividades afines (incluye recolección de productos silvestres)"
-            },
-            {
-              "code": "12201",
-              "name": "Corta de madera, desbaste, productos forestales cortados, leña, carbón vegetal (incluye contratistas de extracción de madera)"
-            }
-          ]
-        },
-        {
-          "value": "pesca_acuicultura",
-          "label": "Pesca y acuicultura",
-          "actividades": [
-            {
-              "code": "13011",
-              "name": "Pesca de altura, litoral costera y en estuarios"
-            },
-            {
-              "code": "13021",
-              "name": "Caza de ballena, foca, lobo marino y otros"
-            },
-            {
-              "code": "13031",
-              "name": "Ostricultura"
-            },
-            {
-              "code": "13041",
-              "name": "Reproducción de peces y mariscos"
-            },
-            {
-              "code": "13051",
-              "name": "Explotación de frutos acuáticos, algas, etc."
-            },
-            {
-              "code": "13061",
-              "name": "Servicios de prospección pesquera"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "value": "minas_petroleo_canteras",
-      "label": "MINAS, PETRÓLEO Y CANTERAS",
-      "sectoriales": [
-        {
-          "value": "carbon",
-          "label": "Carbón",
-          "actividades": [
-            {
-              "code": "21001",
-              "name": "Explotación de minas de carbón"
-            }
-          ]
-        },
-        {
-          "value": "petroleo_gas",
-          "label": "Petróleo y gas",
-          "actividades": [
-            {
-              "code": "22001",
-              "name": "Producción de petróleo crudo y gas natural"
-            }
-          ]
-        },
-        {
-          "value": "mineria_metalica",
-          "label": "Minería metálica",
-          "actividades": [
-            {
-              "code": "23011",
-              "name": "Extracción de mineral de hierro"
-            },
-            {
-              "code": "23031",
-              "name": "Gran minería del cobre"
-            },
-            {
-              "code": "23032",
-              "name": "Mediana minería del cobre"
-            },
-            {
-              "code": "23033",
-              "name": "Pequeña minería del cobre"
-            },
-            {
-              "code": "23041",
-              "name": "Otros minerales metálicos: molibdeno, plomo, zinc, mercurio, plata, manganeso, etc."
-            }
-          ]
-        },
-        {
-          "value": "mineria_no_metalica_canteras",
-          "label": "Minería no metálica y canteras",
-          "actividades": [
-            {
-              "code": "29011",
-              "name": "Extracción de piedra, arcilla y arena"
-            },
-            {
-              "code": "29014",
-              "name": "Extracción de piedra caliza y yeso"
-            },
-            {
-              "code": "29021",
-              "name": "Extracción de minerales para la fabricación de abonos y productos químicos"
-            },
-            {
-              "code": "29022",
-              "name": "Salitre natural"
-            },
-            {
-              "code": "29031",
-              "name": "Explotación de minas de sal, incluida la molienda y refinación en salinas"
-            },
-            {
-              "code": "29090",
-              "name": "Extracción de minerales no clasificados en otra parte"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "value": "industria_manufacturera",
-      "label": "INDUSTRIA MANUFACTURERA",
-      "sectoriales": [
-        {
-          "value": "productos_alimenticios",
-          "label": "Productos alimenticios",
-          "actividades": [
-            {
-              "code": "31111",
-              "name": "Matanza de ganado"
-            },
-            {
-              "code": "31112",
-              "name": "Frigoríficos relacionados con la conservación de carnes"
-            },
-            {
-              "code": "31113",
-              "name": "Matanza de aves"
-            },
-            {
-              "code": "31115",
-              "name": "Preparación de fiambres, embutidos y conservas de carnes"
-            },
-            {
-              "code": "31121",
-              "name": "Fabricación de mantequilla, queso, quesillos, crema y yogurt"
-            },
-            {
-              "code": "31122",
-              "name": "Fabricación de leche condensada, en polvo y elaborada"
-            },
-            {
-              "code": "31123",
-              "name": "Fabricación de helados, sorbetes y otros postres"
-            },
-            {
-              "code": "31131",
-              "name": "Elaboración y envasado de frutas y legumbres (incluye jugos)"
-            },
-            {
-              "code": "31132",
-              "name": "Elaboración de pasas, frutas y legumbres secas"
-            },
-            {
-              "code": "31133",
-              "name": "Dulces, mermeladas y jaleas"
-            },
-            {
-              "code": "31134",
-              "name": "Conservas, caldos concentrados y otros alimentos deshidratados"
-            },
-            {
-              "code": "31141",
-              "name": "Elaboración de pescado, crustáceos y otros productos marinos"
-            },
-            {
-              "code": "31151",
-              "name": "Elaboración de aceites y grasas vegetales y subproductos"
-            },
-            {
-              "code": "31152",
-              "name": "Elaboración de aceites y grasas animales no comestibles"
-            },
-            {
-              "code": "31153",
-              "name": "Extracción de aceites de pescado y de otros animales marinos"
-            },
-            {
-              "code": "31154",
-              "name": "Producción de harina de pescado"
-            },
-            {
-              "code": "31161",
-              "name": "Molinos harineros y otros"
-            },
-            {
-              "code": "31163",
-              "name": "Elaboración de alimentos de cereales"
-            },
-            {
-              "code": "31164",
-              "name": "Elaboración de semillas secas de leguminosas"
-            },
-            {
-              "code": "31171",
-              "name": "Fabricación de pan y productos de panadería"
-            },
-            {
-              "code": "31172",
-              "name": "Fabricación de galletas"
-            },
-            {
-              "code": "31173",
-              "name": "Pastelería"
-            },
-            {
-              "code": "31174",
-              "name": "Elaboración de fideos, tallarines y otras pastas"
-            },
-            {
-              "code": "31181",
-              "name": "Fabricación y refinación de azúcar"
-            },
-            {
-              "code": "31191",
-              "name": "Fabricación de cacao y chocolate en polvo"
-            },
-            {
-              "code": "31192",
-              "name": "Fabricación de confites y frutas confitadas"
-            },
-            {
-              "code": "31211",
-              "name": "Condimentos, mostazas y vinagres"
-            },
-            {
-              "code": "31212",
-              "name": "Almidón y derivados"
-            },
-            {
-              "code": "31213",
-              "name": "Fabricación de hielo natural"
-            },
-            {
-              "code": "31214",
-              "name": "Levaduras"
-            },
-            {
-              "code": "31215",
-              "name": "Elaboración de té"
-            },
-            {
-              "code": "31216",
-              "name": "Tostado y molienda de café"
-            },
-            {
-              "code": "31219",
-              "name": "Industrias alimenticias n.c.p."
-            },
-            {
-              "code": "31221",
-              "name": "Elaboración de alimentos preparados para animales"
-            }
-          ]
-        },
-        {
-          "value": "industrias_bebidas",
-          "label": "Industrias de bebidas",
-          "actividades": [
-            {
-              "code": "31311",
-              "name": "Destilación de alcohol etílico"
-            },
-            {
-              "code": "31312",
-              "name": "Destilación y rectificación de bebidas alcohólicas"
-            },
-            {
-              "code": "31321",
-              "name": "Fabricación de vinos"
-            },
-            {
-              "code": "31322",
-              "name": "Elaboración de sidra y otras bebidas fermentadas"
-            },
-            {
-              "code": "31331",
-              "name": "Elaboración de malta, cerveza y bebidas malteadas"
-            },
-            {
-              "code": "31341",
-              "name": "Elaboración de bebidas no alcohólicas y aguas minerales"
-            }
-          ]
-        },
-        {
-          "value": "industrias_tabaco",
-          "label": "Industrias del tabaco",
-          "actividades": [
-            {
-              "code": "31401",
-              "name": "Fabricación de cigarrillos y cigarros"
-            },
-            {
-              "code": "31402",
-              "name": "Fabricación de otros productos del tabaco"
-            }
-          ]
-        },
-        {
-          "value": "industria_textil",
-          "label": "Industria textil",
-          "actividades": [
-            {
-              "code": "32111",
-              "name": "Hilanderías"
-            },
-            {
-              "code": "32112",
-              "name": "Tejidos"
-            },
-            {
-              "code": "32113",
-              "name": "Tintorerías industriales y acabado de textiles"
-            },
-            {
-              "code": "32114",
-              "name": "Estampados"
-            },
-            {
-              "code": "32117",
-              "name": "Otros productos textiles n.c.p."
-            },
-            {
-              "code": "32121",
-              "name": "Confección de frazadas, mantas y cortinas"
-            },
-            {
-              "code": "32122",
-              "name": "Confección de sábanas, fundas, mantelería"
-            },
-            {
-              "code": "32124",
-              "name": "Confección de artículos de lona y bolsas"
-            },
-            {
-              "code": "32126",
-              "name": "Talleres de pespuntes, plisados y encarrujados"
-            },
-            {
-              "code": "32131",
-              "name": "Fabricación de medias y calcetines"
-            },
-            {
-              "code": "32132",
-              "name": "Fabricación y acabado de tejidos de punto"
-            },
-            {
-              "code": "32141",
-              "name": "Fabricación de tapices y alfombras"
-            },
-            {
-              "code": "32151",
-              "name": "Fabricación de sogas, cables, cordeles y redes"
-            },
-            {
-              "code": "32191",
-              "name": "Fabricación de textiles n.c.p. (excepto prendas de vestir)"
-            }
-          ]
-        },
-        {
-          "value": "confeccion_prendas_vestir",
-          "label": "Confección de prendas de vestir",
-          "actividades": [
-            {
-              "code": "32201",
-              "name": "Confección de prendas de vestir"
-            },
-            {
-              "code": "32202",
-              "name": "Confección de sombreros, guantes y accesorios"
-            },
-            {
-              "code": "32204",
-              "name": "Confección de prendas de vestir de cuero"
-            },
-            {
-              "code": "32205",
-              "name": "Confección de prendas de vestir de piel"
-            },
-            {
-              "code": "32206",
-              "name": "Confección de impermeables, casacas y parkas"
-            },
-            {
-              "code": "32207",
-              "name": "Confección de uniformes y accesorios"
-            }
-          ]
-        },
-        {
-          "value": "cuero_calzado",
-          "label": "Industria del cuero y calzado",
-          "actividades": [
-            {
-              "code": "32311",
-              "name": "Curtiduría y acabado"
-            },
-            {
-              "code": "32321",
-              "name": "Preparación y teñido de pieles"
-            },
-            {
-              "code": "32322",
-              "name": "Artículos de piel n.c.p."
-            },
-            {
-              "code": "32331",
-              "name": "Fabricación de maletas, carteras y billeteras"
-            },
-            {
-              "code": "32332",
-              "name": "Fabricación de sillas de montar y arneses"
-            },
-            {
-              "code": "32333",
-              "name": "Otros artículos análogos"
-            },
-            {
-              "code": "32401",
-              "name": "Fabricación de calzado y botas de cuero"
-            },
-            {
-              "code": "32402",
-              "name": "Fabricación de calzado de tela y otros materiales"
-            }
-          ]
-        },
-        {
-          "value": "madera_corcho",
-          "label": "Industria de la madera y corcho",
-          "actividades": [
-            {
-              "code": "33111",
-              "name": "Aserraderos y talleres para preparar madera"
-            },
-            {
-              "code": "33112",
-              "name": "Maderas terciadas, prensadas y aglomeradas"
-            },
-            {
-              "code": "33113",
-              "name": "Fabricación de puertas y ventanas"
-            },
-            {
-              "code": "33114",
-              "name": "Carpintería de obra"
-            },
-            {
-              "code": "33115",
-              "name": "Casas prefabricadas de madera"
-            },
-            {
-              "code": "33121",
-              "name": "Envases de madera y caña"
-            },
-            {
-              "code": "33193",
-              "name": "Productos de madera y corcho n.c.p."
-            },
-            {
-              "code": "33201",
-              "name": "Fabricación de muebles y accesorios"
-            },
-            {
-              "code": "33204",
-              "name": "Fabricación de persianas"
-            }
-          ]
-        },
-        {
-          "value": "papel_imprenta_editoriales",
-          "label": "Papel, imprenta y editoriales",
-          "actividades": [
-            {
-              "code": "34111",
-              "name": "Fabricación de pulpa de madera"
-            },
-            {
-              "code": "34112",
-              "name": "Fabricación de papel y cartón"
-            },
-            {
-              "code": "34121",
-              "name": "Fabricación de envases de papel y cartón"
-            },
-            {
-              "code": "34191",
-              "name": "Artículos de pulpa, papel y cartón n.c.p."
-            },
-            {
-              "code": "34201",
-              "name": "Imprenta y encuadernación"
-            },
-            {
-              "code": "34202",
-              "name": "Fotograbado y litografía"
-            },
-            {
-              "code": "34203",
-              "name": "Tarjetas, sobres, etiquetas, calendarios"
-            },
-            {
-              "code": "34204",
-              "name": "Editoriales"
-            },
-            {
-              "code": "34205",
-              "name": "Servicios relacionados con imprentas"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "value": "suministro_electricidad_gas_agua",
-      "label": "SUMINISTRO DE ELECTRICIDAD, GAS Y AGUA",
-      "sectoriales": [
-        {
-          "value": "electricidad",
-          "label": "Electricidad",
-          "actividades": [
-            {
-              "code": "41011",
-              "name": "Generación, transmisión y distribución de electricidad"
-            }
-          ]
-        },
-        {
-          "value": "gas",
-          "label": "Gas",
-          "actividades": [
-            {
-              "code": "41021",
-              "name": "Producción y distribución de gas"
-            }
-          ]
-        },
-        {
-          "value": "vapor_agua_caliente",
-          "label": "Vapor y agua caliente",
-          "actividades": [
-            {
-              "code": "41031",
-              "name": "Producción y distribución de vapor y agua caliente"
-            }
-          ]
-        },
-        {
-          "value": "agua",
-          "label": "Agua",
-          "actividades": [
-            {
-              "code": "42001",
-              "name": "Captación, purificación y distribución de agua"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "value": "construccion",
-      "label": "CONSTRUCCIÓN",
-      "sectoriales": [
-        {
-          "value": "construccion",
-          "label": "Construcción",
-          "actividades": [
-            {
-              "code": "50011",
-              "name": "Construcción y reparación de edificios"
-            },
-            {
-              "code": "50012",
-              "name": "Demolición de edificios"
-            },
-            {
-              "code": "50013",
-              "name": "Construcción de viviendas"
-            },
-            {
-              "code": "50021",
-              "name": "Construcción de caminos, puentes, aeropuertos y obras públicas en general"
-            },
-            {
-              "code": "50022",
-              "name": "Construcción y pavimentación de aceras y calzadas"
-            },
-            {
-              "code": "50023",
-              "name": "Obras de vías férreas"
-            },
-            {
-              "code": "50024",
-              "name": "Instalaciones hidráulicas, embalses y canales"
-            },
-            {
-              "code": "50025",
-              "name": "Construcción de obras sanitarias y alcantarillado"
-            },
-            {
-              "code": "50026",
-              "name": "Construcción de campos de deportes"
-            },
-            {
-              "code": "50027",
-              "name": "Construcción de refinerías, plantas industriales y mineras"
-            },
-            {
-              "code": "50028",
-              "name": "Construcción de obras marítimas"
-            },
-            {
-              "code": "50029",
-              "name": "Instalaciones de sistemas de comunicación, plantas eléctricas e hidroeléctricas y otras obras n.c.p."
-            },
-            {
-              "code": "50031",
-              "name": "Obras de conservación, mantención, limpieza y pintura de edificios"
-            },
-            {
-              "code": "50032",
-              "name": "Instalación de equipos eléctricos en edificios"
-            },
-            {
-              "code": "50033",
-              "name": "Instalación de agua, desagüe y artículos sanitarios"
-            },
-            {
-              "code": "50034",
-              "name": "Construcción e instalación de sistemas de aire acondicionado y calefacción"
-            },
-            {
-              "code": "50035",
-              "name": "Construcción y/o instalación de impermeabilización"
-            },
-            {
-              "code": "50036",
-              "name": "Construcción y/o instalación de obras no clasificadas en otra parte"
-            },
-            {
-              "code": "50037",
-              "name": "Contratistas y subcontratistas"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "value": "comercio",
-      "label": "COMERCIO",
-      "subsectoriales": [
-        {
-          "value": "comercio_por_mayor",
-          "label": "Comercio por mayor",
-          "sectoriales": [
-            {
-              "value": "productos_agricolas_caza_pesca_forestales",
-              "label": "Productos agrícolas, de la caza, de la pesca y forestales",
-              "actividades": [
-                {
-                  "code": "61111",
-                  "name": "Corretaje agrícola, frutícola y lechero"
-                },
-                {
-                  "code": "61115",
-                  "name": "Corredor de vinos"
-                },
-                {
-                  "code": "61117",
-                  "name": "Mayoristas de aves y huevos"
-                },
-                {
-                  "code": "61122",
-                  "name": "Mayoristas de lanas"
-                },
-                {
-                  "code": "61124",
-                  "name": "Mayoristas de cecinas"
-                },
-                {
-                  "code": "61125",
-                  "name": "Mayoristas de pescados"
-                },
-                {
-                  "code": "61126",
-                  "name": "Mayoristas de mariscos"
-                },
-                {
-                  "code": "61127",
-                  "name": "Corretaje de ganado (ferias de ganado)"
-                },
-                {
-                  "code": "61129",
-                  "name": "Otros no clasificados"
-                }
-              ]
-            },
-            {
-              "value": "mineria",
-              "label": "Minería",
-              "actividades": [
-                {
-                  "code": "61211",
-                  "name": "Mayorista de minerales"
-                }
-              ]
-            },
-            {
-              "value": "productos_alimenticios",
-              "label": "Productos alimenticios",
-              "actividades": [
-                {
-                  "code": "61311",
-                  "name": "Productos alimenticios"
-                }
-              ]
-            },
-            {
-              "value": "bebidas_y_tabacos",
-              "label": "Bebidas y tabacos",
-              "actividades": [
-                {
-                  "code": "61321",
-                  "name": "Distribuidores de bebidas no alcohólicas, aguas minerales y cervezas"
-                },
-                {
-                  "code": "61323",
-                  "name": "Embotelladores mayoristas de alcoholes y licores"
-                },
-                {
-                  "code": "61333",
-                  "name": "Mayoristas en tabacos y cigarrillos"
-                }
-              ]
-            },
-            {
-              "value": "textiles_prendas_vestir_cueros",
-              "label": "Textiles, prendas de vestir y cueros",
-              "actividades": [
-                {
-                  "code": "61341",
-                  "name": "Mayoristas textiles"
-                },
-                {
-                  "code": "61343",
-                  "name": "Mayoristas de prendas de vestir"
-                },
-                {
-                  "code": "61344",
-                  "name": "Mayoristas de pieles y cueros"
-                },
-                {
-                  "code": "61345",
-                  "name": "Mayoristas de talabartería"
-                },
-                {
-                  "code": "61346",
-                  "name": "Mayoristas en calzados"
-                },
-                {
-                  "code": "61349",
-                  "name": "Otros mayoristas no clasificados"
-                }
-              ]
-            },
-            {
-              "value": "madera_papel_derivados",
-              "label": "Madera, papel y derivados",
-              "actividades": [
-                {
-                  "code": "61381",
-                  "name": "Mayoristas de maderas"
-                },
-                {
-                  "code": "61384",
-                  "name": "Distribuidores mayoristas de papel"
-                },
-                {
-                  "code": "61386",
-                  "name": "Distribuidora, importadora y exportadora de libros y revistas"
-                }
-              ]
-            },
-            {
-              "value": "quimicos_industriales_plasticos",
-              "label": "Sustancias químicas industriales y plásticos",
-              "actividades": [
-                {
-                  "code": "61412",
-                  "name": "Representantes y distribuidores de productos químicos"
-                },
-                {
-                  "code": "61414",
-                  "name": "Distribuidora de plásticos y mayoristas en envases y bolsas plásticas"
-                },
-                {
-                  "code": "61417",
-                  "name": "Mayoristas de cañerías y artículos de plástico y caucho"
-                }
-              ]
-            },
-            {
-              "value": "porcelana_loza_vidrio_materiales_construccion",
-              "label": "Porcelana, loza, vidrio y materiales de construcción",
-              "actividades": [
-                {
-                  "code": "61511",
-                  "name": "Mayoristas en porcelana y loza"
-                },
-                {
-                  "code": "61512",
-                  "name": "Abastecedora de vidrios, espejos y cristales"
-                },
-                {
-                  "code": "61514",
-                  "name": "Distribuidora de materiales de construcción"
-                }
-              ]
-            },
-            {
-              "value": "productos_metalicos",
-              "label": "Productos metálicos",
-              "actividades": [
-                {
-                  "code": "61521",
-                  "name": "Compra y venta al por mayor de metales"
-                },
-                {
-                  "code": "61522",
-                  "name": "Distribuidora de productos metálicos"
-                },
-                {
-                  "code": "61523",
-                  "name": "Mayoristas de muebles y accesorios metálicos"
-                },
-                {
-                  "code": "61524",
-                  "name": "Mayoristas de artículos de ferretería, herramientas y armerías"
-                }
-              ]
-            },
-            {
-              "value": "motores_maquinas_equipos",
-              "label": "Motores, máquinas y equipos",
-              "actividades": [
-                {
-                  "code": "61531",
-                  "name": "Mayorista de motores, máquinas y equipos y sus repuestos"
-                }
-              ]
-            },
-            {
-              "value": "material_transporte",
-              "label": "Material de transporte",
-              "actividades": [
-                {
-                  "code": "61561",
-                  "name": "Importadora y distribuidora de automóviles, camiones, motocicletas, repuestos y accesorios"
-                },
-                {
-                  "code": "61563",
-                  "name": "Otros no clasificados"
-                }
-              ]
-            },
-            {
-              "value": "comercio_mayor_no_clasificado",
-              "label": "Comercio por mayor no clasificado",
-              "actividades": [
-                {
-                  "code": "61911",
-                  "name": "Comercio por mayor no clasificado en otra parte"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "value": "comercio_por_menor",
-          "label": "Comercio por menor",
-          "sectoriales": [
-            {
-              "value": "casas_de_remate",
-              "label": "Casas de remate",
-              "actividades": [
-                {
-                  "code": "62001",
-                  "name": "Casas de remate, martilleros"
-                }
-              ]
-            },
-            {
-              "value": "productos_alimenticios",
-              "label": "Productos alimenticios",
-              "actividades": [
-                {
-                  "code": "62101",
-                  "name": "Almacenes de comestibles"
-                },
-                {
-                  "code": "62102",
-                  "name": "Venta de galletas"
-                },
-                {
-                  "code": "62103",
-                  "name": "Supermercados"
-                },
-                {
-                  "code": "62104",
-                  "name": "Venta de café y té"
-                },
-                {
-                  "code": "62111",
-                  "name": "Botillerías"
-                },
-                {
-                  "code": "62121",
-                  "name": "Carnicerías"
-                },
-                {
-                  "code": "62122",
-                  "name": "Aves y huevos"
-                },
-                {
-                  "code": "62131",
-                  "name": "Rotiserías y fiambrerías"
-                },
-                {
-                  "code": "62141",
-                  "name": "Pescaderías y mariscos"
-                },
-                {
-                  "code": "62151",
-                  "name": "Venta de leche y productos lácteos"
-                },
-                {
-                  "code": "62161",
-                  "name": "Verdulerías"
-                },
-                {
-                  "code": "62162",
-                  "name": "Fruterías"
-                },
-                {
-                  "code": "62171",
-                  "name": "Puestos de pan"
-                },
-                {
-                  "code": "62181",
-                  "name": "Confiterías"
-                },
-                {
-                  "code": "62182",
-                  "name": "Helados y hielo"
-                },
-                {
-                  "code": "62191",
-                  "name": "Alimentos para animales"
-                },
-                {
-                  "code": "62199",
-                  "name": "Otros no clasificados"
-                }
-              ]
-            },
-            {
-              "value": "cigarrerias_loteria",
-              "label": "Cigarrerías y agencias de lotería",
-              "actividades": [
-                {
-                  "code": "62311",
-                  "name": "Cigarrerías, tabacos y útiles para fumar"
-                },
-                {
-                  "code": "62312",
-                  "name": "Agencias de lotería y similares"
-                }
-              ]
-            },
-            {
-              "value": "textiles_prendas_vestir_cueros",
-              "label": "Textiles, prendas de vestir y cueros",
-              "actividades": [
-                {
-                  "code": "62410",
-                  "name": "Grandes tiendas"
-                },
-                {
-                  "code": "62411",
-                  "name": "Calzado"
-                },
-                {
-                  "code": "62412",
-                  "name": "Prendas de vestir"
-                },
-                {
-                  "code": "62413",
-                  "name": "Tiendas de géneros, telas y sedas"
-                },
-                {
-                  "code": "62414",
-                  "name": "Venta de lana"
-                },
-                {
-                  "code": "62415",
-                  "name": "Carteras"
-                },
-                {
-                  "code": "62416",
-                  "name": "Sombreros, guantes, pañuelos y corbatas"
-                },
-                {
-                  "code": "62417",
-                  "name": "Ropa interior, pijamas, medias y calcetines"
-                },
-                {
-                  "code": "62421",
-                  "name": "Maleterías y talabarterías"
-                },
-                {
-                  "code": "62431",
-                  "name": "Colchones"
-                },
-                {
-                  "code": "62432",
-                  "name": "Tapicerías, alfombras y cortinas"
-                },
-                {
-                  "code": "62433",
-                  "name": "Sábanas, cubrecamas, manteles y toallas"
-                },
-                {
-                  "code": "62459",
-                  "name": "Otros no clasificados"
-                }
-              ]
-            },
-            {
-              "value": "comercio_minorista_diverso",
-              "label": "Comercio minorista diverso",
-              "actividades": [
-                {
-                  "code": "62511",
-                  "name": "Artículos de aseo y detergentes"
-                },
-                {
-                  "code": "62512",
-                  "name": "Artículos del hogar"
-                },
-                {
-                  "code": "62513",
-                  "name": "Aparatos eléctricos de iluminación"
-                },
-                {
-                  "code": "62514",
-                  "name": "Armerías y artículos de caza y pesca"
-                },
-                {
-                  "code": "62518",
-                  "name": "Artículos ortopédicos"
-                },
-                {
-                  "code": "62521",
-                  "name": "Artículos plásticos y de caucho"
-                },
-                {
-                  "code": "62522",
-                  "name": "Artículos típicos (artesanía)"
-                },
-                {
-                  "code": "62523",
-                  "name": "Artículos médicos"
-                },
-                {
-                  "code": "62525",
-                  "name": "Barracas de fierro"
-                },
-                {
-                  "code": "62526",
-                  "name": "Barracas de madera"
-                },
-                {
-                  "code": "62527",
-                  "name": "Baldosas"
-                },
-                {
-                  "code": "62528",
-                  "name": "Bicicletas y repuestos"
-                },
-                {
-                  "code": "62529",
-                  "name": "Casas de música y electrónica"
-                },
-                {
-                  "code": "62530",
-                  "name": "Casas de deportes"
-                },
-                {
-                  "code": "62531",
-                  "name": "Combustibles sólidos y líquidos"
-                },
-                {
-                  "code": "62535",
-                  "name": "Árboles y plantas"
-                },
-                {
-                  "code": "62536",
-                  "name": "Estaciones de servicio"
-                },
-                {
-                  "code": "62538",
-                  "name": "Ferreterías y almacenes de pintura"
-                },
-                {
-                  "code": "62541",
-                  "name": "Flores"
-                },
-                {
-                  "code": "62544",
-                  "name": "Jugueterías"
-                },
-                {
-                  "code": "62547",
-                  "name": "Librerías y papelerías"
-                },
-                {
-                  "code": "62549",
-                  "name": "Mueblerías"
-                },
-                {
-                  "code": "62551",
-                  "name": "Materiales de construcción"
-                },
-                {
-                  "code": "62552",
-                  "name": "Maquinaria y motores y repuestos"
-                },
-                {
-                  "code": "62554",
-                  "name": "Farmacias y perfumerías"
-                },
-                {
-                  "code": "62556",
-                  "name": "Sanitarios"
-                },
-                {
-                  "code": "62557",
-                  "name": "Semillas, abonos y plaguicidas"
-                },
-                {
-                  "code": "62558",
-                  "name": "Vehículos motorizados y repuestos"
-                },
-                {
-                  "code": "62570",
-                  "name": "Comercio al por menor no clasificado en otra parte"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "value": "transporte_almacenamiento_comunicaciones",
-      "label": "TRANSPORTE, ALMACENAMIENTO Y COMUNICACIONES",
-      "subsectoriales": [
-        {
-          "value": "transporte",
-          "label": "Transporte",
-          "sectoriales": [
-            {
-              "value": "transporte_ferroviario",
-              "label": "Transporte ferroviario",
-              "actividades": [
-                {
-                  "code": "71111",
-                  "name": "Transporte ferroviario y servicios conexos"
-                },
-                {
-                  "code": "71112",
-                  "name": "Construcción y reparación del material rodante y mantenimiento de infraestructura ferroviaria"
-                }
-              ]
-            },
-            {
-              "value": "transporte_terrestre",
-              "label": "Transporte terrestre",
-              "actividades": [
-                {
-                  "code": "71121",
-                  "name": "Transporte urbano y suburbano e interurbano"
-                },
-                {
-                  "code": "71122",
-                  "name": "Explotación de instalaciones conexas"
-                },
-                {
-                  "code": "71123",
-                  "name": "Arriendo de automóviles"
-                },
-                {
-                  "code": "71131",
-                  "name": "Otros servicios terrestres de transporte de pasajeros (buses escolares, turismo, taxis, etc.)"
-                },
-                {
-                  "code": "71141",
-                  "name": "Transporte de carga por carretera"
-                }
-              ]
-            },
-            {
-              "value": "transporte_maritimo_fluvial",
-              "label": "Transporte marítimo y fluvial",
-              "actividades": [
-                {
-                  "code": "71211",
-                  "name": "Transporte oceánico o de cabotaje"
-                },
-                {
-                  "code": "71212",
-                  "name": "Transporte por vías de navegación interior"
-                },
-                {
-                  "code": "71213",
-                  "name": "Servicios relacionados con el transporte por agua"
-                }
-              ]
-            },
-            {
-              "value": "transporte_aereo",
-              "label": "Transporte aéreo",
-              "actividades": [
-                {
-                  "code": "71311",
-                  "name": "Transporte aéreo"
-                },
-                {
-                  "code": "71312",
-                  "name": "Servicios relacionados con el transporte aéreo"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "value": "almacenamiento_y_servicios_logisticos_conexos",
-          "label": "Almacenamiento y servicios logísticos conexos",
-          "sectoriales": [
-            {
-              "value": "almacenamiento_logistica",
-              "label": "Almacenamiento y servicios logísticos conexos",
-              "actividades": [
-                {
-                  "code": "71911",
-                  "name": "Agencias de turismo (incluye venta de pasajes)"
-                },
-                {
-                  "code": "71912",
-                  "name": "Agentes de aduana y asesorías en comercio exterior"
-                },
-                {
-                  "code": "71921",
-                  "name": "Depósitos y almacenamientos y otros servicios conexos (incluye frigoríficos no relacionados con la conservación de carne; por ejemplo, conservación de frutas)"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "value": "comunicaciones",
-          "label": "Comunicaciones",
-          "sectoriales": [
-            {
-              "value": "comunicaciones",
-              "label": "Comunicaciones",
-              "actividades": [
-                {
-                  "code": "72001",
-                  "name": "Comunicaciones"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "value": "restaurantes_servicios_alojamiento",
-      "label": "RESTAURANTES Y SERVICIOS DE ALOJAMIENTO",
-      "sectoriales": [
-        {
-          "value": "restaurantes_cafes_comidas_bebidas",
-          "label": "Restaurantes, cafés y otros establecimientos que expenden comidas y bebidas",
-          "actividades": [
-            {
-              "code": "63111",
-              "name": "Restaurantes, parrilladas, bares, cantinas, clubes, marisquerías, pizzerías, cervecerías, etc."
-            },
-            {
-              "code": "63112",
-              "name": "Salones de té, boite, cabarets, discoteques, drive-in, casinos, etc."
-            },
-            {
-              "code": "63113",
-              "name": "Servicios de comida preparada"
-            },
-            {
-              "code": "63119",
-              "name": "Otros establecimientos que expenden comidas y bebidas no clasificados en otra parte"
-            }
-          ]
-        },
-        {
-          "value": "alojamiento",
-          "label": "Hoteles, casas de huéspedes y otros lugares de alojamiento",
-          "actividades": [
-            {
-              "code": "63211",
-              "name": "Hoteles, hosterías, moteles y cabañas"
-            },
-            {
-              "code": "63212",
-              "name": "Residenciales y casas de pensión"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "value": "finanzas_seguros_bienes_servicios",
-      "label": "FINANZAS, SEGUROS, BIENES INMUEBLES Y SERVICIOS A EMPRESAS",
-      "sectoriales": [
-        {
-          "value": "servicios_financieros",
-          "label": "Instituciones, agencias y servicios financieros",
-          "actividades": [
-            {
-              "code": "81011",
-              "name": "Bancos"
-            },
-            {
-              "code": "81021",
-              "name": "Asociaciones de ahorro y préstamo"
-            },
-            {
-              "code": "81022",
-              "name": "Financieras"
-            },
-            {
-              "code": "81023",
-              "name": "Sociedades de inversión y administración de fondos de terceros"
-            },
-            {
-              "code": "81024",
-              "name": "Administradoras de fondos de pensiones"
-            },
-            {
-              "code": "81031",
-              "name": "Casas de cambio y operaciones con divisas (excepto bancos)"
-            },
-            {
-              "code": "81032",
-              "name": "Comisionistas de la bolsa"
-            },
-            {
-              "code": "81041",
-              "name": "Rentistas de capitales mobiliarios"
-            },
-            {
-              "code": "81042",
-              "name": "Otros servicios financieros"
-            },
-            {
-              "code": "81049",
-              "name": "Participación de socios de empresas"
-            }
-          ]
-        },
-        {
-          "value": "seguros",
-          "label": "Seguros",
-          "actividades": [
-            {
-              "code": "82001",
-              "name": "Compañías de seguros"
-            },
-            {
-              "code": "82002",
-              "name": "Agentes de seguros"
-            },
-            {
-              "code": "82003",
-              "name": "Instituciones de salud previsional (ISAPRES)"
-            }
-          ]
-        },
-        {
-          "value": "bienes_inmuebles",
-          "label": "Explotación de bienes inmuebles",
-          "actividades": [
-            {
-              "code": "83101",
-              "name": "Arrendamiento y administración de bienes inmuebles"
-            },
-            {
-              "code": "83102",
-              "name": "Urbanización y loteos"
-            },
-            {
-              "code": "83103",
-              "name": "Corredores de propiedades"
-            }
-          ]
-        },
-        {
-          "value": "servicios_tecnicos_profesionales",
-          "label": "Servicios técnicos y profesionales independientes",
-          "actividades": [
-            {
-              "code": "83211",
-              "name": "Servicios jurídicos (abogados)"
-            },
-            {
-              "code": "83212",
-              "name": "Procuradores"
-            },
-            {
-              "code": "83213",
-              "name": "Notarios públicos"
-            },
-            {
-              "code": "83221",
-              "name": "Servicios de contabilidad y auditorías"
-            },
-            {
-              "code": "83222",
-              "name": "Asesorías tributarias"
-            },
-            {
-              "code": "83231",
-              "name": "Servicios de procesamiento de datos y computación"
-            },
-            {
-              "code": "83241",
-              "name": "Arquitectos"
-            },
-            {
-              "code": "83242",
-              "name": "Constructores"
-            },
-            {
-              "code": "83243",
-              "name": "Dibujantes"
-            },
-            {
-              "code": "83244",
-              "name": "Servicios geológicos y de prospección"
-            },
-            {
-              "code": "83245",
-              "name": "Otros servicios técnicos relacionados con la construcción"
-            },
-            {
-              "code": "83251",
-              "name": "Servicios de publicidad"
-            },
-            {
-              "code": "83252",
-              "name": "Investigación de mercados"
-            },
-            {
-              "code": "83261",
-              "name": "Ingenieros civiles"
-            },
-            {
-              "code": "83262",
-              "name": "Ingenieros comerciales"
-            },
-            {
-              "code": "83263",
-              "name": "Ingenieros de sistemas"
-            },
-            {
-              "code": "83264",
-              "name": "Asesorías económicas, financieras, gerenciales y administrativas"
-            },
-            {
-              "code": "83265",
-              "name": "Ingenieros agrónomos (enólogos, ingenieros de suelos, etc.)"
-            },
-            {
-              "code": "83266",
-              "name": "Ingenieros calculistas"
-            },
-            {
-              "code": "83267",
-              "name": "Ingenieros mecánicos"
-            },
-            {
-              "code": "83268",
-              "name": "Ingenieros electrónicos y eléctricos"
-            },
-            {
-              "code": "83269",
-              "name": "Otros servicios de ingeniería"
-            },
-            {
-              "code": "83271",
-              "name": "Servicios de taquimecanografía"
-            },
-            {
-              "code": "83272",
-              "name": "Agencias de empleo"
-            },
-            {
-              "code": "83273",
-              "name": "Diseñadores"
-            },
-            {
-              "code": "83291",
-              "name": "Otros servicios prestados a empresas no especificados en otra parte"
-            }
-          ]
-        },
-        {
-          "value": "arriendo_leasing",
-          "label": "Arriendo y leasing",
-          "actividades": [
-            {
-              "code": "83301",
-              "name": "Alquiler o arrendamiento de maquinaria y equipo"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "value": "servicios_estatales_sociales_personales_internacionales",
-      "label": "SERVICIOS ESTATALES, SOCIALES, PERSONALES E INTERNACIONALES",
-      "sectoriales": [
-        {
-          "value": "administracion_publica_defensa",
-          "label": "Administración pública y defensa",
-          "actividades": [
-            {
-              "code": "91001",
-              "name": "Administración pública y defensa"
-            }
-          ]
-        },
-        {
-          "value": "educacion",
-          "label": "Servicios sociales e instrucción pública",
-          "actividades": [
-            {
-              "code": "93101",
-              "name": "Enseñanza en escuelas primarias y secundarias"
-            },
-            {
-              "code": "93103",
-              "name": "Jardines infantiles y parvularios"
-            },
-            {
-              "code": "93105",
-              "name": "Universidades"
-            },
-            {
-              "code": "93106",
-              "name": "Escuelas o institutos técnicos, profesionales o comerciales"
-            },
-            {
-              "code": "93107",
-              "name": "Otras escuelas (música, choferes, etc.)"
-            },
-            {
-              "code": "93110",
-              "name": "Escuelas de modelos"
-            },
-            {
-              "code": "93111",
-              "name": "Escuelas especializadas (sordomudos, dificultades de aprendizaje)"
-            }
-          ]
-        },
-        {
-          "value": "investigacion_cientifica",
-          "label": "Institutos de investigación y científicos",
-          "actividades": [
-            {
-              "code": "93201",
-              "name": "Institutos de investigación de ciencias biológicas, físicas y sociales"
-            },
-            {
-              "code": "93202",
-              "name": "Institutos meteorológicos e investigaciones médicas"
-            }
-          ]
-        },
-        {
-          "value": "salud",
-          "label": "Servicios médicos, odontológicos y de sanidad",
-          "actividades": [
-            {
-              "code": "93311",
-              "name": "Médicos"
-            },
-            {
-              "code": "93312",
-              "name": "Hospitales, sanatorios, clínicas y otras instituciones similares"
-            },
-            {
-              "code": "93313",
-              "name": "Centros médicos"
-            },
-            {
-              "code": "93314",
-              "name": "Odontólogos"
-            },
-            {
-              "code": "93315",
-              "name": "Laboratorios médicos"
-            },
-            {
-              "code": "93316",
-              "name": "Laboratorios dentales"
-            },
-            {
-              "code": "93317",
-              "name": "Pedicuros (podólogos)"
-            },
-            {
-              "code": "93321",
-              "name": "Veterinarios"
-            },
-            {
-              "code": "93322",
-              "name": "Clínicas veterinarias"
-            },
-            {
-              "code": "93331",
-              "name": "Ingenieros químicos, químicos farmacéuticos"
-            },
-            {
-              "code": "93332",
-              "name": "Otros profesionales de la salud"
-            }
-          ]
-        },
-        {
-          "value": "asistencia_social",
-          "label": "Instituciones de asistencia social",
-          "actividades": [
-            {
-              "code": "93401",
-              "name": "Cruz Roja, guarderías infantiles, asilos de ancianos, hogares para ciegos y otras instituciones"
-            }
-          ]
-        },
-        {
-          "value": "asociaciones",
-          "label": "Asociaciones comerciales, profesionales y laborales",
-          "actividades": [
-            {
-              "code": "93501",
-              "name": "Bolsas de comercio"
-            },
-            {
-              "code": "93502",
-              "name": "Organizaciones profesionales"
-            },
-            {
-              "code": "93503",
-              "name": "Sindicatos"
-            },
-            {
-              "code": "93504",
-              "name": "Colegios profesionales"
-            },
-            {
-              "code": "93509",
-              "name": "Otras asociaciones"
-            }
-          ]
-        },
-        {
-          "value": "servicios_religiosos_comunitarios",
-          "label": "Servicios religiosos y comunitarios",
-          "actividades": [
-            {
-              "code": "93910",
-              "name": "Organizaciones religiosas"
-            },
-            {
-              "code": "93991",
-              "name": "Servicios sociales y comunales conexos no clasificados en otra parte"
-            }
-          ]
-        },
-        {
-          "value": "diversion_cultura",
-          "label": "Servicios de diversión, esparcimiento y culturales",
-          "actividades": [
-            {
-              "code": "94111",
-              "name": "Producción de películas cinematográficas"
-            },
-            {
-              "code": "94131",
-              "name": "Emisiones de radio y televisión"
-            },
-            {
-              "code": "94141",
-              "name": "Productores teatrales"
-            },
-            {
-              "code": "94143",
-              "name": "Escenografía e iluminación"
-            },
-            {
-              "code": "94144",
-              "name": "Cines, teatros y distribución de películas cinematográficas"
-            },
-            {
-              "code": "94151",
-              "name": "Autores, compositores y otros artistas independientes"
-            },
-            {
-              "code": "94161",
-              "name": "Periodistas"
-            },
-            {
-              "code": "94162",
-              "name": "Agencias periodísticas, de información y noticias"
-            },
-            {
-              "code": "94201",
-              "name": "Bibliotecas, museos, jardines botánicos, zoológicos e instituciones análogas"
-            },
-            {
-              "code": "94902",
-              "name": "Salas de billar, bowling, etc."
-            },
-            {
-              "code": "94904",
-              "name": "Parques y salas de atracciones"
-            },
-            {
-              "code": "94905",
-              "name": "Hipódromos"
-            },
-            {
-              "code": "94906",
-              "name": "Clubes de deportes, estadios y piscinas"
-            },
-            {
-              "code": "94907",
-              "name": "Ferias de exposición de productos de la industria y agricultura"
-            },
-            {
-              "code": "94908",
-              "name": "Circos, pistas de patinaje y otros servicios de diversión y esparcimiento"
-            }
-          ]
-        },
-        {
-          "value": "servicios_personales_hogar",
-          "label": "Servicios personales y del hogar",
-          "actividades": [
-            {
-              "code": "95111",
-              "name": "Reparación de calzado y artículos de cuero"
-            },
-            {
-              "code": "95121",
-              "name": "Talleres de reparaciones eléctricas"
-            },
-            {
-              "code": "95131",
-              "name": "Reparación de automóviles y motocicletas"
-            },
-            {
-              "code": "95141",
-              "name": "Reparación de relojes y joyas"
-            },
-            {
-              "code": "95191",
-              "name": "Otros servicios de reparación no clasificados en otra parte"
-            },
-            {
-              "code": "95201",
-              "name": "Lavanderías, lavasecos y tintorerías"
-            },
-            {
-              "code": "95202",
-              "name": "Alquiler de ropa blanca y reparación de ropa y artículos textiles de uso doméstico"
-            },
-            {
-              "code": "95301",
-              "name": "Servicios domésticos"
-            },
-            {
-              "code": "95911",
-              "name": "Peluquerías y salones de belleza"
-            },
-            {
-              "code": "95913",
-              "name": "Salones de masaje, baños turcos y saunas"
-            },
-            {
-              "code": "95915",
-              "name": "Cosmetólogos"
-            },
-            {
-              "code": "95921",
-              "name": "Estudios fotográficos y fotógrafos"
-            },
-            {
-              "code": "95931",
-              "name": "Empleados"
-            },
-            {
-              "code": "95932",
-              "name": "Obreros"
-            },
-            {
-              "code": "95934",
-              "name": "Servicios de buffet y arriendo de locales para eventos"
-            },
-            {
-              "code": "95991",
-              "name": "Otros servicios personales no clasificados en otra parte"
-            },
-            {
-              "code": "95992",
-              "name": "Pompas fúnebres y cementerios"
-            }
-          ]
-        },
-        {
-          "value": "organizaciones_internacionales",
-          "label": "Organizaciones internacionales y organismos extraterritoriales",
-          "actividades": [
-            {
-              "code": "96001",
-              "name": "Organismos internacionales y otros organismos extraterritoriales"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "value": "actividades_no_especificadas_otras",
-      "label": "ACTIVIDADES NO ESPECIFICADAS Y OTRAS",
-      "sectoriales": [
-        {
-          "value": "actividades",
-          "label": "Actividades",
-          "actividades": [
-            {
-              "code": "00001",
-              "name": "Actividades no especificadas"
-            },
-            {
-              "code": "00002",
-              "name": "Jubilados, pensionados, montepiados, estudiantes, dueñas de casa, religiosas y religiosos"
-            }
-          ]
-        }
-      ]
-    }
-  ]
+  "macrosector_dict": {
+    "A": {"value": "agricultura_ganaderia_silvicultura_pesca", "label": "AGRICULTURA, GANADERÍA, SILVICULTURA Y PESCA"},
+    "B": {"value": "explotacion_minas_canteras", "label": "EXPLOTACIÓN DE MINAS Y CANTERAS"},
+    "C": {"value": "industria_manufacturera", "label": "INDUSTRIA MANUFACTURERA"},
+    "D": {"value": "suministro_electricidad_gas_vapor_aire", "label": "SUMINISTRO DE ELECTRICIDAD, GAS, VAPOR Y AIRE ACONDICIONADO"},
+    "E": {"value": "suministro_agua_evacuacion_desechos_descontaminacion", "label": "SUMINISTRO DE AGUA; EVACUACIÓN DE AGUAS RESIDUALES, GESTIÓN DE DESECHOS Y DESCONTAMINACIÓN"},
+    "F": {"value": "construccion", "label": "CONSTRUCCIÓN"},
+    "G": {"value": "comercio_mayor_menor_reparacion_vehiculos", "label": "COMERCIO AL POR MAYOR Y AL POR MENOR; REPARACIÓN DE VEHÍCULOS AUTOMOTORES Y MOTOCICLETAS"},
+    "H": {"value": "transporte_almacenamiento", "label": "TRANSPORTE Y ALMACENAMIENTO"},
+    "I": {"value": "alojamiento_servicio_comidas", "label": "ACTIVIDADES DE ALOJAMIENTO Y DE SERVICIO DE COMIDAS"},
+    "J": {"value": "informacion_comunicaciones", "label": "INFORMACIÓN Y COMUNICACIONES"},
+    "K": {"value": "financieras_seguros", "label": "ACTIVIDADES FINANCIERAS Y DE SEGUROS"},
+    "L": {"value": "inmobiliarias", "label": "ACTIVIDADES INMOBILIARIAS"},
+    "M": {"value": "profesionales_cientificas_tecnicas", "label": "ACTIVIDADES PROFESIONALES, CIENTÍFICAS Y TÉCNICAS"},
+    "N": {"value": "servicios_administrativos_apoyo", "label": "ACTIVIDADES DE SERVICIOS ADMINISTRATIVOS Y DE APOYO"},
+    "O": {"value": "administracion_publica_defensa_seguridad_social", "label": "ADMINISTRACIÓN PÚBLICA Y DEFENSA; PLANES DE SEGURIDAD SOCIAL DE AFILIACIÓN OBLIGATORIA"},
+    "P": {"value": "ensenanza", "label": "ENSEÑANZA"},
+    "Q": {"value": "salud_asistencia_social", "label": "ACTIVIDADES DE ATENCIÓN DE LA SALUD HUMANA Y DE ASISTENCIA SOCIAL"},
+    "R": {"value": "artisticas_entretenimiento_recreativas", "label": "ACTIVIDADES ARTÍSTICAS, DE ENTRETENIMIENTO Y RECREATIVAS"},
+    "S": {"value": "otras_actividades_servicios", "label": "OTRAS ACTIVIDADES DE SERVICIOS"},
+    "T": {"value": "hogares_empleadores_no_diferenciadas", "label": "ACTIVIDADES DE LOS HOGARES COMO EMPLEADORES; ACTIVIDADES NO DIFERENCIADAS DE LOS HOGARES"},
+    "U": {"value": "organizaciones_extraterritoriales", "label": "ACTIVIDADES DE ORGANIZACIONES Y ÓRGANOS EXTRATERRITORIALES"}
+  },
+  
+  "sectorial_dict": {
+    "A01": {"value": "cultivo_plantas_no_perennes", "label": "CULTIVO DE PLANTAS NO PERENNES", "macrosector": "A"},
+    "A02": {"value": "cultivo_plantas_perennes", "label": "CULTIVO DE PLANTAS PERENNES", "macrosector": "A"},
+    "A03": {"value": "propagacion_plantas", "label": "PROPAGACIÓN DE PLANTAS", "macrosector": "A"},
+    "A04": {"value": "ganaderia", "label": "GANADERÍA", "macrosector": "A"},
+    "A05": {"value": "cultivo_productos_agricolas_con_ganaderia", "label": "CULTIVO DE PRODUCTOS AGRÍCOLAS EN COMBINACIÓN CON LA CRÍA DE ANIMALES", "macrosector": "A"},
+    "A06": {"value": "apoyo_agricultura_ganaderia_poscosecha", "label": "ACTIVIDADES DE APOYO A LA AGRICULTURA Y LA GANADERÍA Y ACTIVIDADES POSCOSECHA", "macrosector": "A"},
+    "A07": {"value": "caza_servicios_conexas", "label": "CAZA ORDINARIA Y MEDIANTE TRAMPAS Y ACTIVIDADES DE SERVICIOS CONEXAS", "macrosector": "A"},
+    "A08": {"value": "silvicultura_otras_actividades_forestales", "label": "SILVICULTURA Y OTRAS ACTIVIDADES FORESTALES", "macrosector": "A"},
+    "A09": {"value": "extraccion_madera", "label": "EXTRACCIÓN DE MADERA", "macrosector": "A"},
+    "A10": {"value": "recoleccion_productos_forestales_no_madera", "label": "RECOLECCIÓN DE PRODUCTOS FORESTALES DISTINTOS DE LA MADERA", "macrosector": "A"},
+    "A11": {"value": "servicios_apoyo_silvicultura", "label": "SERVICIOS DE APOYO A LA SILVICULTURA", "macrosector": "A"},
+    "A12": {"value": "pesca", "label": "PESCA", "macrosector": "A"},
+    "A13": {"value": "acuicultura", "label": "ACUICULTURA", "macrosector": "A"},
+   
+    "B01": {"value": "extraccion_procesamiento_cobre", "label": "Extracción y procesamiento de cobre.", "macrosector": "B"},
+      "B02": {"value": "extraccion_carbon_piedra", "label": "Extracción de carbón de piedra.", "macrosector": "B"},
+      "B03": {"value": "extraccion_lignito", "label": "Extracción de lignito.", "macrosector": "B"},
+      "B04": {"value": "extraccion_petroleo_crudo", "label": "Extracción de petróleo crudo.", "macrosector": "B"},
+      "B05": {"value": "extraccion_gas_natural", "label": "Extracción de gas natural.", "macrosector": "B"},
+      "B06": {"value": "extraccion_minerales_hierro", "label": "Extracción de minerales de hierro.", "macrosector": "B"},
+      "B07": {"value": "extraccion_piedra_arena_arcilla", "label": "Extracción de piedra, arena y arcilla.", "macrosector": "B"},
+      "B08": {"value": "explotacion_minas_canteras_ncp", "label": "Explotación de minas y canteras n.c.p..", "macrosector": "B"},
+      "B09": {"value": "apoyo_extraccion_petroleo_gas", "label": "Actividades de apoyo para la extracción de petróleo y gas natural.", "macrosector": "B"},
+      "B10": {"value": "apoyo_explotacion_otras_minas_canteras", "label": "Actividades de apoyo para la explotación de otras minas y canteras.", "macrosector": "B"},
+    
+    "C01": {"value": "elaboracion_conservacion_carne", "label": "ELABORACIÓN Y CONSERVACIÓN DE CARNE.", "macrosector": "C"},
+    "C02": {"value": "elaboracion_conservacion_pescado_crustaceos_moluscos", "label": "ELABORACIÓN Y CONSERVACIÓN DE PESCADO, CRUSTÁCEOS Y MOLUSCOS.", "macrosector": "C"},
+    "C03": {"value": "elaboracion_conservacion_frutas_legumbres_hortalizas", "label": "ELABORACIÓN Y CONSERVACIÓN DE FRUTAS, LEGUMBRES Y HORTALIZAS.", "macrosector": "C"},
+    "C04": {"value": "elaboracion_aceites_grasas_vegetal_animal", "label": "ELABORACIÓN DE ACEITES Y GRASAS DE ORIGEN VEGETAL Y ANIMAL.", "macrosector": "C"},
+    "C05": {"value": "elaboracion_productos_lacteos", "label": "ELABORACIÓN DE PRODUCTOS LÁCTEOS.", "macrosector": "C"},
+    "C06": {"value": "elaboracion_productos_molineria_almidones_derivados", "label": "ELABORACIÓN DE PRODUCTOS DE MOLINERÍA, ALMIDONES Y PRODUCTOS DERIVADOS DEL ALMIDÓN.", "macrosector": "C"},
+    "C07": {"value": "elaboracion_otros_productos_alimenticios", "label": "ELABORACIÓN DE OTROS PRODUCTOS ALIMENTICIOS.", "macrosector": "C"},
+    "C08": {"value": "elaboracion_piensos_animales", "label": "ELABORACIÓN DE PIENSOS PREPARADOS PARA ANIMALES.", "macrosector": "C"},
+    "C09": {"value": "elaboracion_bebidas_alcoholicas_no_alcoholicas", "label": "ELABORACIÓN DE BEBIDAS ALCOHÓLICAS Y NO ALCOHÓLICAS.", "macrosector": "C"},
+    "C10": {"value": "elaboracion_productos_tabaco", "label": "ELABORACIÓN DE PRODUCTOS DE TABACO.", "macrosector": "C"},
+    "C11": {"value": "hilatura_tejedura_acabado_productos_textiles", "label": "HILATURA, TEJEDURA Y ACABADO DE PRODUCTOS TEXTILES.", "macrosector": "C"},
+    "C12": {"value": "fabricacion_otros_productos_textiles", "label": "FABRICACIÓN DE OTROS PRODUCTOS TEXTILES.", "macrosector": "C"},
+    "C13": {"value": "fabricacion_prendas_vestir_excepto_piel", "label": "FABRICACIÓN DE PRENDAS DE VESTIR, EXCEPTO PRENDAS DE PIEL.", "macrosector": "C"},
+    "C14": {"value": "fabricacion_articulos_piel", "label": "FABRICACIÓN DE ARTÍCULOS DE PIEL.", "macrosector": "C"},
+    "C15": {"value": "fabricacion_articulos_punto_ganchillo", "label": "FABRICACIÓN DE ARTÍCULOS DE PUNTO Y GANCHILLO.", "macrosector": "C"},
+    "C16": {"value": "curtido_adobo_cueros_productos_cuero_adobo_tenido_pieles", "label": "CURTIDO Y ADOBO DE CUEROS; FABRICACIÓN PRODUCTOS DE CUERO; ADOBO Y TEÑIDO DE PIELES.", "macrosector": "C"},
+    "C17": {"value": "fabricacion_calzado", "label": "FABRICACIÓN DE CALZADO.", "macrosector": "C"},
+    "C18": {"value": "aserrado_acepilladura_madera", "label": "ASERRADO Y ACEPILLADURA DE MADERA.", "macrosector": "C"},
+    "C19": {"value": "fabricacion_productos_madera_corcho_paja_trenzables", "label": "FABRICACIÓN DE PRODUCTOS DE MADERA, CORCHO, PAJA Y MATERIALES TRENZABLES.", "macrosector": "C"},
+    "C20": {"value": "fabricacion_papel_productos_papel", "label": "FABRICACIÓN DE PAPEL Y DE PRODUCTOS DE PAPEL.", "macrosector": "C"},
+    "C21": {"value": "impresion_servicios_relacionados_impresion", "label": "IMPRESIÓN Y ACTIVIDADES DE SERVICIOS RELACIONADAS CON LA IMPRESIÓN.", "macrosector": "C"},
+    "C22": {"value": "reproduccion_grabaciones", "label": "REPRODUCCIÓN DE GRABACIONES.", "macrosector": "C"},
+    "C23": {"value": "fabricacion_productos_hornos_coque", "label": "FABRICACIÓN DE PRODUCTOS DE HORNOS DE COQUE.", "macrosector": "C"},
+    "C24": {"value": "fabricacion_productos_refinacion_petroleo", "label": "FABRICACIÓN DE PRODUCTOS DE LA REFINACIÓN DEL PETRÓLEO.", "macrosector": "C"},
+    "C25": {"value": "fabricacion_sustancias_quimicas_basicas_abonos_compuestos_nitrogeno_plasticos_caucho_sintetico", "label": "FABRICACIÓN SUSTANCIAS QUÍMICAS BÁSICAS, ABONOS Y COMPUESTOS DE NITRÓGENO, PLÁSTICOS Y CAUCHO SINTÉTICO EN FORMAS PRIMARIAS.", "macrosector": "C"},
+    "C26": {"value": "fabricacion_otros_productos_quimicos", "label": "FABRICACIÓN DE OTROS PRODUCTOS QUÍMICOS.", "macrosector": "C"},
+    "C27": {"value": "fabricacion_fibras_artificiales", "label": "FABRICACIÓN DE FIBRAS ARTIFICIALES.", "macrosector": "C"},
+    "C28": {"value": "fabricacion_productos_farmaceuticos_sustancias_quimicas_medicinales_botanicos", "label": "FABRICACIÓN DE PRODUCTOS FARMACÉUTICOS, SUSTANCIAS QUÍMICAS MEDICINALES Y PRODUCTOS BOTÁNICOS.", "macrosector": "C"},
+    "C29": {"value": "fabricacion_productos_caucho", "label": "FABRICACIÓN DE PRODUCTOS DE CAUCHO.", "macrosector": "C"},
+    "C30": {"value": "fabricacion_productos_plastico", "label": "FABRICACIÓN DE PRODUCTOS DE PLÁSTICO.", "macrosector": "C"},
+    "C31": {"value": "fabricacion_vidrio_productos_vidrio", "label": "FABRICACIÓN DE VIDRIO Y PRODUCTOS DE VIDRIO.", "macrosector": "C"},
+    "C32": {"value": "fabricacion_productos_minerales_no_metalicos_ncp", "label": "FABRICACIÓN DE PRODUCTOS MINERALES NO METÁLICOS N.C.P.", "macrosector": "C"},
+    "C33": {"value": "industrias_basicas_hierro_acero", "label": "INDUSTRIAS BÁSICAS DE HIERRO Y ACERO.", "macrosector": "C"},
+    "C34": {"value": "fabricacion_productos_primarios_metales_preciosos_no_ferrosos", "label": "FABRICACIÓN DE PRODUCTOS PRIMARIOS DE METALES PRECIOSOS Y OTROS METALES NO FERROSOS.", "macrosector": "C"},
+    "C35": {"value": "fundicion_metales", "label": "FUNDICIÓN DE METALES.", "macrosector": "C"},
+    "C36": {"value": "fabricacion_productos_metalicos_uso_estructural", "label": "FABRICACIÓN DE PRODUCTOS METÁLICOS PARA USO ESTRUCTURAL.", "macrosector": "C"},
+    "C37": {"value": "fabricacion_recipientes_metal_gases", "label": "FABRICACIÓN DE RECIPIENTES DE METAL PARA GASES COMPRIMIDOS O LICUADOS.", "macrosector": "C"},
+    "C38": {"value": "fabricacion_tanques_depositos_recipientes_metal_ncp", "label": "FABRICACIÓN DE TANQUES, DEPÓSITOS Y RECIPIENTES DE METAL N.C.P.", "macrosector": "C"},
+    "C39": {"value": "fabricacion_generadores_vapor", "label": "FABRICACIÓN DE GENERADORES DE VAPOR, EXCEPTO CALDERAS DE AGUA CALIENTE PARA CALEFACCIÓN CENTRAL.", "macrosector": "C"},
+    "C40": {"value": "fabricacion_armas_municiones", "label": "FABRICACIÓN DE ARMAS Y MUNICIONES.", "macrosector": "C"},
+    "C41": {"value": "forja_prensado_estampado_laminado_metales_pulvimetalurgia", "label": "FORJA, PRENSADO, ESTAMPADO Y LAMINADO DE METALES; PULVIMETALURGIA.", "macrosector": "C"},
+    "C42": {"value": "tratamiento_revestimiento_metales_maquinado", "label": "TRATAMIENTO Y REVESTIMIENTO DE METALES; MAQUINADO.", "macrosector": "C"},
+    "C43": {"value": "fabricacion_articulos_cuchilleria_herramientas_mano_ferreteria", "label": "FABRICACIÓN DE ARTÍCULOS DE CUCHILLERÍA, HERRAMIENTAS DE MANO Y ARTÍCULOS DE FERRETERÍA.", "macrosector": "C"},
+    "C44": {"value": "fabricacion_otros_productos_elaborados_metal_ncp", "label": "FABRICACIÓN DE OTROS PRODUCTOS ELABORADOS DE METAL N.C.P.", "macrosector": "C"},
+    "C45": {"value": "fabricacion_componentes_tableros_electronicos", "label": "FABRICACIÓN DE COMPONENTES Y TABLEROS ELECTRÓNICOS.", "macrosector": "C"},
+    "C46": {"value": "fabricacion_computadores_equipo_periferico", "label": "FABRICACIÓN DE COMPUTADORES Y EQUIPO PERIFÉRICO.", "macrosector": "C"},
+    "C47": {"value": "fabricacion_equipo_comunicaciones", "label": "FABRICACIÓN DE EQUIPO DE COMUNICACIONES.", "macrosector": "C"},
+    "C48": {"value": "fabricacion_aparatos_electronicos_consumo", "label": "FABRICACIÓN DE APARATOS ELECTRÓNICOS DE CONSUMO.", "macrosector": "C"},
+    "C49": {"value": "fabricacion_equipo_medicion_prueba_navegacion_control", "label": "FABRICACIÓN DE EQUIPO DE MEDICIÓN, PRUEBA, NAVEGACIÓN Y CONTROL.", "macrosector": "C"},
+    "C50": {"value": "fabricacion_relojes", "label": "FABRICACIÓN DE RELOJES.", "macrosector": "C"},
+    "C51": {"value": "fabricacion_equipo_irradiacion_electronico_medico_terapeutico", "label": "FABRICACIÓN DE EQUIPO DE IRRADIACIÓN Y EQUIPO ELECTRÓNICO DE USO MÉDICO Y TERAPÉUTICO.", "macrosector": "C"},
+    "C52": {"value": "fabricacion_instrumentos_opticos_equipo_fotografico", "label": "FABRICACIÓN DE INSTRUMENTOS ÓPTICOS Y EQUIPO FOTOGRÁFICO.", "macrosector": "C"},
+    "C53": {"value": "fabricacion_soportes_magneticos_opticos", "label": "FABRICACIÓN DE SOPORTES MAGNÉTICOS Y ÓPTICOS.", "macrosector": "C"},
+    "C54": {"value": "fabricacion_motores_generadores_transformadores_electricos_aparatos_distribucion_control", "label": "FABRICACIÓN DE MOTORES, GENERADORES Y TRANSFORMADORES ELÉCTRICOS, APARATOS DE DISTRIBUCIÓN Y CONTROL.", "macrosector": "C"},
+    "C55": {"value": "fabricacion_pilas_baterias_acumuladores", "label": "FABRICACIÓN DE PILAS, BATERÍAS Y ACUMULADORES.", "macrosector": "C"},
+    "C56": {"value": "fabricacion_cables_fibra_optica", "label": "FABRICACIÓN DE CABLES DE FIBRA ÓPTICA.", "macrosector": "C"},
+    "C57": {"value": "fabricacion_otros_hilos_cables_electricos", "label": "FABRICACIÓN DE OTROS HILOS Y CABLES ELÉCTRICOS.", "macrosector": "C"},
+    "C58": {"value": "fabricacion_dispositivos_cableado", "label": "FABRICACIÓN DE DISPOSITIVOS DE CABLEADO.", "macrosector": "C"},
+    "C59": {"value": "fabricacion_equipo_electrico_iluminacion", "label": "FABRICACIÓN DE EQUIPO ELÉCTRICO DE ILUMINACIÓN.", "macrosector": "C"},
+    "C60": {"value": "fabricacion_aparatos_uso_domestico", "label": "FABRICACIÓN DE APARATOS DE USO DOMÉSTICO.", "macrosector": "C"},
+    "C61": {"value": "fabricacion_otros_tipos_equipo_electrico", "label": "FABRICACIÓN DE OTROS TIPOS DE EQUIPO ELÉCTRICO.", "macrosector": "C"},
+    "C62": {"value": "fabricacion_maquinaria_uso_general", "label": "FABRICACIÓN DE MAQUINARIA DE USO GENERAL.", "macrosector": "C"},
+    "C63": {"value": "fabricacion_maquinaria_uso_especial", "label": "FABRICACIÓN DE MAQUINARIA DE USO ESPECIAL.", "macrosector": "C"},
+    "C64": {"value": "fabricacion_vehiculos_automotores", "label": "FABRICACIÓN DE VEHÍCULOS AUTOMOTORES.", "macrosector": "C"},
+    "C65": {"value": "fabricacion_carrocerias_vehiculos_automotores_remolques_semirremolques", "label": "FABRICACIÓN DE CARROCERÍAS PARA VEHÍCULOS AUTOMOTORES; FABRICACIÓN DE REMOLQUES Y SEMIRREMOLQUES.", "macrosector": "C"},
+    "C66": {"value": "fabricacion_partes_piezas_accesorios_vehiculos_automotores", "label": "FABRICACIÓN DE PARTES, PIEZAS Y ACCESORIOS PARA VEHÍCULOS AUTOMOTORES.", "macrosector": "C"},
+    "C67": {"value": "construccion_buques_embarcaciones", "label": "CONSTRUCCIÓN DE BUQUES Y OTRAS EMBARCACIONES.", "macrosector": "C"},
+    "C68": {"value": "fabricacion_locomotoras_material_rodante", "label": "FABRICACIÓN DE LOCOMOTORAS Y MATERIAL RODANTE.", "macrosector": "C"},
+    "C69": {"value": "fabricacion_aeronaves_naves_espaciales_maquinaria_conexa", "label": "FABRICACIÓN DE AERONAVES, NAVES ESPACIALES Y MAQUINARIA CONEXA.", "macrosector": "C"},
+    "C70": {"value": "fabricacion_vehiculos_militares_combate_equipo_transporte_ncp_muebles_joyas_instrumentos_articulos_deporte_juguetes_otras_industrias_manufactureras_ncp", "label": "FABRICACIÓN DE VEHÍCULOS MILITARES DE COMBATE; EQUIPO DE TRANSPORTE N.C.P.; MUEBLES, JOYAS, INSTRUMENTOS, ARTÍCULOS DE DEPORTE, JUGUETES, OTRAS INDUSTRIAS MANUFACTURERAS N.C.P.", "macrosector": "C"},
+    "C71": {"value": "reparacion_productos_elaborados_metal_maquinaria_equipo_instalacion_maquinaria_equipos_industriales", "label": "REPARACIÓN DE PRODUCTOS ELABORADOS DE METAL, MAQUINARIA Y EQUIPO; INSTALACIÓN DE MAQUINARIA Y EQUIPOS INDUSTRIALES.", "macrosector": "C"},
+            
+     
+    "D01": {"value": "generacion_transmision_distribucion_energia_electrica", "label": "Generación, transmisión y distribución de energía eléctrica", "macrosector": "D"},
+    "D02": {"value": "fabricacion_gas_distribucion_combustibles_gaseosos_tuberias", "label": "Fabricación de gas; distribución de combustibles gaseosos por tuberías", "macrosector": "D"},
+    "D03": {"value": "suministro_vapor_aire_acondicionado", "label": "Suministro de vapor y de aire acondicionado", "macrosector": "D"},
+    
+    "E01": {"value": "captacion_tratamiento_distribucion_agua", "label": "Captación, tratamiento y distribución de agua", "macrosector": "E"},
+    "E02": {"value": "evacuacion_aguas_residuales", "label": "Evacuación de aguas residuales", "macrosector": "E"},
+    "E03": {"value": "recogida_desechos", "label": "Recogida de desechos", "macrosector": "E"},
+    "E04": {"value": "tratamiento_eliminacion_desechos", "label": "Tratamiento y eliminación de desechos", "macrosector": "E"},
+    "E05": {"value": "recuperacion_materiales", "label": "Recuperación de materiales", "macrosector": "E"},
+    "E06": {"value": "actividades_descontaminacion_gestion_desechos", "label": "Actividades de descontaminación y otros servicios de gestión de desechos", "macrosector": "E"},
+   
+    "F01": {"value": "construccion_edificios", "label": "Construcción de edificios", "macrosector": "F"},
+    "F02": {"value": "construccion_carreteras_lineas_ferrocarril", "label": "Construcción de carreteras y líneas de ferrocarril", "macrosector": "F"},
+    "F03": {"value": "construccion_proyectos_servicio_publico", "label": "Construcción de proyectos de servicio público", "macrosector": "F"},
+    "F04": {"value": "construccion_ingenieria_civil", "label": "Construcción de otras obras de ingeniería civil", "macrosector": "F"},
+    "F05": {"value": "demolicion_preparacion_terreno", "label": "Demolición y preparación del terreno", "macrosector": "F"},
+    "F06": {"value": "instalaciones_electricas_gasfiteria_otros", "label": "Instalaciones eléctricas, de gasfitería y otras instalaciones para obras de construcción", "macrosector": "F"},
+    "F07": {"value": "terminacion_acabado_edificios", "label": "Terminación y acabado de edificios", "macrosector": "F"},
+    "F08": {"value": "otras_actividades_especializadas_construccion", "label": "Otras actividades especializadas de construcción", "macrosector": "F"},
+    
+"G01": {"value": "venta_vehiculos_automotores", "label": "Venta de vehículos automotores", "macrosector": "G"},
+"G02": {"value": "mantenimiento_reparacion_vehiculos_automotores", "label": "Mantenimiento y reparación de vehículos automotores", "macrosector": "G"},
+"G03": {"value": "venta_partes_piezas_accesorios_vehiculos_automotores", "label": "Venta de partes, piezas y accesorios para vehículos automotores", "macrosector": "G"},
+"G04": {"value": "venta_mantenimiento_reparacion_motocicletas_partes_piezas_accesorios", "label": "Venta, mantenimiento y reparación de motocicletas y sus partes, piezas y accesorios", "macrosector": "G"},
+"G05": {"value": "venta_mayor_retribucion_contrata", "label": "Venta al por mayor a cambio de una retribución o por contrata", "macrosector": "G"},
+"G06": {"value": "venta_mayor_materias_primas_agropecuarias_animales_vivos", "label": "Venta al por mayor de materias primas agropecuarias y animales vivos", "macrosector": "G"},
+"G07": {"value": "venta_mayor_alimentos_bebidas_tabaco", "label": "Venta al por mayor de alimentos, bebidas y tabaco", "macrosector": "G"},
+"G08": {"value": "venta_mayor_enseres_domesticos", "label": "Venta al por mayor de enseres domésticos", "macrosector": "G"},
+"G09": {"value": "venta_mayor_maquinaria_equipo_materiales", "label": "Venta al por mayor de maquinaria, equipo y materiales", "macrosector": "G"},
+"G10": {"value": "otras_actividades_venta_mayor_especializada", "label": "Otras actividades de venta al por mayor especializada", "macrosector": "G"},
+"G11": {"value": "venta_mayor_no_especializada", "label": "Venta al por mayor no especializada", "macrosector": "G"},
+"G12": {"value": "venta_menor_comercios_no_especializados", "label": "Venta al por menor en comercios no especializados", "macrosector": "G"},
+"G13": {"value": "venta_menor_alimentos_bebidas_tabaco_comercios_especializados", "label": "Venta al por menor de alimentos, bebidas y tabaco en comercios especializados", "macrosector": "G"},
+"G14": {"value": "venta_menor_combustibles_vehiculos_automotores_comercios_especializados", "label": "Venta al por menor de combustibles para vehículos automotores en comercios especializados", "macrosector": "G"},
+"G15": {"value": "venta_menor_equipos_informatica_comunicaciones_comercios_especializados", "label": "Venta al por menor de equipos de informática y de comunicaciones en comercios especializados", "macrosector": "G"},
+"G16": {"value": "venta_menor_otros_enseres_domesticos_comercios_especializados", "label": "Venta al por menor de otros enseres domésticos en comercios especializados", "macrosector": "G"},
+"G17": {"value": "venta_menor_productos_culturales_recreativos_comercios_especializados", "label": "Venta al por menor de productos culturales y recreativos en comercios especializados", "macrosector": "G"},
+"G18": {"value": "venta_menor_otros_productos_comercios_especializados", "label": "Venta al por menor de otros productos en comercios especializados", "macrosector": "G"},
+"G19": {"value": "venta_menor_no_realizada_comercios_puestos_mercados", "label": "Venta al por menor no realizada en comercios, puestos de venta o mercados (incluye puestos y mercados como grupo funcional)", "macrosector": "G"}, 
+
+       
+    "H01": {"value": "transporte_ferrocarril", "label": "Transporte por ferrocarril", "macrosector": "H"},
+    "H02": {"value": "otras_actividades_transporte_via_terrestre", "label": "Otras actividades de transporte por vía terrestre", "macrosector": "H"},
+    "H03": {"value": "transporte_tuberias", "label": "Transporte por tuberías", "macrosector": "H"},
+    "H04": {"value": "transporte_maritimo_cabotaje", "label": "Transporte marítimo y de cabotaje", "macrosector": "H"},
+    "H05": {"value": "transporte_vias_navegacion_interiores", "label": "Transporte por vías de navegación interiores", "macrosector": "H"},
+    "H06": {"value": "transporte_pasajeros_via_aerea", "label": "Transporte de pasajeros por vía aérea", "macrosector": "H"},
+    "H07": {"value": "transporte_carga_via_aerea", "label": "Transporte de carga por vía aérea", "macrosector": "H"},
+    "H08": {"value": "almacenamiento_deposito", "label": "Almacenamiento y depósito", "macrosector": "H"},
+    "H09": {"value": "actividades_apoyo_transporte", "label": "Actividades de apoyo al transporte", "macrosector": "H"},
+    "H10": {"value": "actividades_postales", "label": "Actividades postales", "macrosector": "H"},
+    "H11": {"value": "actividades_mensajeria", "label": "Actividades de mensajería", "macrosector": "H"},
+    
+   "I01": {"value": "alojamiento_estancias_cortas", "label": "Actividades de alojamiento para estancias cortas", "macrosector": "I"},
+   "I02": {"value": "campamentos_parques_vehiculos_recreo_caravanas", "label": "Actividades de campamentos, parques de vehículos de recreo y parques de caravanas", "macrosector": "I"},
+   "I03": {"value": "suministro_comidas_encargo_servicio", "label": "Suministro de comidas por encargo y otras actividades de servicio de comidas", "macrosector": "I"},
+   "I04": {"value": "suministro_comidas_bebidas_restaurantes_cafes_fuentes_soda_heladerias", "label": "Suministro de comidas y bebidas en restaurantes, cafés, fuentes de soda, heladerías, etc.", "macrosector": "I"},
+
+    "J01": {"value": "edicion", "label": "Edición", "macrosector": "J"},
+    "J02": {"value": "edicion_programas_informaticos", "label": "Actividades de edición de programas informáticos", "macrosector": "J"},
+    "J03": {"value": "produccion_peliculas_videos_tv_grabacion_sonido", "label": "Producción de películas cinematográficas, videos y programas de televisión, grabación de sonido", "macrosector": "J"},
+    "J04": {"value": "exhibicion_peliculas_cintas_video", "label": "Exhibición de películas cinematográficas y cintas de video", "macrosector": "J"},
+    "J05": {"value": "actividades_radio_television", "label": "Actividades de radio y televisión", "macrosector": "J"},
+    "J06": {"value": "telecomunicaciones", "label": "Telecomunicaciones", "macrosector": "J"},
+    "J07": {"value": "programacion_consultoria_informatica", "label": "Programación y consultoría informática", "macrosector": "J"},
+    "J08": {"value": "servicios_informacion", "label": "Actividades de servicios de información", "macrosector": "J"},
+      
+
+    "K01": {"value": "intermediacion_monetaria", "label": "Intermediación monetaria", "macrosector": "K"},
+    "K02": {"value": "sociedades_cartera", "label": "Actividades de sociedades de cartera", "macrosector": "K"},
+    "K03": {"value": "fondos_sociedades_inversion_entidades_financieras", "label": "Fondos y sociedades de inversión y entidades financieras similares", "macrosector": "K"},
+    "K04": {"value": "otros_intermediacion_financiera", "label": "Otros tipos de intermediación financiera", "macrosector": "K"},
+    "K05": {"value": "actividades_seguros", "label": "Actividades de seguros", "macrosector": "K"},
+    "K06": {"value": "actividades_auxiliares_servicios_financieros_seguros", "label": "Actividades auxiliares de las actividades de servicios financieros y de seguros", "macrosector": "K"},
+    
+    "L01": {"value": "inmobiliarias_bienes_propios_arrendados", "label": "Actividades inmobiliarias realizadas con bienes propios o arrendados", "macrosector": "L"},
+    "L02": {"value": "inmobiliarias_retribucion_contrata", "label": "Actividades inmobiliarias realizadas a cambio de una retribución o por contrata", "macrosector": "L"},
+    
+"M01": {"value": "actividades_juridicas", "label": "Actividades jurídicas", "macrosector": "M"},
+"M02": {"value": "actividades_contabilidad_tenedura_libros_auditoria_consultora_fiscal", "label": "Actividades de contabilidad, tenedura de libros y auditoría; consultora fiscal", "macrosector": "M"},
+"M03": {"value": "actividades_oficinas_principales", "label": "Actividades de oficinas principales", "macrosector": "M"},
+"M04": {"value": "actividades_consultora_gestion", "label": "Actividades de consultora de gestión", "macrosector": "M"},
+"M05": {"value": "servicios_arquitectura_ingenieria_consultora_tecnica", "label": "Actividades de arquitectura e ingeniería y actividades conexas de consultora técnica", "macrosector": "M"},
+"M06": {"value": "ensayos_analisis_tecnicos", "label": "Ensayos y análisis técnicos", "macrosector": "M"},
+"M07": {"value": "investigacion_desarrollo_ciencias_naturales_ingenieria", "label": "Investigaciones y desarrollo experimental en el campo de las ciencias naturales y la ingeniería", "macrosector": "M"},
+"M08": {"value": "investigacion_desarrollo_ciencias_sociales_humanidades", "label": "Investigaciones y desarrollo experimental en el campo de las ciencias sociales y las humanidades", "macrosector": "M"},
+"M09": {"value": "publicidad", "label": "Publicidad", "macrosector": "M"},
+"M10": {"value": "estudios_mercado_encuestas_opinion_publica", "label": "Estudios de mercado y encuestas de opinión pública", "macrosector": "M"},
+"M11": {"value": "actividades_especializadas_diseno", "label": "Actividades especializadas de diseño", "macrosector": "M"},
+"M12": {"value": "actividades_fotografia", "label": "Actividades de fotografía", "macrosector": "M"},
+"M13": {"value": "otras_actividades_profesionales_cientificas_tecnicas_ncp", "label": "Otras actividades profesionales, científicas y técnicas n.c.p.", "macrosector": "M"},
+
+"N01": {"value": "alquiler_arrendamiento_vehiculos_automotores", "label": "Alquiler y arrendamiento de vehículos automotores", "macrosector": "N"},
+"N02": {"value": "alquiler_arrendamiento_efectos_personales_enseres_domesticos", "label": "Alquiler y arrendamiento de efectos personales y enseres domésticos", "macrosector": "N"},
+"N03": {"value": "alquiler_arrendamiento_maquinaria_equipo_bienes_tangibles", "label": "Alquiler y arrendamiento de otros tipos de maquinaria, equipo y bienes tangibles", "macrosector": "N"},
+"N04": {"value": "arrendamiento_propiedad_intelectual_similares", "label": "Arrendamiento de propiedad intelectual y similares, excepto obras protegidas por derechos de autor", "macrosector": "N"},
+"N05": {"value": "actividades_agencias_empleo", "label": "Actividades de agencias de empleo", "macrosector": "N"},
+"N06": {"value": "actividades_agencias_empleo_temporal", "label": "Actividades de agencias de empleo temporal", "macrosector": "N"},
+"N07": {"value": "otras_actividades_dotacion_recursos_humanos", "label": "Otras actividades de dotación de recursos humanos", "macrosector": "N"},
+"N08": {"value": "actividades_agencias_viajes_operadores_turisticos", "label": "Actividades de agencias de viajes y operadores turísticos", "macrosector": "N"},
+"N09": {"value": "otros_servicios_reservas_actividades_conexas", "label": "Otros servicios de reservas y actividades conexas", "macrosector": "N"},
+"N10": {"value": "actividades_seguridad_privada", "label": "Actividades de seguridad privada", "macrosector": "N"},
+"N11": {"value": "actividades_servicios_sistemas_seguridad", "label": "Actividades de servicios de sistemas de seguridad", "macrosector": "N"},
+"N12": {"value": "actividades_investigacion", "label": "Actividades de investigación", "macrosector": "N"},
+"N13": {"value": "actividades_combinadas_apoyo_instalaciones", "label": "Actividades combinadas de apoyo a instalaciones", "macrosector": "N"},
+"N14": {"value": "actividades_limpieza", "label": "Actividades de limpieza", "macrosector": "N"},
+"N15": {"value": "actividades_paisajismo_servicios_mantenimiento_conexos", "label": "Actividades de paisajismo y servicios de mantenimiento conexos", "macrosector": "N"},
+"N16": {"value": "actividades_administrativas_apoyo_oficina", "label": "Actividades administrativas y de apoyo de oficina", "macrosector": "N"},
+"N17": {"value": "actividades_call_center", "label": "Actividades de call‑center", "macrosector": "N"},
+"N18": {"value": "organizacion_convenciones_exposiciones_comerciales", "label": "Organización de convenciones y exposiciones comerciales", "macrosector": "N"},
+
+"O01": {"value": "administracion_estado_politica_economica_social", "label": "Administración del Estado y aplicación de la política económica y social de la comunidad", "macrosector": "O"},
+"O02": {"value": "prestacion_servicios_comunidad_general", "label": "Prestación de servicios a la comunidad en general", "macrosector": "O"},
+"O03": {"value": "actividades_planes_seguridad_social_afiliacion_obligatoria", "label": "Actividades de planes de seguridad social de afiliación obligatoria", "macrosector": "O"},
+
+"P01": {"value": "ensenanza_preescolar_primaria_secundaria", "label": "Enseñanza preescolar, primaria, secundaria científico‑humanista y técnico profesional", "macrosector": "P"},
+"P02": {"value": "ensenanza_superior", "label": "Enseñanza superior", "macrosector": "P"},
+"P03": {"value": "otros_tipos_ensenanza", "label": "Otros tipos de enseñanza", "macrosector": "P"},
+"P04": {"value": "actividades_apoyo_ensenanza", "label": "Actividades de apoyo a la enseñanza", "macrosector": "P"},
+
+"Q01": {"value": "actividades_hospitales_publicos_privados", "label": "Actividades de hospitales públicos y privados", "macrosector": "Q"},
+"Q02": {"value": "actividades_medicos_odontologos", "label": "Actividades de médicos y odontólogos", "macrosector": "Q"},
+"Q03": {"value": "otras_actividades_atencion_salud_humana", "label": "Otras actividades de atención de la salud humana", "macrosector": "Q"},
+"Q04": {"value": "actividades_atencion_enfermeria_instituciones", "label": "Actividades de atención de enfermería en instituciones", "macrosector": "Q"},
+"Q05": {"value": "actividades_atencion_instituciones_discapacidad_edad_otras", "label": "Actividades de atención en instituciones (personas con discapacidad, personas de edad, otras)", "macrosector": "Q"},
+"Q06": {"value": "actividades_asistencia_social_sin_alojamiento", "label": "Actividades de asistencia social sin alojamiento", "macrosector": "Q"},
+
+"R01": {"value": "actividades_creativas_artisticas_entretenimiento", "label": "Actividades creativas, artísticas y de entretenimiento", "macrosector": "R"},
+"R02": {"value": "actividades_bibliotecas_archivos_museos_culturales", "label": "Actividades de bibliotecas, archivos, museos y otras actividades culturales", "macrosector": "R"},
+"R03": {"value": "actividades_juegos_azar_apuestas", "label": "Actividades de juegos de azar y apuestas", "macrosector": "R"},
+"R04": {"value": "actividades_deportivas", "label": "Actividades deportivas", "macrosector": "R"},
+"R05": {"value": "otras_actividades_esparcimiento_recreativas", "label": "Otras actividades de esparcimiento y recreativas", "macrosector": "R"},
+
+"S01": {"value": "actividades_asociaciones_empresariales_profesionales_empleadores", "label": "Actividades de asociaciones empresariales, profesionales y de empleadores", "macrosector": "S"},
+"S02": {"value": "actividades_sindicatos", "label": "Actividades de sindicatos", "macrosector": "S"},
+"S03": {"value": "actividades_otras_asociaciones", "label": "Actividades de otras asociaciones", "macrosector": "S"},
+"S04": {"value": "reparacion_computadores_equipo_comunicaciones_efectos_personales_enseres_domesticos", "label": "Reparación de computadores y equipo de comunicaciones; reparación de efectos personales y enseres domésticos", "macrosector": "S"},
+"S05": {"value": "otras_actividades_servicios_personales", "label": "Otras actividades de servicios personales", "macrosector": "S"},
+
+"T01": {"value": "hogares_empleadores_personal_domestico", "label": "Actividades de los hogares como empleadores de personal doméstico", "macrosector": "T"},
+"T02": {"value": "hogares_productores_bienes_servicios_uso_propio", "label": "Actividades no diferenciadas de los hogares como productores de bienes y servicios para uso propio (incluidas en el mismo grupo funcional)", "macrosector": "T"},
+
+"U01": {"value": "organizaciones_organos_extraterritoriales", "label": "Actividades de organizaciones y órganos extraterritoriales", "macrosector": "U"}
+  }
+    ,
+    "actividad_dict": {
+      "011101": {"value": "011101", "label": "Cultivo de trigo", "sectorial": "A01"},
+      "011102": {"value": "011102", "label": "Cultivo de maíz", "sectorial": "A01"},
+      "011103": {"value": "011103", "label": "Cultivo de avena", "sectorial": "A01"},
+      "011104": {"value": "011104", "label": "Cultivo de cebada", "sectorial": "A01"},
+      "011105": {"value": "011105", "label": "Cultivo de otros cereales (excepto trigo, maíz, avena y cebada)", "sectorial": "A01"},
+      "011106": {"value": "011106", "label": "Cultivo de porotos", "sectorial": "A01"},
+      "011107": {"value": "011107", "label": "Cultivo de lupino", "sectorial": "A01"},
+      "011108": {"value": "011108", "label": "Cultivo de otras legumbres (excepto porotos y lupino)", "sectorial": "A01"},
+      "011109": {"value": "011109", "label": "Cultivo de semillas de raps", "sectorial": "A01"},
+      "011110": {"value": "011110", "label": "Cultivo de semillas de maravilla (girasol)", "sectorial": "A01"},
+      "011111": {"value": "011111", "label": "Cultivo de semillas de cereales, legumbres y oleaginosas (excepto semillas de raps y maravilla)", "sectorial": "A01"},
+      "011200": {"value": "011200", "label": "Cultivo de arroz", "sectorial": "A01"},
+      "01301": {"value": "01301", "label": "Cultivo de papas", "sectorial": "A01"},
+      "01302": {"value": "01302", "label": "Cultivo de camotes", "sectorial": "A01"},
+      "01303": {"value": "01303", "label": "Cultivo de otros tubérculos (excepto papas y camotes)", "sectorial": "A01"},
+      "01304": {"value": "01304", "label": "Cultivo de remolacha azucarera", "sectorial": "A01"},
+      "01305": {"value": "01305", "label": "Cultivo de semillas de hortalizas", "sectorial": "A01"},
+      "01306": {"value": "01306", "label": "Cultivo de hortalizas y melones", "sectorial": "A01"},
+      "01400": {"value": "01400", "label": "Cultivo de caña de azúcar", "sectorial": "A01"},
+      "01500": {"value": "01500", "label": "Cultivo de tabaco", "sectorial": "A01"},
+      "01600": {"value": "01600", "label": "Cultivo de plantas de fibra", "sectorial": "A01"},
+      "01901": {"value": "01901", "label": "Cultivo de flores", "sectorial": "A01"},
+      "01902": {"value": "01902", "label": "Cultivos forrajeros en praderas mejoradas o sembradas; cultivos suplementarios forrajeros", "sectorial": "A01"},
+      "01903": {"value": "01903", "label": "Cultivos de semillas de flores; cultivo de semillas de plantas forrajeras", "sectorial": "A01"}
+      ,
+      "012111": {"value": "012111", "label": "Cultivo de uva destinada a la producción de pisco y aguardiente", "sectorial": "A02"},
+      "012112": {"value": "012112", "label": "Cultivo de uva destinada a la producción de vino", "sectorial": "A02"},
+       
+      "012200": {"value": "012200", "label": "Cultivo de frutas tropicales y subtropicales (incluye el cultivo de paltas)", "sectorial": "A02"},
+      "012300": {"value": "012300", "label": "Cultivo de cítricos", "sectorial": "A02"},
+      "012400": {"value": "012400", "label": "Cultivo de frutas de pepita y de hueso", "sectorial": "A02"},
+      "012501": {"value": "012501", "label": "Cultivo de semillas de frutas", "sectorial": "A02"},
+      "012502": {"value": "012502", "label": "Cultivo de otros frutos y nueces de árboles y arbustos", "sectorial": "A02"},
+      "012600": {"value": "012600", "label": "Cultivo de frutos oleaginosos (incluye el cultivo de aceitunas)", "sectorial": "A02"},
+      "012700": {"value": "012700", "label": "Cultivo de plantas con las que se preparan bebidas (incluye el cultivo de café, té y mate)", "sectorial": "A02"},
+      "012801": {"value": "012801", "label": "Cultivo de especias", "sectorial": "A02"},
+      "012802": {"value": "012802", "label": "Cultivo de plantas aromáticas, medicinales y farmacéuticas", "sectorial": "A02"},
+      "012900": {"value": "012900", "label": "Cultivo de otras plantas perennes", "sectorial": "A02"},
+      "013000": {"value": "013000", "label": "Cultivo de plantas vivas incluida la producción en viveros (excepto viveros forestales)", "sectorial": "A03"},
+      "014101": {"value": "014101", "label": "Cría de ganado bovino para la producción lechera", "sectorial": "A03"},
+      "014102": {"value": "014102", "label": "Cría de ganado bovino para la producción de carne o como ganado reproductor", "sectorial": "A03"},
+      "014200": {"value": "014200", "label": "Cría de caballos y otros equinos", "sectorial": "A03"},
+      "014300": {"value": "014300", "label": "Cría de llamas, alpacas, vicuñas, guanacos y otros camélidos", "sectorial": "A03"},
+      "014410": {"value": "014410", "label": "Cría de ovejas (ovinos)", "sectorial": "A03"},
+      "014420": {"value": "014420", "label": "Cría de cabras (caprinos)", "sectorial": "A03"},
+      "014500": {"value": "014500", "label": "Cría de cerdos", "sectorial": "A03"},
+      "014601": {"value": "014601", "label": "Cría de aves de corral para la producción de carne", "sectorial": "A03"},
+      "014602": {"value": "014602", "label": "Cría de aves de corral para la producción de huevos", "sectorial": "A03"},
+      "014901": {"value": "014901", "label": "Apicultura", "sectorial": "A03"},
+      "014909": {"value": "014909", "label": "Cría de otros animales n.c.p.", "sectorial": "A03"}
+      ,
+      "015000": {"value": "015000", "label": "Cultivo de productos agrícolas en combinación con la cría de animales (explotación mixta)", "sectorial": "A04"},
+
+       
+  "016100": {"value": "016100", "label": "Actividades de apoyo a la agricultura", "sectorial": "A06"},
+  "016200": {"value": "016200", "label": "Actividades de apoyo a la ganadería", "sectorial": "A06"},
+  "016300": {"value": "016300", "label": "Actividades poscosecha", "sectorial": "A06"},
+  "016400": {"value": "016400", "label": "Tratamiento de semillas para propagación", "sectorial": "A06"},
+  "017000": {"value": "017000", "label": "Caza ordinaria y mediante trampas y actividades de servicios conexas", "sectorial": "A07"},
+  "021001": {"value": "021001", "label": "Explotación de viveros forestales", "sectorial": "A08"},
+  "021002": {"value": "021002", "label": "Silvicultura y otras actividades forestales (excepto explotación de viveros forestales)", "sectorial": "A08"},
+  "022000": {"value": "022000", "label": "Extracción de madera", "sectorial": "A09"},
+  "023000": {"value": "023000", "label": "Recolección de productos forestales distintos de la madera", "sectorial": "A10"},
+  "024001": {"value": "024001", "label": "Servicios de forestación a cambio de una retribución o por contrata", "sectorial": "A11"},
+  "024002": {"value": "024002", "label": "Servicios de corta de madera a cambio de una retribución o por contrata", "sectorial": "A11"},
+  "024003": {"value": "024003", "label": "Servicios de extinción y prevención de incendios forestales", "sectorial": "A11"},
+  "024009": {"value": "024009", "label": "Otros servicios de apoyo a la silvicultura n.c.p.", "sectorial": "A11"}
+  ,
+  "031110": {"value": "031110", "label": "Pesca marítima industrial, excepto de barcos factoría", "sectorial": "A12"},
+  "031120": {"value": "031120", "label": "Pesca marítima artesanal", "sectorial": "A12"},
+  "031130": {"value": "031130", "label": "Recolección y extracción de productos marinos", "sectorial": "A12"},
+  "031140": {"value": "031140", "label": "Servicios relacionados con la pesca marítima", "sectorial": "A12"},
+  "031200": {"value": "031200", "label": "Pesca de agua dulce", "sectorial": "A12"},
+  "032110": {"value": "032110", "label": "Cultivo y crianza de peces marinos", "sectorial": "A13"},
+  "032120": {"value": "032120", "label": "Cultivo, reproducción y manejo de algas marinas", "sectorial": "A13"},
+  "032130": {"value": "032130", "label": "Reproducción y cría de moluscos, crustáceos y gusanos marinos", "sectorial": "A13"},
+  "032140": {"value": "032140", "label": "Servicios relacionados con la acuicultura marina", "sectorial": "A13"},
+  "032200": {"value": "032200", "label": "Acuicultura de agua dulce", "sectorial": "A13"},
+
+  "040000": {"value": "040000", "label": "Extracción y procesamiento de cobre", "sectorial": "B01"},
+  "051000": {"value": "051000", "label": "Extracción de carbón de piedra", "sectorial": "B02"},
+  "052000": {"value": "052000", "label": "Extracción de lignito", "sectorial": "B03"},
+  "061000": {"value": "061000", "label": "Extracción de petróleo crudo", "sectorial": "B04"},
+  "062000": {"value": "062000", "label": "Extracción de gas natural", "sectorial": "B05"},
+  "071000": {"value": "071000", "label": "Extracción de minerales de hierro", "sectorial": "B06"},
+  "072100": {"value": "072100", "label": "Extracción de minerales de uranio y torio", "sectorial": "B07"},
+  "072910": {"value": "072910", "label": "Extracción de oro y plata", "sectorial": "B07"},
+  "072991": {"value": "072991", "label": "Extracción de zinc y plomo", "sectorial": "B07"},
+  "072992": {"value": "072992", "label": "Extracción de manganeso", "sectorial": "B07"},
+  "072999": {"value": "072999", "label": "Extracción de otros minerales metalíferos no ferrosos n.c.p. (excepto zinc, plomo y manganeso)", "sectorial": "B07"}
+  ,
+  "089110": {"value": "089110", "label": "Extracción y procesamiento de litio", "sectorial": "B08"},
+  "089190": {"value": "089190", "label": "Extracción de minerales para la fabricación de abonos y productos químicos n.c.p.", "sectorial": "B08"},
+  "089200": {"value": "089200", "label": "Extracción de turba", "sectorial": "B08"},
+  "089300": {"value": "089300", "label": "Extracción de sal", "sectorial": "B08"},
+  "089900": {"value": "089900", "label": "Explotación de otras minas y canteras n.c.p.", "sectorial": "B08"},
+  "091001": {"value": "091001", "label": "Actividades de apoyo para la extracción de petróleo y gas natural prestados por empresas", "sectorial": "B09"},
+  "091002": {"value": "091002", "label": "Actividades de apoyo para la extracción de petróleo y gas natural prestados por profesionales", "sectorial": "B09"},
+  "099001": {"value": "099001", "label": "Actividades de apoyo para la explotación de otras minas y canteras prestados por empresas", "sectorial": "B10"},
+  "099002": {"value": "099002", "label": "Actividades de apoyo para la explotación de otras minas y canteras prestados por profesionales", "sectorial": "B10"}
+  ,
+
+  "101011": {"value": "101011", "label": "EXPLOTACIÓN DE MATADEROS DE BOVINOS, OVINOS, EQUINOS, CAPRINOS, PORCINOS Y CAMÉLIDOS", "sectorial": "C01"},
+  "101019": {"value": "101019", "label": "EXPLOTACIÓN DE MATADEROS DE AVES Y DE OTROS TIPOS DE ANIMALES N.C.P.", "sectorial": "C01"},
+  "101020": {"value": "101020", "label": "ELABORACIÓN Y CONSERVACIÓN DE CARNE Y PRODUCTOS CÁRNICOS", "sectorial": "C01"},
+  "102010": {"value": "102010", "label": "PRODUCCIÓN DE HARINA DE PESCADO", "sectorial": "C02"},
+  "102020": {"value": "102020", "label": "ELABORACIÓN Y CONSERVACIÓN DE SALMÓNIDOS", "sectorial": "C02"},
+  "102030": {"value": "102030", "label": "ELABORACIÓN Y CONSERVACIÓN DE OTROS PESCADOS, EN PLANTAS EN TIERRA (EXCEPTO BARCOS FACTORÍA)", "sectorial": "C02"},
+  "102040": {"value": "102040", "label": "ELABORACIÓN Y CONSERVACIÓN DE CRUSTÁCEOS, MOLUSCOS Y OTROS PRODUCTOS ACUÁTICOS, EN PLANTAS EN TIERRA", "sectorial": "C02"},
+  "102050": {"value": "102050", "label": "ACTIVIDADES DE ELABORACIÓN Y CONSERVACIÓN DE PESCADO, REALIZADAS EN BARCOS FACTORÍA", "sectorial": "C02"},
+  "102060": {"value": "102060", "label": "ELABORACIÓN Y PROCESAMIENTO DE ALGAS", "sectorial": "C02"},
+  "103000": {"value": "103000", "label": "ELABORACIÓN Y CONSERVACIÓN DE FRUTAS, LEGUMBRES Y HORTALIZAS", "sectorial": "C03"},
+  "104000": {"value": "104000", "label": "ELABORACIÓN DE ACEITES Y GRASAS DE ORIGEN VEGETAL Y ANIMAL (EXCEPTO ELABORACIÓN DE MANTEQUILLA)", "sectorial": "C04"},
+  "105000": {"value": "105000", "label": "ELABORACIÓN DE PRODUCTOS LÁCTEOS", "sectorial": "C05"},
+  "106101": {"value": "106101", "label": "MOLIENDA DE TRIGO: PRODUCCIÓN DE HARINA, SÉMOLA Y GRÁNULOS", "sectorial": "C06"},
+  "106102": {"value": "106102", "label": "MOLIENDA DE ARROZ: PRODUCCIÓN DE HARINA DE ARROZ", "sectorial": "C06"},
+  "106109": {"value": "106109", "label": "ELABORACIÓN DE OTROS PRODUCTOS DE MOLINERÍA N.C.P.", "sectorial": "C06"},
+  "106200": {"value": "106200", "label": "ELABORACIÓN DE ALMIDONES Y PRODUCTOS DERIVADOS DEL ALMIDÓN", "sectorial": "C06"},
+  "107101": {"value": "107101", "label": "Elaboración de productos de panadería", "sectorial": "C07"},
+  "107102": {"value": "107102", "label": "Elaboración de pastas alimenticias", "sectorial": "C07"},
+  "107103": {"value": "107103", "label": "Elaboración de azúcar", "sectorial": "C07"},
+  "107104": {"value": "107104", "label": "Elaboración de cacao, chocolate y productos de confitería", "sectorial": "C07"},
+  "107105": {"value": "107105", "label": "Elaboración de café, té y yerba mate", "sectorial": "C07"},
+  "107109": {"value": "107109", "label": "Elaboración de otros productos alimenticios n.c.p.", "sectorial": "C07"},
+  "108000": {"value": "108000", "label": "Elaboración de piensos preparados para animales", "sectorial": "C08"},
+  "110100": {"value": "110100", "label": "Elaboración de bebidas alcohólicas", "sectorial": "C09"},
+  "110200": {"value": "110200", "label": "Elaboración de bebidas no alcohólicas", "sectorial": "C09"},
+  "120000": {"value": "120000", "label": "Elaboración de productos de tabaco", "sectorial": "C10"},
+  "131100": {"value": "131100", "label": "PREPARACIÓN E HILATURA DE FIBRAS TEXTILES", "sectorial": "C11"},
+  "131200": {"value": "131200", "label": "TEJEDURA DE PRODUCTOS TEXTILES", "sectorial": "C11"},
+  "131300": {"value": "131300", "label": "ACABADO DE PRODUCTOS TEXTILES", "sectorial": "C11"},
+  "139100": {"value": "139100", "label": "FABRICACIÓN DE TEJIDOS DE PUNTO Y GANCHILLO", "sectorial": "C12"},
+  "139200": {"value": "139200", "label": "FABRICACIÓN DE ARTÍCULOS CONFECCIONADOS DE MATERIALES TEXTILES, EXCEPTO PRENDAS DE VESTIR", "sectorial": "C12"},
+  "139300": {"value": "139300", "label": "FABRICACIÓN DE TAPICES Y ALFOMBRAS", "sectorial": "C12"},
+  "139400": {"value": "139400", "label": "FABRICACIÓN DE CUERDAS, CORDELES, BRAMANTES Y REDES", "sectorial": "C12"},
+  "139900": {"value": "139900", "label": "FABRICACIÓN DE OTROS PRODUCTOS TEXTILES N.C.P.", "sectorial": "C12"},
+  "141001": {"value": "141001", "label": "FABRICACIÓN DE PRENDAS DE VESTIR DE MATERIALES TEXTILES Y SIMILARES", "sectorial": "C13"},
+  "141002": {"value": "141002", "label": "FABRICACIÓN DE PRENDAS DE VESTIR DE CUERO NATURAL O ARTIFICIAL", "sectorial": "C13"},
+  "141003": {"value": "141003", "label": "FABRICACIÓN DE ACCESORIOS DE VESTIR", "sectorial": "C13"},
+  "141004": {"value": "141004", "label": "FABRICACIÓN DE ROPA DE TRABAJO", "sectorial": "C13"},
+  "142000": {"value": "142000", "label": "FABRICACIÓN DE ARTÍCULOS DE PIEL", "sectorial": "C14"},
+  "143000": {"value": "143000", "label": "FABRICACIÓN DE ARTÍCULOS DE PUNTO Y GANCHILLO", "sectorial": "C15"},
+  "151100": {"value": "151100", "label": "CURTIDO Y ADOBO DE CUEROS; ADOBO Y TEÑIDO DE PIELES", "sectorial": "C16"},
+  "151200": {"value": "151200", "label": "FABRICACIÓN DE MALETAS, BOLSOS Y ARTÍCULOS SIMILARES, ARTÍCULOS DE TALABARTERÍA Y GUARNICIONERÍA", "sectorial": "C16"},
+  "152000": {"value": "152000", "label": "FABRICACIÓN DE CALZADO", "sectorial": "C17"},
+
+ "161000": {"value": "161000", "label": "ASERRADO Y ACEPILLADURA DE MADERA", "sectorial": "C18"},
+
+  "162100": {"value": "162100", "label": "FABRICACIÓN DE HOJAS DE MADERA PARA ENCHAPADO Y TABLEROS A BASE DE MADERA", "sectorial": "C19"},
+  "162200": {"value": "162200", "label": "FABRICACIÓN DE PARTES Y PIEZAS DE CARPINTERÍA PARA EDIFICIOS Y CONSTRUCCIONES", "sectorial": "C19"},
+  "162300": {"value": "162300", "label": "FABRICACIÓN DE RECIPIENTES DE MADERA", "sectorial": "C19"},
+  "162900": {"value": "162900", "label": "FABRICACIÓN DE OTROS PRODUCTOS DE MADERA, DE ARTÍCULOS DE CORCHO, PAJA Y MATERIALES TRENZABLES", "sectorial": "C19"},
+
+  "170110": {"value": "170110", "label": "FABRICACIÓN DE CELULOSA Y OTRAS PASTAS DE MADERA", "sectorial": "C20"},
+  "170190": {"value": "170190", "label": "FABRICACIÓN DE PAPEL Y CARTÓN PARA SU POSTERIOR USO INDUSTRIAL N.C.P.", "sectorial": "C20"},
+  "170200": {"value": "170200", "label": "FABRICACIÓN DE PAPEL Y CARTÓN ONDULADO Y DE ENVASES DE PAPEL Y CARTÓN", "sectorial": "C20"},
+  "170900": {"value": "170900", "label": "FABRICACIÓN DE OTROS ARTÍCULOS DE PAPEL Y CARTÓN", "sectorial": "C20"},
+
+  "181101": {"value": "181101", "label": "IMPRESIÓN DE LIBROS", "sectorial": "C21"},
+  "181109": {"value": "181109", "label": "OTRAS ACTIVIDADES DE IMPRESIÓN N.C.P.", "sectorial": "C21"},
+  "181200": {"value": "181200", "label": "ACTIVIDADES DE SERVICIOS RELACIONADAS CON LA IMPRESIÓN", "sectorial": "C21"},
+
+  "182000": {"value": "182000", "label": "REPRODUCCIÓN DE GRABACIONES", "sectorial": "C22"},
+
+  "191000": {"value": "191000", "label": "FABRICACIÓN DE PRODUCTOS DE HORNOS DE COQUE", "sectorial": "C23"},
+
+  "192000": {"value": "192000", "label": "FABRICACIÓN DE PRODUCTOS DE LA REFINACIÓN DEL PETRÓLEO", "sectorial": "C24"},
+
+ "201101": {"value": "201101", "label": "FABRICACIÓN DE CARBÓN VEGETAL (EXCEPTO ACTIVADO); FABRICACIÓN DE BRIQUETAS DE CARBÓN VEGETAL", "sectorial": "C25"},
+  "201109": {"value": "201109", "label": "FABRICACIÓN DE OTRAS SUSTANCIAS QUÍMICAS BÁSICAS N.C.P.", "sectorial": "C25"},
+  "201200": {"value": "201200", "label": "FABRICACIÓN DE ABONOS Y COMPUESTOS DE NITRÓGENO", "sectorial": "C25"},
+  "201300": {"value": "201300", "label": "FABRICACIÓN DE PLÁSTICOS Y CAUCHO SINTÉTICO EN FORMAS PRIMARIAS", "sectorial": "C25"},
+
+  "202100": {"value": "202100", "label": "FABRICACIÓN DE PLAGUICIDAS Y OTROS PRODUCTOS QUÍMICOS DE USO AGROPECUARIO", "sectorial": "C26"},
+  "202200": {"value": "202200", "label": "FABRICACIÓN DE PINTURAS, BARNICES Y PRODUCTOS DE REVESTIMIENTO, TINTAS DE IMPRENTA Y MASILLAS", "sectorial": "C26"},
+  "202300": {"value": "202300", "label": "FABRICACIÓN DE JABONES Y DETERGENTES, PREPARADOS PARA LIMPIAR, PERFUMES Y PREPARADOS DE TOCADOR", "sectorial": "C26"},
+  "202901": {"value": "202901", "label": "FABRICACIÓN DE EXPLOSIVOS Y PRODUCTOS PIROTÉCNICOS", "sectorial": "C26"},
+  "202909": {"value": "202909", "label": "FABRICACIÓN DE OTROS PRODUCTOS QUÍMICOS N.C.P.", "sectorial": "C26"},
+
+  "203000": {"value": "203000", "label": "FABRICACIÓN DE FIBRAS ARTIFICIALES", "sectorial": "C27"},
+
+  "210000": {"value": "210000", "label": "FABRICACIÓN DE PRODUCTOS FARMACÉUTICOS, SUSTANCIAS QUÍMICAS MEDICINALES Y PRODUCTOS BOTÁNICOS", "sectorial": "C28"},
+
+  "221100": {"value": "221100", "label": "FABRICACIÓN DE CUBIERTAS Y CÁMARAS DE CAUCHO; RECAUCHUTADO Y RENOVACIÓN DE CUBIERTAS DE CAUCHO", "sectorial": "C29"},
+  "221900": {"value": "221900", "label": "FABRICACIÓN DE OTROS PRODUCTOS DE CAUCHO", "sectorial": "C29"},
+
+  "222000": {"value": "222000", "label": "FABRICACIÓN DE PRODUCTOS DE PLÁSTICO", "sectorial": "C30"},
+
+ "239100": {"value": "239100", "label": "FABRICACIÓN DE PRODUCTOS REFRACTARIOS", "sectorial": "C32"},
+  "239200": {"value": "239200", "label": "FABRICACIÓN DE MATERIALES DE CONSTRUCCIÓN DE ARCILLA", "sectorial": "C32"},
+  "239300": {"value": "239300", "label": "FABRICACIÓN DE OTROS PRODUCTOS DE PORCELANA Y DE CERÁMICA", "sectorial": "C32"},
+  "239400": {"value": "239400", "label": "FABRICACIÓN DE CEMENTO, CAL Y YESO", "sectorial": "C32"},
+  "239500": {"value": "239500", "label": "FABRICACIÓN DE ARTÍCULOS DE HORMIGÓN, CEMENTO Y YESO", "sectorial": "C32"},
+  "239600": {"value": "239600", "label": "CORTE, TALLA Y ACABADO DE LA PIEDRA", "sectorial": "C32"},
+  "239900": {"value": "239900", "label": "FABRICACIÓN DE OTROS PRODUCTOS MINERALES NO METÁLICOS N.C.P.", "sectorial": "C32"},
+
+  "241000": {"value": "241000", "label": "INDUSTRIAS BÁSICAS DE HIERRO Y ACERO", "sectorial": "C33"},
+
+  "242001": {"value": "242001", "label": "FABRICACIÓN DE PRODUCTOS PRIMARIOS DE COBRE", "sectorial": "C34"},
+  "242002": {"value": "242002", "label": "FABRICACIÓN DE PRODUCTOS PRIMARIOS DE ALUMINIO", "sectorial": "C34"},
+  "242009": {"value": "242009", "label": "FABRICACIÓN DE PRODUCTOS PRIMARIOS DE METALES PRECIOSOS Y DE OTROS METALES NO FERROSOS N.C.P.", "sectorial": "C34"},
+
+  "243100": {"value": "243100", "label": "FUNDICIÓN DE HIERRO Y ACERO", "sectorial": "C35"},
+  "243200": {"value": "243200", "label": "FUNDICIÓN DE METALES NO FERROSOS", "sectorial": "C35"},
+
+"251100": {"value": "251100", "label": "FABRICACIÓN DE PRODUCTOS METÁLICOS PARA USO ESTRUCTURAL", "sectorial": "C36"},
+"251201": {"value": "251201", "label": "FABRICACIÓN DE RECIPIENTES DE METAL PARA GASES COMPRIMIDOS O LICUADOS", "sectorial": "C36"},
+"251209": {"value": "251209", "label": "FABRICACIÓN DE TANQUES, DEPÓSITOS Y RECIPIENTES DE METAL N.C.P.", "sectorial": "C36"},
+"251300": {"value": "251300", "label": "FABRICACIÓN DE GENERADORES DE VAPOR, EXCEPTO CALDERAS DE AGUA CALIENTE PARA CALEFACCIÓN CENTRAL", "sectorial": "C36"},
+
+  "252000": {
+    "value": "252000",
+    "label": "FABRICACIÓN DE ARMAS Y MUNICIONES",
+    "sectorial": "C37"
+  },
+
+  "259100": {
+    "value": "259100",
+    "label": "FORJA, PRENSADO, ESTAMPADO Y LAMINADO DE METALES; PULVIMETALURGIA",
+    "sectorial": "C38"
+  },
+  "259200": {
+    "value": "259200",
+    "label": "TRATAMIENTO Y REVESTIMIENTO DE METALES; MAQUINADO",
+    "sectorial": "C38"
+  },
+  "259300": {
+    "value": "259300",
+    "label": "FABRICACIÓN DE ARTÍCULOS DE CUCHILLERÍA, HERRAMIENTAS DE MANO Y ARTÍCULOS DE FERRETERÍA",
+    "sectorial": "C38"
+  },
+  "259900": {
+    "value": "259900",
+    "label": "FABRICACIÓN DE OTROS PRODUCTOS ELABORADOS DE METAL N.C.P.",
+    "sectorial": "C38"
+  },
+
+  "261000": {
+    "value": "261000",
+    "label": "FABRICACIÓN DE COMPONENTES Y TABLEROS ELECTRÓNICOS",
+    "sectorial": "C39"
+  },
+
+  "262000": {
+    "value": "262000",
+    "label": "FABRICACIÓN DE COMPUTADORES Y EQUIPO PERIFÉRICO",
+    "sectorial": "C40"
+  },
+
+  "263000": {
+    "value": "263000",
+    "label": "FABRICACIÓN DE EQUIPO DE COMUNICACIONES",
+    "sectorial": "C41"
+  },
+
+  "264000": {
+    "value": "264000",
+    "label": "FABRICACIÓN DE APARATOS ELECTRÓNICOS DE CONSUMO",
+    "sectorial": "C42"
+  },
+
+  "265100": {
+    "value": "265100",
+    "label": "FABRICACIÓN DE EQUIPO DE MEDICIÓN, PRUEBA, NAVEGACIÓN Y CONTROL",
+    "sectorial": "C43"
+  },
+  "265200": {
+    "value": "265200",
+    "label": "FABRICACIÓN DE RELOJES",
+    "sectorial": "C43"
+  },
+
+  "266000": {
+    "value": "266000",
+    "label": "FABRICACIÓN DE EQUIPO DE IRRADIACIÓN Y EQUIPO ELECTRÓNICO DE USO MÉDICO Y TERAPÉUTICO",
+    "sectorial": "C44"
+  },
+
+  "267000": {
+    "value": "267000",
+    "label": "FABRICACIÓN DE INSTRUMENTOS ÓPTICOS Y EQUIPO FOTOGRÁFICO",
+    "sectorial": "C45"
+  },
+
+  "268000": {
+    "value": "268000",
+    "label": "FABRICACIÓN DE SOPORTES MAGNÉTICOS Y ÓPTICOS",
+    "sectorial": "C46"
+  },
+
+  "271000": {
+    "value": "271000",
+    "label": "FABRICACIÓN DE MOTORES, GENERADORES Y TRANSFORMADORES ELÉCTRICOS, APARATOS DE DISTRIBUCIÓN Y CONTROL",
+    "sectorial": "C47"
+  },
+
+  "272000": {
+    "value": "272000",
+    "label": "FABRICACIÓN DE PILAS, BATERÍAS Y ACUMULADORES",
+    "sectorial": "C48"
+  },
+
+  "273100": {
+    "value": "273100",
+    "label": "FABRICACIÓN DE CABLES DE FIBRA ÓPTICA",
+    "sectorial": "C49"
+  },
+  "273200": {
+    "value": "273200",
+    "label": "FABRICACIÓN DE OTROS HILOS Y CABLES ELÉCTRICOS",
+    "sectorial": "C49"
+  },
+  "273300": {
+    "value": "273300",
+    "label": "FABRICACIÓN DE DISPOSITIVOS DE CABLEADO",
+    "sectorial": "C49"
+  },
+
+  "274000": {
+    "value": "274000",
+    "label": "FABRICACIÓN DE EQUIPO ELÉCTRICO DE ILUMINACIÓN",
+    "sectorial": "C50"
+  },
+
+  "275000": {
+    "value": "275000",
+    "label": "FABRICACIÓN DE APARATOS DE USO DOMÉSTICO",
+    "sectorial": "C51"
+  },
+
+  "279000": {
+    "value": "279000",
+    "label": "FABRICACIÓN DE OTROS TIPOS DE EQUIPO ELÉCTRICO",
+    "sectorial": "C52"
+  },
+
+  "281100": {
+    "value": "281100",
+    "label": "FABRICACIÓN DE MOTORES Y TURBINAS, EXCEPTO PARA AERONAVES, VEHÍCULOS AUTOMOTORES Y MOTOCICLETAS",
+    "sectorial": "C53"
+  },
+  "281200": {
+    "value": "281200",
+    "label": "FABRICACIÓN DE EQUIPO DE PROPULSIÓN DE FLUIDOS",
+    "sectorial": "C53"
+  },
+  "281300": {
+    "value": "281300",
+    "label": "FABRICACIÓN DE OTRAS BOMBAS, COMPRESORES, GRIFOS Y VÁLVULAS",
+    "sectorial": "C53"
+  },
+  "281400": {
+    "value": "281400",
+    "label": "FABRICACIÓN DE COJINETES, ENGRANAJES, TRENES DE ENGRANAJES Y PIEZAS DE TRANSMISIÓN",
+    "sectorial": "C53"
+  },
+  "281500": {
+    "value": "281500",
+    "label": "FABRICACIÓN DE HORNOS, CALDERAS Y QUEMADORES",
+    "sectorial": "C53"
+  },
+  "281600": {
+    "value": "281600",
+    "label": "FABRICACIÓN DE EQUIPO DE ELEVACIÓN Y MANIPULACIÓN",
+    "sectorial": "C53"
+  },
+  "281700": {
+    "value": "281700",
+    "label": "FABRICACIÓN DE MAQUINARIA Y EQUIPO DE OFICINA (EXCEPTO COMPUTADORES Y EQUIPO PERIFÉRICO)",
+    "sectorial": "C53"
+  },
+  "281800": {
+    "value": "281800",
+    "label": "FABRICACIÓN DE HERRAMIENTAS DE MANO MOTORIZADAS",
+    "sectorial": "C53"
+  },
+  "281900": {
+    "value": "281900",
+    "label": "FABRICACIÓN DE OTROS TIPOS DE MAQUINARIA DE USO GENERAL",
+    "sectorial": "C53"
+  },
+  "282100": {
+    "value": "282100",
+    "label": "FABRICACIÓN DE MAQUINARIA AGROPECUARIA Y FORESTAL",
+    "sectorial": "C54"
+  },
+  "282200": {
+    "value": "282200",
+    "label": "FABRICACIÓN DE MAQUINARIA PARA LA CONFORMACIÓN DE METALES Y DE MÁQUINAS HERRAMIENTA",
+    "sectorial": "C54"
+  },
+  "282300": {
+    "value": "282300",
+    "label": "FABRICACIÓN DE MAQUINARIA METALÚRGICA",
+    "sectorial": "C54"
+  },
+  "282400": {
+    "value": "282400",
+    "label": "FABRICACIÓN DE MAQUINARIA PARA LA EXPLOTACIÓN DE MINAS Y CANTERAS Y PARA OBRAS DE CONSTRUCCIÓN",
+    "sectorial": "C54"
+  },
+  "282500": {
+    "value": "282500",
+    "label": "FABRICACIÓN DE MAQUINARIA PARA LA ELABORACIÓN DE ALIMENTOS, BEBIDAS Y TABACO",
+    "sectorial": "C54"
+  },
+  "282600": {
+    "value": "282600",
+    "label": "FABRICACIÓN DE MAQUINARIA PARA LA ELABORACIÓN DE PRODUCTOS TEXTILES, PRENDAS DE VESTIR Y CUEROS",
+    "sectorial": "C54"
+  },
+  "282900": {
+    "value": "282900",
+    "label": "FABRICACIÓN DE OTROS TIPOS DE MAQUINARIA DE USO ESPECIAL",
+    "sectorial": "C54"
+  },
+
+  "291000": {
+    "value": "291000",
+    "label": "FABRICACIÓN DE VEHÍCULOS AUTOMOTORES",
+    "sectorial": "C55"
+  },
+
+  "292000": {
+    "value": "292000",
+    "label": "FABRICACIÓN DE CARROCERÍAS PARA VEHÍCULOS AUTOMOTORES; FABRICACIÓN DE REMOLQUES Y SEMIRREMOLQUES",
+    "sectorial": "C56"
+  },
+
+  "293000": {
+    "value": "293000",
+    "label": "FABRICACIÓN DE PARTES, PIEZAS Y ACCESORIOS PARA VEHÍCULOS AUTOMOTORES",
+    "sectorial": "C57"
+  },
+
+  "301100": {
+    "value": "301100",
+    "label": "CONSTRUCCIÓN DE BUQUES, EMBARCACIONES MENORES Y ESTRUCTURAS FLOTANTES",
+    "sectorial": "C58"
+  },
+  "301200": {
+    "value": "301200",
+    "label": "CONSTRUCCIÓN DE EMBARCACIONES DE RECREO Y DEPORTE",
+    "sectorial": "C58"
+  },
+
+  "302000": {
+    "value": "302000",
+    "label": "FABRICACIÓN DE LOCOMOTORAS Y MATERIAL RODANTE",
+    "sectorial": "C59"
+  },
+
+  "303000": {
+    "value": "303000",
+    "label": "FABRICACIÓN DE AERONAVES, NAVES ESPACIALES Y MAQUINARIA CONEXA",
+    "sectorial": "C60"
+  },
+
+  "304000": {
+    "value": "304000",
+    "label": "FABRICACIÓN DE VEHÍCULOS MILITARES DE COMBATE",
+    "sectorial": "C61"
+  },
+
+  "309100": {
+    "value": "309100",
+    "label": "FABRICACIÓN DE MOTOCICLETAS",
+    "sectorial": "C62"
+  },
+  "309200": {
+    "value": "309200",
+    "label": "FABRICACIÓN DE BICICLETAS Y DE SILLAS DE RUEDAS",
+    "sectorial": "C62"
+  },
+  "309900": {
+    "value": "309900",
+    "label": "FABRICACIÓN DE OTROS TIPOS DE EQUIPO DE TRANSPORTE N.C.P.",
+    "sectorial": "C62"
+  },
+
+  "310001": {
+    "value": "310001",
+    "label": "FABRICACIÓN DE MUEBLES PRINCIPALMENTE DE MADERA",
+    "sectorial": "C63"
+  },
+  "310009": {
+    "value": "310009",
+    "label": "FABRICACIÓN DE COLCHONES; FABRICACIÓN DE OTROS MUEBLES N.C.P.",
+    "sectorial": "C63"
+  },
+
+  "321100": {
+    "value": "321100",
+    "label": "FABRICACIÓN DE JOYAS Y ARTÍCULOS CONEXOS",
+    "sectorial": "C64"
+  },
+  "321200": {
+    "value": "321200",
+    "label": "FABRICACIÓN DE BISUTERÍA Y ARTÍCULOS CONEXOS",
+    "sectorial": "C64"
+  },
+
+  "322000": {
+    "value": "322000",
+    "label": "FABRICACIÓN DE INSTRUMENTOS MUSICALES",
+    "sectorial": "C65"
+  },
+
+  "323000": {
+    "value": "323000",
+    "label": "FABRICACIÓN DE ARTÍCULOS DE DEPORTE",
+    "sectorial": "C66"
+  },
+
+  "324000": {
+    "value": "324000",
+    "label": "FABRICACIÓN DE JUEGOS Y JUGUETES",
+    "sectorial": "C67"
+  },
+
+  "325001": {
+    "value": "325001",
+    "label": "ACTIVIDADES DE LABORATORIOS DENTALES",
+    "sectorial": "C68"
+  },
+  "325009": {
+    "value": "325009",
+    "label": "FABRICACIÓN DE INSTRUMENTOS Y MATERIALES MÉDICOS, OFTALMOLÓGICOS Y ODONTOLÓGICOS N.C.P.",
+    "sectorial": "C68"
+  },
+
+  "329000": {
+    "value": "329000",
+    "label": "OTRAS INDUSTRIAS MANUFACTURERAS N.C.P.",
+    "sectorial": "C69"
+  },
+
+  "331100": {
+    "value": "331100",
+    "label": "REPARACIÓN DE PRODUCTOS ELABORADOS DE METAL",
+    "sectorial": "C70"
+  },
+  "331201": {
+    "value": "331201",
+    "label": "REPARACIÓN DE MAQUINARIA AGROPECUARIA Y FORESTAL",
+    "sectorial": "C70"
+  },
+  "331202": {
+    "value": "331202",
+    "label": "REPARACIÓN DE MAQUINARIA METALÚRGICA, PARA LA MINERÍA, EXTRACCIÓN DE PETRÓLEO Y PARA LA CONSTRUCCIÓN",
+    "sectorial": "C70"
+  },
+  "331203": {
+    "value": "331203",
+    "label": "REPARACIÓN DE MAQUINARIA PARA LA ELABORACIÓN DE ALIMENTOS, BEBIDAS Y TABACO",
+    "sectorial": "C70"
+  },
+  "331204": {
+    "value": "331204",
+    "label": "REPARACIÓN DE MAQUINARIA PARA PRODUCIR TEXTILES, PRENDAS DE VESTIR, ARTÍCULOS DE CUERO Y CALZADO",
+    "sectorial": "C70"
+  },
+  "331209": {
+    "value": "331209",
+    "label": "REPARACIÓN DE OTRO TIPO DE MAQUINARIA Y EQUIPOS INDUSTRIALES N.C.P.",
+    "sectorial": "C70"
+  },
+  "331301": {
+    "value": "331301",
+    "label": "REPARACIÓN DE EQUIPO DE MEDICIÓN, PRUEBA, NAVEGACIÓN Y CONTROL",
+    "sectorial": "C70"
+  },
+  "331309": {
+    "value": "331309",
+    "label": "REPARACIÓN DE OTROS EQUIPOS ELECTRÓNICOS Y ÓPTICOS N.C.P.",
+    "sectorial": "C70"
+  },
+  "331400": {
+    "value": "331400",
+    "label": "REPARACIÓN DE EQUIPO ELÉCTRICO (EXCEPTO REPARACIÓN DE EQUIPO Y ENSERES DOMÉSTICOS)",
+    "sectorial": "C70"
+  },
+  "331501": {
+    "value": "331501",
+    "label": "REPARACIÓN DE BUQUES, EMBARCACIONES MENORES Y ESTRUCTURAS FLOTANTES",
+    "sectorial": "C70"
+  },
+  "331502": {
+    "value": "331502",
+    "label": "REPARACIÓN DE AERONAVES Y NAVES ESPACIALES",
+    "sectorial": "C70"
+  },
+  "331509": {
+    "value": "331509",
+    "label": "REPARACIÓN DE OTROS EQUIPOS DE TRANSPORTE N.C.P., EXCEPTO VEHÍCULOS AUTOMOTORES",
+    "sectorial": "C70"
+  },
+  "331900": {
+    "value": "331900",
+    "label": "REPARACIÓN DE OTROS TIPOS DE EQUIPO",
+    "sectorial": "C70"
+  },
+
+  "332000": {
+    "value": "332000",
+    "label": "INSTALACIÓN DE MAQUINARIA Y EQUIPOS INDUSTRIALES",
+    "sectorial": "C71"
+  },
+  
+  "351011": {
+    "value": "351011",
+    "label": "GENERACIÓN DE ENERGÍA ELÉCTRICA EN CENTRALES HIDROELÉCTRICAS",
+    "sectorial": "D01"
+  },
+  "351012": {
+    "value": "351012",
+    "label": "GENERACIÓN DE ENERGÍA ELÉCTRICA EN CENTRALES TERMOELÉCTRICAS",
+    "sectorial": "D01"
+  },
+  "351019": {
+    "value": "351019",
+    "label": "GENERACIÓN DE ENERGÍA ELÉCTRICA EN OTRAS CENTRALES N.C.P.",
+    "sectorial": "D01"
+  },
+  "351020": {
+    "value": "351020",
+    "label": "TRANSMISIÓN DE ENERGÍA ELÉCTRICA",
+    "sectorial": "D01"
+  },
+  "351030": {
+    "value": "351030",
+    "label": "DISTRIBUCIÓN DE ENERGÍA ELÉCTRICA",
+    "sectorial": "D01"
+  },
+
+  "352010": {
+    "value": "352010",
+    "label": "REGASIFICACIÓN DE GAS NATURAL LICUADO (GNL)",
+    "sectorial": "D02"
+  },
+  "352020": {
+    "value": "352020",
+    "label": "FABRICACIÓN DE GAS; DISTRIBUCIÓN DE COMBUSTIBLES GASEOSOS POR TUBERÍA, EXCEPTO REGASIFICACIÓN DE GNL",
+    "sectorial": "D02"
+  },
+
+  "353001": {
+    "value": "353001",
+    "label": "SUMINISTRO DE VAPOR Y DE AIRE ACONDICIONADO",
+    "sectorial": "D03"
+  },
+  "353002": {
+    "value": "353002",
+    "label": "ELABORACIÓN DE HIELO (EXCEPTO FABRICACIÓN DE HIELO SECO)",
+    "sectorial": "D03"
+  },
+  "360000": {
+    "value": "360000",
+    "label": "CAPTACIÓN, TRATAMIENTO Y DISTRIBUCIÓN DE AGUA",
+    "sectorial": "E01"
+  },
+
+  "370000": {
+    "value": "370000",
+    "label": "EVACUACIÓN Y TRATAMIENTO DE AGUAS SERVIDAS",
+    "sectorial": "E02"
+  },
+
+  "381100": {
+    "value": "381100",
+    "label": "RECOGIDA DE DESECHOS NO PELIGROSOS",
+    "sectorial": "E03"
+  },
+  "381200": {
+    "value": "381200",
+    "label": "RECOGIDA DE DESECHOS PELIGROSOS",
+    "sectorial": "E03"
+  },
+
+  "382100": {
+    "value": "382100",
+    "label": "TRATAMIENTO Y ELIMINACIÓN DE DESECHOS NO PELIGROSOS",
+    "sectorial": "E04"
+  },
+  "382200": {
+    "value": "382200",
+    "label": "TRATAMIENTO Y ELIMINACIÓN DE DESECHOS PELIGROSOS",
+    "sectorial": "E04"
+  },
+
+  "383001": {
+    "value": "383001",
+    "label": "RECUPERACIÓN Y RECICLAMIENTO DE DESPERDICIOS Y DESECHOS METÁLICOS",
+    "sectorial": "E05"
+  },
+  "383002": {
+    "value": "383002",
+    "label": "RECUPERACIÓN Y RECICLAMIENTO DE PAPEL",
+    "sectorial": "E05"
+  },
+  "383003": {
+    "value": "383003",
+    "label": "RECUPERACIÓN Y RECICLAMIENTO DE VIDRIO",
+    "sectorial": "E05"
+  },
+  "383009": {
+    "value": "383009",
+    "label": "RECUPERACIÓN Y RECICLAMIENTO DE OTROS DESPERDICIOS Y DESECHOS N.C.P.",
+    "sectorial": "E05"
+  },
+
+  "390000": {
+    "value": "390000",
+    "label": "ACTIVIDADES DE DESCONTAMINACIÓN Y OTROS SERVICIOS DE GESTIÓN DE DESECHOS",
+    "sectorial": "E06"
+  },
+
+
+  "410010": {
+    "value": "410010",
+    "label": "CONSTRUCCIÓN DE EDIFICIOS PARA USO RESIDENCIAL",
+    "sectorial": "F01"
+  },
+  "410020": {
+    "value": "410020",
+    "label": "CONSTRUCCIÓN DE EDIFICIOS PARA USO NO RESIDENCIAL",
+    "sectorial": "F01"
+  },
+
+  "421000": {
+    "value": "421000",
+    "label": "CONSTRUCCIÓN DE CARRETERAS Y LÍNEAS DE FERROCARRIL",
+    "sectorial": "F02"
+  },
+
+  "422000": {
+    "value": "422000",
+    "label": "CONSTRUCCIÓN DE PROYECTOS DE SERVICIO PÚBLICO",
+    "sectorial": "F03"
+  },
+
+  "429000": {
+    "value": "429000",
+    "label": "CONSTRUCCIÓN DE OTRAS OBRAS DE INGENIERÍA CIVIL",
+    "sectorial": "F04"
+  },
+
+  "431100": {
+    "value": "431100",
+    "label": "DEMOLICIÓN",
+    "sectorial": "F05"
+  },
+  "431200": {
+    "value": "431200",
+    "label": "PREPARACIÓN DEL TERRENO",
+    "sectorial": "F05"
+  },
+
+  "432100": {
+    "value": "432100",
+    "label": "INSTALACIONES ELÉCTRICAS",
+    "sectorial": "F06"
+  },
+  "432200": {
+    "value": "432200",
+    "label": "INSTALACIONES DE GASFITERÍA, CALEFACCIÓN Y AIRE ACONDICIONADO",
+    "sectorial": "F06"
+  },
+  "432900": {
+    "value": "432900",
+    "label": "OTRAS INSTALACIONES PARA OBRAS DE CONSTRUCCIÓN",
+    "sectorial": "F06"
+  },
+
+  "433000": {
+    "value": "433000",
+    "label": "TERMINACIÓN Y ACABADO DE EDIFICIOS",
+    "sectorial": "F07"
+  },
+
+  "439000": {
+    "value": "439000",
+    "label": "OTRAS ACTIVIDADES ESPECIALIZADAS DE CONSTRUCCIÓN",
+    "sectorial": "F08"
+  },
+
+
+  "451001": { "value": "451001", "label": "VENTA AL POR MAYOR DE VEHÍCULOS AUTOMOTORES", "sectorial": "G01" },
+  "451002": { "value": "451002", "label": "VENTA AL POR MENOR DE VEHÍCULOS AUTOMOTORES NUEVOS O USADOS (INCLUYE COMPRAVENTA)", "sectorial": "G01" },
+
+  "452001": { "value": "452001", "label": "SERVICIO DE LAVADO DE VEHÍCULOS AUTOMOTORES", "sectorial": "G02" },
+  "452002": { "value": "452002", "label": "MANTENIMIENTO Y REPARACIÓN DE VEHÍCULOS AUTOMOTORES", "sectorial": "G02" },
+
+  "453000": { "value": "453000", "label": "VENTA DE PARTES, PIEZAS Y ACCESORIOS PARA VEHÍCULOS AUTOMOTORES", "sectorial": "G03" },
+
+  "454001": { "value": "454001", "label": "VENTA DE MOTOCICLETAS", "sectorial": "G04" },
+  "454002": { "value": "454002", "label": "VENTA DE PARTES, PIEZAS Y ACCESORIOS DE MOTOCICLETAS", "sectorial": "G04" },
+  "454003": { "value": "454003", "label": "MANTENIMIENTO Y REPARACIÓN DE MOTOCICLETAS", "sectorial": "G04" },
+
+  "461001": { "value": "461001", "label": "CORRETAJE AL POR MAYOR DE PRODUCTOS AGRÍCOLAS", "sectorial": "G05" },
+  "461002": { "value": "461002", "label": "CORRETAJE AL POR MAYOR DE GANADO", "sectorial": "G05" },
+  "461009": { "value": "461009", "label": "OTROS TIPOS DE CORRETAJES O REMATES AL POR MAYOR N.C.P.", "sectorial": "G05" },
+
+  "462010": { "value": "462010", "label": "VENTA AL POR MAYOR DE MATERIAS PRIMAS AGRÍCOLAS", "sectorial": "G06" },
+  "462020": { "value": "462020", "label": "VENTA AL POR MAYOR DE ANIMALES VIVOS", "sectorial": "G06" },
+  "462090": { "value": "462090", "label": "VENTA AL POR MAYOR DE OTRAS MATERIAS PRIMAS AGROPECUARIAS N.C.P.", "sectorial": "G06" },
+
+  "463011": { "value": "463011", "label": "VENTA AL POR MAYOR DE FRUTAS Y VERDURAS", "sectorial": "G07" },
+  "463012": { "value": "463012", "label": "VENTA AL POR MAYOR DE CARNE Y PRODUCTOS CÁRNICOS", "sectorial": "G07" },
+  "463013": { "value": "463013", "label": "VENTA AL POR MAYOR DE PRODUCTOS DEL MAR (PESCADOS, MARISCOS Y ALGAS)", "sectorial": "G07" },
+  "463014": { "value": "463014", "label": "VENTA AL POR MAYOR DE PRODUCTOS DE CONFITERÍA", "sectorial": "G07" },
+  "463019": { "value": "463019", "label": "VENTA AL POR MAYOR DE HUEVOS, LÁCTEOS, ABARROTES Y DE OTROS ALIMENTOS N.C.P.", "sectorial": "G07" },
+  "463020": { "value": "463020", "label": "VENTA AL POR MAYOR DE BEBIDAS ALCOHÓLICAS Y NO ALCOHÓLICAS", "sectorial": "G07" },
+  "463030": { "value": "463030", "label": "VENTA AL POR MAYOR DE TABACO", "sectorial": "G07" },
+
+  "464100": { "value": "464100", "label": "VENTA AL POR MAYOR DE PRODUCTOS TEXTILES, PRENDAS DE VESTIR Y CALZADO", "sectorial": "G08" },
+  "464901": { "value": "464901", "label": "VENTA AL POR MAYOR DE MUEBLES, EXCEPTO MUEBLES DE OFICINA", "sectorial": "G08" },
+  "464902": { "value": "464902", "label": "VENTA AL POR MAYOR DE ARTÍCULOS ELÉCTRICOS Y ELECTRÓNICOS PARA EL HOGAR", "sectorial": "G08" },
+  "464903": { "value": "464903", "label": "VENTA AL POR MAYOR DE ARTÍCULOS DE PERFUMERÍA, DE TOCADOR Y COSMÉTICOS", "sectorial": "G08" },
+  "464904": { "value": "464904", "label": "VENTA AL POR MAYOR DE ARTÍCULOS DE PAPELERÍA Y ESCRITORIO", "sectorial": "G08" },
+  "464905": { "value": "464905", "label": "VENTA AL POR MAYOR DE LIBROS", "sectorial": "G08" },
+  "464906": { "value": "464906", "label": "VENTA AL POR MAYOR DE DIARIOS Y REVISTAS", "sectorial": "G08" },
+  "464907": { "value": "464907", "label": "VENTA AL POR MAYOR DE PRODUCTOS FARMACÉUTICOS Y MEDICINALES", "sectorial": "G08" },
+  "464908": { "value": "464908", "label": "VENTA AL POR MAYOR DE INSTRUMENTOS CIENTÍFICOS Y QUIRÚRGICOS", "sectorial": "G08" },
+  "464909": { "value": "464909", "label": "VENTA AL POR MAYOR DE OTROS ENSERES DOMÉSTICOS N.C.P.", "sectorial": "G08" },
+
+  "465100": { "value": "465100", "label": "VENTA AL POR MAYOR DE COMPUTADORES, EQUIPO PERIFÉRICO Y PROGRAMAS INFORMÁTICOS", "sectorial": "G09" },
+  "465200": { "value": "465200", "label": "VENTA AL POR MAYOR DE EQUIPO, PARTES Y PIEZAS ELECTRÓNICOS Y DE TELECOMUNICACIONES", "sectorial": "G09" },
+  "465300": { "value": "465300", "label": "VENTA AL POR MAYOR DE MAQUINARIA, EQUIPO Y MATERIALES AGROPECUARIOS", "sectorial": "G09" },
+  "465901": { "value": "465901", "label": "VENTA AL POR MAYOR DE MAQUINARIA METALÚRGICA, PARA LA MINERÍA, EXTRACCIÓN DE PETRÓLEO Y CONSTRUCCIÓN", "sectorial": "G09" },
+  "465902": { "value": "465902", "label": "VENTA AL POR MAYOR DE MAQUINARIA PARA LA ELABORACIÓN DE ALIMENTOS, BEBIDAS Y TABACO", "sectorial": "G09" },
+  "465903": { "value": "465903", "label": "VENTA AL POR MAYOR DE MAQUINARIA PARA LA INDUSTRIA TEXTIL, DEL CUERO Y DEL CALZADO", "sectorial": "G09" },
+  "465904": { "value": "465904", "label": "VENTA AL POR MAYOR DE MAQUINARIA Y EQUIPO DE OFICINA; VENTA AL POR MAYOR DE MUEBLES DE OFICINA", "sectorial": "G09" },
+  "465905": { "value": "465905", "label": "VENTA AL POR MAYOR DE EQUIPO DE TRANSPORTE(EXCEPTO VEHÍCULOS AUTOMOTORES, MOTOCICLETAS Y BICICLETAS)", "sectorial": "G09" },
+  "465909": { "value": "465909", "label": "VENTA AL POR MAYOR DE OTROS TIPOS DE MAQUINARIA Y EQUIPO N.C.P.", "sectorial": "G09" },
+
+  "466100": { "value": "466100", "label": "VENTA AL POR MAYOR DE COMBUSTIBLES SÓLIDOS, LÍQUIDOS Y GASEOSOS Y PRODUCTOS CONEXOS", "sectorial": "G10" },
+  "466200": { "value": "466200", "label": "VENTA AL POR MAYOR DE METALES Y MINERALES METALÍFEROS", "sectorial": "G10" },
+  "466301": { "value": "466301", "label": "VENTA AL POR MAYOR DE MADERA EN BRUTO Y PRODUCTOS PRIMARIOS DE LA ELABORACIÓN DE MADERA", "sectorial": "G10" },
+  "466302": { "value": "466302", "label": "VENTA AL POR MAYOR DE MATERIALES DE CONSTRUCCIÓN, ARTÍCULOS DE FERRETERÍA, GASFITERÍA Y CALEFACCIÓN", "sectorial": "G10" },
+  "466901": { "value": "466901", "label": "VENTA AL POR MAYOR DE PRODUCTOS QUÍMICOS", "sectorial": "G10" },
+  "466902": { "value": "466902", "label": "VENTA AL POR MAYOR DE DESECHOS METÁLICOS (CHATARRA)", "sectorial": "G10" },
+  "466909": { "value": "466909", "label": "VENTA AL POR MAYOR DE DESPERDICIOS, DESECHOS Y OTROS PRODUCTOS N.C.P.", "sectorial": "G10" },
+
+  "469000": { "value": "469000", "label": "VENTA AL POR MAYOR NO ESPECIALIZADA", "sectorial": "G11" },
+
+  "471100": { "value": "471100", "label": "VENTA AL POR MENOR EN COMERCIOS DE ALIMENTOS, BEBIDAS O TABACO (SUPERMERCADOS E HIPERMERCADOS)", "sectorial": "G12" },
+  "471910": { "value": "471910", "label": "VENTA AL POR MENOR EN COMERCIOS DE VESTUARIO Y PRODUCTOS PARA EL HOGAR (GRANDES TIENDAS)", "sectorial": "G12" },
+  "471990": { "value": "471990", "label": "OTRAS ACTIVIDADES DE VENTA AL POR MENOR EN COMERCIOS NO ESPECIALIZADOS N.C.P.", "sectorial": "G12" },
+
+  "472101": { "value": "472101", "label": "VENTA AL POR MENOR DE ALIMENTOS EN COMERCIOS ESPECIALIZADOS (ALMACENES PEQUEÑOS Y MINIMARKET)", "sectorial": "G13" },
+  "472102": { "value": "472102", "label": "VENTA AL POR MENOR EN COMERCIOS ESPECIALIZADOS DE CARNE Y PRODUCTOS CÁRNICOS", "sectorial": "G13" },
+  "472103": { "value": "472103", "label": "VENTA AL POR MENOR EN COMERCIOS ESPECIALIZADOS DE FRUTAS Y VERDURAS (VERDULERÍAS)", "sectorial": "G13" },
+  "472104": { "value": "472104", "label": "VENTA AL POR MENOR EN COMERCIOS ESPECIALIZADOS DE PESCADO, MARISCOS Y PRODUCTOS CONEXOS", "sectorial": "G13" },
+  "472105": { "value": "472105", "label": "VENTA AL POR MENOR EN COMERCIOS ESPECIALIZADOS DE PRODUCTOS DE PANADERÍA Y PASTELERÍA", "sectorial": "G13" },
+  "472109": { "value": "472109", "label": "VENTA AL POR MENOR EN COMERCIOS ESPECIALIZADOS DE HUEVOS, CONFITES Y PRODUCTOS ALIMENTICIOS N.C.P.", "sectorial": "G13" },
+  "472200": { "value": "472200", "label": "VENTA AL POR MENOR DE BEBIDAS ALCOHÓLICAS Y NO ALCOHÓLICAS EN COMERCIOS ESPECIALIZADOS (BOTILLERÍAS)", "sectorial": "G13" },
+  "472300": { "value": "472300", "label": "VENTA AL POR MENOR DE TABACO Y PRODUCTOS DE TABACO EN COMERCIOS ESPECIALIZADOS", "sectorial": "G13" },
+
+  "473000": { "value": "473000", "label": "VENTA AL POR MENOR DE COMBUSTIBLES PARA VEHÍCULOS AUTOMOTORES EN COMERCIOS ESPECIALIZADOS", "sectorial": "G14" },
+  "474100": { "value": "474100", "label": "VENTA AL POR MENOR DE COMPUTADORES, EQUIPO PERIFÉRICO, PROGRAMAS INFORMÁTICOS Y EQUIPO DE TELECOM.", "sectorial": "G14" },
+  "474200": { "value": "474200", "label": "VENTA AL POR MENOR DE EQUIPO DE SONIDO Y DE VIDEO EN COMERCIOS ESPECIALIZADOS", "sectorial": "G14" },
+
+  "475100": { "value": "475100", "label": "VENTA AL POR MENOR DE TELAS, LANAS, HILOS Y SIMILARES EN COMERCIOS ESPECIALIZADOS", "sectorial": "G15" },
+  "475201": { "value": "475201", "label": "VENTA AL POR MENOR DE ARTÍCULOS DE FERRETERÍA Y MATERIALES DE CONSTRUCCIÓN", "sectorial": "G15" },
+  "475202": { "value": "475202", "label": "VENTA AL POR MENOR DE PINTURAS, BARNICES Y LACAS EN COMERCIOS ESPECIALIZADOS", "sectorial": "G15" },
+  "475203": { "value": "475203", "label": "VENTA AL POR MENOR DE PRODUCTOS DE VIDRIO EN COMERCIOS ESPECIALIZADOS", "sectorial": "G15" },
+  "475300": { "value": "475300", "label": "VENTA AL POR MENOR DE TAPICES, ALFOMBRAS Y CUBRIMIENTOS PARA PAREDES Y PISOS", "sectorial": "G15" },
+  "475901": { "value": "475901", "label": "VENTA AL POR MENOR DE MUEBLES Y COLCHONES EN COMERCIOS ESPECIALIZADOS", "sectorial": "G15" },
+  "475902": { "value": "475902", "label": "VENTA AL POR MENOR DE INSTRUMENTOS MUSICALES EN COMERCIOS ESPECIALIZADOS", "sectorial": "G15" },
+  "475909": { "value": "475909", "label": "VENTA AL POR MENOR DE APARATOS ELÉCTRICOS, TEXTILES PARA EL HOGAR Y OTROS ENSERES DOMÉSTICOS N.C.P.", "sectorial": "G15" },
+
+  "476101": { "value": "476101", "label": "VENTA AL POR MENOR DE LIBROS EN COMERCIOS ESPECIALIZADOS", "sectorial": "G16" },
+  "476102": { "value": "476102", "label": "VENTA AL POR MENOR DE DIARIOS Y REVISTAS EN COMERCIOS ESPECIALIZADOS", "sectorial": "G16" },
+  "476103": { "value": "476103", "label": "VENTA AL POR MENOR DE ARTÍCULOS DE PAPELERÍA Y ESCRITORIO EN COMERCIOS ESPECIALIZADOS", "sectorial": "G16" },
+  "476200": { "value": "476200", "label": "VENTA AL POR MENOR DE GRABACIONES DE MÚSICA Y DE VIDEO EN COMERCIOS ESPECIALIZADOS", "sectorial": "G16" },
+  "476301": { "value": "476301", "label": "VENTA AL POR MENOR DE ARTÍCULOS DE CAZA Y PESCA EN COMERCIOS ESPECIALIZADOS", "sectorial": "G16" },
+  "476302": { "value": "476302", "label": "VENTA AL POR MENOR DE BICICLETAS Y SUS REPUESTOS EN COMERCIOS ESPECIALIZADOS", "sectorial": "G16" },
+  "476309": { "value": "476309", "label": "VENTA AL POR MENOR DE OTROS ARTÍCULOS Y EQUIPOS DE DEPORTE N.C.P.", "sectorial": "G16" },
+  "476400": { "value": "476400", "label": "VENTA AL POR MENOR DE JUEGOS Y JUGUETES EN COMERCIOS ESPECIALIZADOS", "sectorial": "G16" },
+
+  "477101": { "value": "477101", "label": "VENTA AL POR MENOR DE CALZADO EN COMERCIOS ESPECIALIZADOS", "sectorial": "G17" },
+  "477102": { "value": "477102", "label": "VENTA AL POR MENOR DE PRENDAS Y ACCESORIOS DE VESTIR EN COMERCIOS ESPECIALIZADOS", "sectorial": "G17" },
+  "477103": { "value": "477103", "label": "VENTA AL POR MENOR DE CARTERAS, MALETAS Y OTROS ACCESORIOS DE VIAJE EN COMERCIOS ESPECIALIZADOS", "sectorial": "G17" },
+  "477201": { "value": "477201", "label": "VENTA AL POR MENOR DE PRODUCTOS FARMACÉUTICOS Y MEDICINALES EN COMERCIOS ESPECIALIZADOS", "sectorial": "G17" },
+  "477202": { "value": "477202", "label": "VENTA AL POR MENOR DE ARTÍCULOS ORTOPÉDICOS EN COMERCIOS ESPECIALIZADOS", "sectorial": "G17" },
+  "477203": { "value": "477203", "label": "VENTA AL POR MENOR DE ARTÍCULOS DE PERFUMERÍA, DE TOCADOR Y COSMÉTICOS EN COMERCIOS ESPECIALIZADOS", "sectorial": "G17" },
+  "477310": { "value": "477310", "label": "VENTA AL POR MENOR DE GAS LICUADO EN BOMBONAS (CILINDROS) EN COMERCIOS ESPECIALIZADOS", "sectorial": "G17" },
+  "477391": { "value": "477391", "label": "VENTA AL POR MENOR DE ALIMENTO Y ACCESORIOS PARA MASCOTAS EN COMERCIOS ESPECIALIZADOS", "sectorial": "G17" },
+  "477392": { "value": "477392", "label": "VENTA AL POR MENOR DE ARMAS Y MUNICIONES EN COMERCIOS ESPECIALIZADOS", "sectorial": "G17" },
+  "477393": { "value": "477393", "label": "VENTA AL POR MENOR DE ARTÍCULOS ÓPTICOS EN COMERCIOS ESPECIALIZADOS", "sectorial": "G17" },
+  "477394": { "value": "477394", "label": "VENTA AL POR MENOR DE ARTÍCULOS DE JOYERÍA, BISUTERÍA Y RELOJERÍA EN COMERCIOS ESPECIALIZADOS", "sectorial": "G17" },
+  "477395": { "value": "477395", "label": "VENTA AL POR MENOR DE CARBÓN, LEÑA Y OTROS COMBUSTIBLES DE USO DOMÉSTICO EN COMERCIOS ESPECIALIZADOS", "sectorial": "G17" },
+  "477396": { "value": "477396", "label": "VENTA AL POR MENOR DE RECUERDOS, ARTESANÍAS Y ARTÍCULOS RELIGIOSOS EN COMERCIOS ESPECIALIZADOS", "sectorial": "G17" },
+  "477397": { "value": "477397", "label": "VENTA AL POR MENOR DE FLORES, PLANTAS, ARBOLES, SEMILLAS Y ABONOS EN COMERCIOS ESPECIALIZADOS", "sectorial": "G17" },
+  "477398": { "value": "477398", "label": "VENTA AL POR MENOR DE MASCOTAS EN COMERCIOS ESPECIALIZADOS", "sectorial": "G17" },
+  "477399": { "value": "477399", "label": "VENTA AL POR MENOR DE OTROS PRODUCTOS EN COMERCIOS ESPECIALIZADOS N.C.P.", "sectorial": "G17" },
+  "477401": { "value": "477401", "label": "VENTA AL POR MENOR DE ANTIGÜEDADES EN COMERCIOS", "sectorial": "G17" },
+  "477402": { "value": "477402", "label": "VENTA AL POR MENOR DE ROPA USADA EN COMERCIOS", "sectorial": "G17" },
+  "477409": { "value": "477409", "label": "VENTA AL POR MENOR DE OTROS ARTÍCULOS DE SEGUNDA MANO EN COMERCIOS N.C.P.", "sectorial": "G17" },
+
+  "478100": { "value": "478100", "label": "VENTA AL POR MENOR DE ALIMENTOS, BEBIDAS Y TABACO EN PUESTOS DE VENTA Y MERCADOS (INCLUYE FERIAS)", "sectorial": "G18" },
+  "478200": { "value": "478200", "label": "VENTA AL POR MENOR DE PRODUCTOS TEXTILES, PRENDAS DE VESTIR Y CALZADO EN PUESTOS DE VENTA Y MERCADOS", "sectorial": "G18" },
+  "478900": { "value": "478900", "label": "VENTA AL POR MENOR DE OTROS PRODUCTOS EN PUESTOS DE VENTA Y MERCADOS (INCLUYE FERIAS)", "sectorial": "G18" },
+
+  "479100": { "value": "479100", "label": "VENTA AL POR MENOR POR CORREO, POR INTERNET Y VÍA TELEFÓNICA", "sectorial": "G19" },
+  "479901": { "value": "479901", "label": "VENTA AL POR MENOR REALIZADA POR INDEPENDIENTES EN LA LOCOMOCIÓN COLECTIVA (LEY 20.388)", "sectorial": "G19" },
+  "479902": { "value": "479902", "label": "VENTA AL POR MENOR MEDIANTE MAQUINAS EXPENDEDORAS", "sectorial": "G19" },
+  "479903": { "value": "479903", "label": "VENTA AL POR MENOR POR COMISIONISTAS (NO DEPENDIENTES DE COMERCIOS)", "sectorial": "G19" },
+  "479909": { "value": "479909", "label": "OTRAS ACTIVIDADES DE VENTA POR MENOR NO REALIZADAS EN COMERCIOS, PUESTOS DE VENTA O MERCADOS N.C.P.", "sectorial": "G19" },
+
+
+  "491100": { "value": "491100", "label": "TRANSPORTE INTERURBANO DE PASAJEROS POR FERROCARRIL", "sectorial": "H01" },
+  "491200": { "value": "491200", "label": "TRANSPORTE DE CARGA POR FERROCARRIL", "sectorial": "H01" },
+
+  "492110": { "value": "492110", "label": "TRANSPORTE URBANO Y SUBURBANO DE PASAJEROS VÍA METRO Y METROTREN", "sectorial": "H02" },
+  "492120": { "value": "492120", "label": "TRANSPORTE URBANO Y SUBURBANO DE PASAJEROS VÍA LOCOMOCIÓN COLECTIVA", "sectorial": "H02" },
+  "492130": { "value": "492130", "label": "TRANSPORTE DE PASAJEROS VÍA TAXI COLECTIVO", "sectorial": "H02" },
+  "492190": { "value": "492190", "label": "OTRAS ACTIVIDADES DE TRANSPORTE URBANO Y SUBURBANO DE PASAJEROS POR VÍA TERRESTRE N.C.P.", "sectorial": "H02" },
+  "492210": { "value": "492210", "label": "SERVICIOS DE TRANSPORTE DE ESCOLARES", "sectorial": "H02" },
+  "492220": { "value": "492220", "label": "SERVICIOS DE TRANSPORTE DE TRABAJADORES", "sectorial": "H02" },
+  "492230": { "value": "492230", "label": "SERVICIOS DE TRANSPORTE DE PASAJEROS EN TAXIS LIBRES Y RADIOTAXIS", "sectorial": "H02" },
+  "492240": { "value": "492240", "label": "SERVICIOS DE TRANSPORTE A TURISTAS", "sectorial": "H02" },
+  "492250": { "value": "492250", "label": "TRANSPORTE DE PASAJEROS EN BUSES INTERURBANOS", "sectorial": "H02" },
+  "492290": { "value": "492290", "label": "OTRAS ACTIVIDADES DE TRANSPORTE DE PASAJEROS POR VÍA TERRESTRE N.C.P.", "sectorial": "H02" },
+  "492300": { "value": "492300", "label": "TRANSPORTE DE CARGA POR CARRETERA", "sectorial": "H02" },
+
+  "493010": { "value": "493010", "label": "TRANSPORTE POR OLEODUCTOS", "sectorial": "H03" },
+  "493020": { "value": "493020", "label": "TRANSPORTE POR GASODUCTOS", "sectorial": "H03" },
+  "493090": { "value": "493090", "label": "OTRAS ACTIVIDADES DE TRANSPORTE POR TUBERÍAS N.C.P.", "sectorial": "H03" },
+
+  "501100": { "value": "501100", "label": "TRANSPORTE DE PASAJEROS MARÍTIMO Y DE CABOTAJE", "sectorial": "H04" },
+  "501200": { "value": "501200", "label": "TRANSPORTE DE CARGA MARÍTIMO Y DE CABOTAJE", "sectorial": "H04" },
+
+  "502100": { "value": "502100", "label": "TRANSPORTE DE PASAJEROS POR VÍAS DE NAVEGACIÓN INTERIORES", "sectorial": "H05" },
+  "502200": { "value": "502200", "label": "TRANSPORTE DE CARGA POR VÍAS DE NAVEGACIÓN INTERIORES", "sectorial": "H05" },
+
+  "511000": { "value": "511000", "label": "TRANSPORTE DE PASAJEROS POR VÍA AÉREA", "sectorial": "H06" },
+
+  "512000": { "value": "512000", "label": "TRANSPORTE DE CARGA POR VÍA AÉREA", "sectorial": "H07" },
+
+  "521001": { "value": "521001", "label": "EXPLOTACIÓN DE FRIGORÍFICOS PARA ALMACENAMIENTO Y DEPÓSITO", "sectorial": "H08" },
+  "521009": { "value": "521009", "label": "OTROS SERVICIOS DE ALMACENAMIENTO Y DEPÓSITO N.C.P.", "sectorial": "H08" },
+
+  "522110": { "value": "522110", "label": "EXPLOTACIÓN DE TERMINALES TERRESTRES DE PASAJEROS", "sectorial": "H09" },
+  "522120": { "value": "522120", "label": "EXPLOTACIÓN DE ESTACIONAMIENTOS DE VEHÍCULOS AUTOMOTORES Y PARQUÍMETROS", "sectorial": "H09" },
+  "522130": { "value": "522130", "label": "SERVICIOS PRESTADOS POR CONCESIONARIOS DE CARRETERAS", "sectorial": "H09" },
+  "522190": { "value": "522190", "label": "ACTIVIDADES DE SERVICIOS VINCULADAS AL TRANSPORTE TERRESTRE N.C.P.", "sectorial": "H09" },
+  "522200": { "value": "522200", "label": "ACTIVIDADES DE SERVICIOS VINCULADAS AL TRANSPORTE ACUÁTICO", "sectorial": "H09" },
+  "522300": { "value": "522300", "label": "ACTIVIDADES DE SERVICIOS VINCULADAS AL TRANSPORTE AÉREO", "sectorial": "H09" },
+  "522400": { "value": "522400", "label": "MANIPULACIÓN DE LA CARGA", "sectorial": "H09" },
+  "522910": { "value": "522910", "label": "AGENCIAS DE ADUANAS", "sectorial": "H09" },
+  "522920": { "value": "522920", "label": "AGENCIAS DE NAVES", "sectorial": "H09" },
+  "522990": { "value": "522990", "label": "OTRAS ACTIVIDADES DE APOYO AL TRANSPORTE N.C.P.", "sectorial": "H09" },
+
+  "531000": { "value": "531000", "label": "ACTIVIDADES POSTALES", "sectorial": "H10" },
+
+  "532000": { "value": "532000", "label": "ACTIVIDADES DE MENSAJERÍA", "sectorial": "H11" },
+
+
+  "551001": {
+    "value": "551001",
+    "label": "ACTIVIDADES DE HOTELES",
+    "sectorial": "I01"
+  },
+  "551002": {
+    "value": "551002",
+    "label": "ACTIVIDADES DE MOTELES",
+    "sectorial": "I01"
+  },
+  "551003": {
+    "value": "551003",
+    "label": "ACTIVIDADES DE RESIDENCIALES PARA TURISTAS",
+    "sectorial": "I01"
+  },
+  "551009": {
+    "value": "551009",
+    "label": "OTRAS ACTIVIDADES DE ALOJAMIENTO PARA TURISTAS N.C.P.",
+    "sectorial": "I01"
+  },
+
+  "552000": {
+    "value": "552000",
+    "label": "ACTIVIDADES DE CAMPING Y DE PARQUES PARA CASAS RODANTES",
+    "sectorial": "I02"
+  },
+
+  "559001": {
+    "value": "559001",
+    "label": "ACTIVIDADES DE RESIDENCIALES PARA ESTUDIANTES Y TRABAJADORES",
+    "sectorial": "I03"
+  },
+  "559009": {
+    "value": "559009",
+    "label": "OTRAS ACTIVIDADES DE ALOJAMIENTO N.C.P.",
+    "sectorial": "I03"
+  },
+
+  "561000": {
+    "value": "561000",
+    "label": "ACTIVIDADES DE RESTAURANTES Y DE SERVICIO MÓVIL DE COMIDAS",
+    "sectorial": "I04"
+  },
+
+  "562100": {
+    "value": "562100",
+    "label": "SUMINISTRO DE COMIDAS POR ENCARGO (SERVICIOS DE BANQUETERÍA)",
+    "sectorial": "I05"
+  },
+  "562900": {
+    "value": "562900",
+    "label": "SUMINISTRO INDUSTRIAL DE COMIDAS POR ENCARGO; CONCESIÓN DE SERVICIOS DE ALIMENTACIÓN",
+    "sectorial": "I05"
+  },
+
+  "563001": {
+    "value": "563001",
+    "label": "ACTIVIDADES DE DISCOTECAS Y CABARET (NIGHT CLUB), CON PREDOMINIO DEL SERVICIO DE BEBIDAS",
+    "sectorial": "I06"
+  },
+  "563009": {
+    "value": "563009",
+    "label": "OTRAS ACTIVIDADES DE SERVICIO DE BEBIDAS N.C.P.",
+    "sectorial": "I06"
+  },
+  "581100": { "value": "581100", "label": "EDICIÓN DE LIBROS", "sectorial": "J01" },
+  "581200": { "value": "581200", "label": "EDICIÓN DE DIRECTORIOS Y LISTAS DE CORREO", "sectorial": "J01" },
+  "581300": { "value": "581300", "label": "EDICIÓN DE DIARIOS, REVISTAS Y OTRAS PUBLICACIONES PERIÓDICAS", "sectorial": "J01" },
+  "581900": { "value": "581900", "label": "OTRAS ACTIVIDADES DE EDICIÓN", "sectorial": "J01" },
+
+  "582000": { "value": "582000", "label": "EDICIÓN DE PROGRAMAS INFORMÁTICOS", "sectorial": "J02" },
+
+  "591100": { "value": "591100", "label": "ACTIVIDADES DE PRODUCCIÓN DE PELÍCULAS CINEMATOGRÁFICAS, VIDEOS Y PROGRAMAS DE TELEVISIÓN", "sectorial": "J03" },
+  "591200": { "value": "591200", "label": "ACTIVIDADES DE POSTPRODUCCIÓN DE PELÍCULAS CINEMATOGRÁFICAS, VIDEOS Y PROGRAMAS DE TELEVISIÓN", "sectorial": "J03" },
+  "591300": { "value": "591300", "label": "ACTIVIDADES DE DISTRIBUCIÓN DE PELÍCULAS CINEMATOGRÁFICAS, VIDEOS Y PROGRAMAS DE TELEVISIÓN", "sectorial": "J03" },
+  "591400": { "value": "591400", "label": "ACTIVIDADES DE EXHIBICIÓN DE PELÍCULAS CINEMATOGRÁFICAS Y CINTAS DE VIDEO", "sectorial": "J03" },
+
+  "592000": { "value": "592000", "label": "ACTIVIDADES DE GRABACIÓN DE SONIDO Y EDICIÓN DE MÚSICA", "sectorial": "J04" },
+
+  "601000": { "value": "601000", "label": "TRANSMISIONES DE RADIO", "sectorial": "J05" },
+
+  "602000": { "value": "602000", "label": "PROGRAMACIÓN Y TRANSMISIONES DE TELEVISIÓN", "sectorial": "J06" },
+
+  "611010": { "value": "611010", "label": "TELEFONÍA FIJA", "sectorial": "J07" },
+  "611020": { "value": "611020", "label": "TELEFONÍA LARGA DISTANCIA", "sectorial": "J07" },
+  "611030": { "value": "611030", "label": "TELEVISIÓN DE PAGO POR CABLE", "sectorial": "J07" },
+  "611090": { "value": "611090", "label": "OTROS SERVICIOS DE TELECOMUNICACIONES ALÁMBRICAS N.C.P.", "sectorial": "J07" },
+
+  "612010": { "value": "612010", "label": "TELEFONÍA MÓVIL CELULAR", "sectorial": "J08" },
+  "612020": { "value": "612020", "label": "RADIOCOMUNICACIONES MÓVILES", "sectorial": "J08" },
+  "612030": { "value": "612030", "label": "TELEVISIÓN DE PAGO INALÁMBRICA", "sectorial": "J08" },
+  "612090": { "value": "612090", "label": "OTROS SERVICIOS DE TELECOMUNICACIONES INALÁMBRICAS N.C.P.", "sectorial": "J08" },
+
+  "613010": { "value": "613010", "label": "TELEFONÍA MÓVIL SATELITAL", "sectorial": "J09" },
+  "613020": { "value": "613020", "label": "TELEVISIÓN DE PAGO SATELITAL", "sectorial": "J09" },
+  "613090": { "value": "613090", "label": "OTROS SERVICIOS DE TELECOMUNICACIONES POR SATÉLITE N.C.P.", "sectorial": "J09" },
+
+  "619010": { "value": "619010", "label": "CENTROS DE LLAMADOS Y CENTROS DE ACCESO A INTERNET", "sectorial": "J10" },
+  "619090": { "value": "619090", "label": "OTRAS ACTIVIDADES DE TELECOMUNICACIONES N.C.P.", "sectorial": "J10" },
+
+  "620100": { "value": "620100", "label": "ACTIVIDADES DE PROGRAMACIÓN INFORMÁTICA", "sectorial": "J11" },
+  "620200": { "value": "620200", "label": "ACTIVIDADES DE CONSULTORÍA DE INFORMÁTICA Y DE GESTIÓN DE INSTALACIONES INFORMÁTICAS", "sectorial": "J11" },
+  "620900": { "value": "620900", "label": "OTRAS ACTIVIDADES DE TECNOLOGÍA DE LA INFORMACIÓN Y DE SERVICIOS INFORMÁTICOS", "sectorial": "J11" },
+
+  "631100": { "value": "631100", "label": "PROCESAMIENTO DE DATOS, HOSPEDAJE Y ACTIVIDADES CONEXAS", "sectorial": "J12" },
+  "631200": { "value": "631200", "label": "PORTALES WEB", "sectorial": "J12" },
+
+  "639100": { "value": "639100", "label": "ACTIVIDADES DE AGENCIAS DE NOTICIAS", "sectorial": "J13" },
+  "639900": { "value": "639900", "label": "OTRAS ACTIVIDADES DE SERVICIOS DE INFORMACIÓN N.C.P.", "sectorial": "J13" },
+
+
+  "641100": { "value": "641100", "label": "BANCA CENTRAL", "sectorial": "K01" },
+  "641910": { "value": "641910", "label": "ACTIVIDADES BANCARIAS", "sectorial": "K01" },
+  "641990": { "value": "641990", "label": "OTROS TIPOS DE INTERMEDIACIÓN MONETARIA N.C.P.", "sectorial": "K01" },
+
+  "642000": { "value": "642000", "label": "ACTIVIDADES DE SOCIEDADES DE CARTERA", "sectorial": "K02" },
+
+  "643000": { "value": "643000", "label": "FONDOS Y SOCIEDADES DE INVERSIÓN Y ENTIDADES FINANCIERAS SIMILARES", "sectorial": "K03" },
+
+  "649100": { "value": "649100", "label": "LEASING FINANCIERO", "sectorial": "K04" },
+  "649201": { "value": "649201", "label": "FINANCIERAS", "sectorial": "K04" },
+  "649202": { "value": "649202", "label": "ACTIVIDADES DE CRÉDITO PRENDARIO", "sectorial": "K04" },
+  "649203": { "value": "649203", "label": "CAJAS DE COMPENSACIÓN", "sectorial": "K04" },
+  "649209": { "value": "649209", "label": "OTRAS ACTIVIDADES DE CONCESIÓN DE CRÉDITO N.C.P.", "sectorial": "K04" },
+  "649900": { "value": "649900", "label": "OTRAS ACTIVIDADES DE SERVICIOS FINANCIEROS, EXCEPTO LAS DE SEGUROS Y FONDOS DE PENSIONES N.C.P.", "sectorial": "K04" },
+
+  "651100": { "value": "651100", "label": "SEGUROS DE VIDA", "sectorial": "K05" },
+  "651210": { "value": "651210", "label": "SEGUROS GENERALES, EXCEPTO ACTIVIDADES DE ISAPRES", "sectorial": "K05" },
+  "651220": { "value": "651220", "label": "ACTIVIDADES DE ISAPRES", "sectorial": "K05" },
+
+  "652000": { "value": "652000", "label": "REASEGUROS", "sectorial": "K06" },
+
+  "653000": { "value": "653000", "label": "FONDOS DE PENSIONES", "sectorial": "K07" },
+
+  "661100": { "value": "661100", "label": "ADMINISTRACIÓN DE MERCADOS FINANCIEROS", "sectorial": "K08" },
+  "661201": { "value": "661201", "label": "ACTIVIDADES DE SECURITIZADORAS", "sectorial": "K08" },
+  "661202": { "value": "661202", "label": "CORREDORES DE BOLSA", "sectorial": "K08" },
+  "661203": { "value": "661203", "label": "AGENTES DE VALORES", "sectorial": "K08" },
+  "661204": { "value": "661204", "label": "ACTIVIDADES DE CASAS DE CAMBIO Y OPERADORES DE DIVISA", "sectorial": "K08" },
+  "661209": { "value": "661209", "label": "OTROS SERVICIOS DE CORRETAJE DE VALORES Y COMMODITIES N.C.P.", "sectorial": "K08" },
+  "661901": { "value": "661901", "label": "ACTIVIDADES DE CÁMARAS DE COMPENSACIÓN", "sectorial": "K08" },
+  "661902": { "value": "661902", "label": "ADMINISTRACIÓN DE TARJETAS DE CRÉDITO", "sectorial": "K08" },
+  "661903": { "value": "661903", "label": "EMPRESAS DE ASESORÍA Y CONSULTORÍA EN INVERSIÓN FINANCIERA; SOCIEDADES DE APOYO AL GIRO", "sectorial": "K08" },
+  "661904": { "value": "661904", "label": "ACTIVIDADES DE CLASIFICADORAS DE RIESGO", "sectorial": "K08" },
+  "661909": { "value": "661909", "label": "OTRAS ACTIVIDADES AUXILIARES DE LAS ACTIVIDADES DE SERVICIOS FINANCIEROS N.C.P.", "sectorial": "K08" },
+
+  "662100": { "value": "662100", "label": "EVALUACIÓN DE RIESGOS Y DAÑOS (INCLUYE ACTIVIDADES DE LIQUIDADORES DE SEGUROS)", "sectorial": "K09" },
+  "662200": { "value": "662200", "label": "ACTIVIDADES DE AGENTES Y CORREDORES DE SEGUROS", "sectorial": "K09" },
+  "662900": { "value": "662900", "label": "OTRAS ACTIVIDADES AUXILIARES DE LAS ACTIVIDADES DE SEGUROS Y FONDOS DE PENSIONES", "sectorial": "K09" },
+
+  "663010": { "value": "663010", "label": "ADMINISTRADORAS DE FONDOS DE PENSIONES (AFP)", "sectorial": "K10" },
+  "663091": { "value": "663091", "label": "ADMINISTRADORAS DE FONDOS DE INVERSIÓN", "sectorial": "K10" },
+  "663092": { "value": "663092", "label": "ADMINISTRADORAS DE FONDOS MUTUOS", "sectorial": "K10" },
+  "663093": { "value": "663093", "label": "ADMINISTRADORAS DE FICES (FONDOS DE INVERSIÓN DE CAPITAL EXTRANJERO)", "sectorial": "K10" },
+  "663094": { "value": "663094", "label": "ADMINISTRADORAS DE FONDOS PARA LA VIVIENDA", "sectorial": "K10" },
+  "663099": { "value": "663099", "label": "ADMINISTRADORAS DE FONDOS PARA OTROS FINES N.C.P.", "sectorial": "K10" },
+
+  
+  "681011": {
+    "value": "681011",
+    "label": "ALQUILER DE BIENES INMUEBLES AMOBLADOS O CON EQUIPOS Y MAQUINARIAS",
+    "sectorial": "L01"
+  },
+  "681012": {
+    "value": "681012",
+    "label": "COMPRA, VENTA Y ALQUILER (EXCEPTO AMOBLADOS) DE INMUEBLES",
+    "sectorial": "L01"
+  },
+  "681020": {
+    "value": "681020",
+    "label": "SERVICIOS IMPUTADOS DE ALQUILER DE VIVIENDAS",
+    "sectorial": "L01"
+  },
+
+  "682000": {
+    "value": "682000",
+    "label": "ACTIVIDADES INMOBILIARIAS REALIZADAS A CAMBIO DE UNA RETRIBUCIÓN O POR CONTRATA",
+    "sectorial": "L02"
+  },
+  
+  "691001": { "value": "691001", "label": "SERVICIOS DE ASESORAMIENTO Y REPRESENTACIÓN JURÍDICA", "sectorial": "M01" },
+  "691002": { "value": "691002", "label": "SERVICIO NOTARIAL", "sectorial": "M01" },
+  "691003": { "value": "691003", "label": "CONSERVADOR DE BIENES RAÍCES", "sectorial": "M01" },
+  "691004": { "value": "691004", "label": "RECEPTORES JUDICIALES", "sectorial": "M01" },
+  "691009": { "value": "691009", "label": "SERVICIOS DE ARBITRAJE; SÍNDICOS DE QUIEBRA Y PERITOS JUDICIALES; OTRAS ACTIVIDADES JURÍDICAS N.C.P.", "sectorial": "M01" },
+
+  "692000": { "value": "692000", "label": "ACTIVIDADES DE CONTABILIDAD, TENEDURÍA DE LIBROS Y AUDITORÍA; CONSULTORÍA FISCAL", "sectorial": "M02" },
+
+  "701000": { "value": "701000", "label": "ACTIVIDADES DE OFICINAS PRINCIPALES", "sectorial": "M03" },
+
+  "702000": { "value": "702000", "label": "ACTIVIDADES DE CONSULTORÍA DE GESTIÓN", "sectorial": "M04" },
+
+  "711001": { "value": "711001", "label": "SERVICIOS DE ARQUITECTURA (DISEÑO DE EDIFICIOS, DIBUJO DE PLANOS DE CONSTRUCCIÓN, ENTRE OTROS)", "sectorial": "M05" },
+  "711002": { "value": "711002", "label": "EMPRESAS DE SERVICIOS DE INGENIERÍA Y ACTIVIDADES CONEXAS DE CONSULTORÍA TÉCNICA", "sectorial": "M05" },
+  "711003": { "value": "711003", "label": "SERVICIOS PROFESIONALES DE INGENIERÍA Y ACTIVIDADES CONEXAS DE CONSULTORÍA TÉCNICA", "sectorial": "M05" },
+
+  "712001": { "value": "712001", "label": "ACTIVIDADES DE PLANTAS DE REVISIÓN TÉCNICA PARA VEHÍCULOS AUTOMOTORES", "sectorial": "M06" },
+  "712009": { "value": "712009", "label": "OTROS SERVICIOS DE ENSAYOS Y ANÁLISIS TÉCNICOS (EXCEPTO ACTIVIDADES DE PLANTAS DE REVISIÓN TÉCNICA)", "sectorial": "M06" },
+
+  "721000": { "value": "721000", "label": "INVESTIGACIONES Y DESARROLLO EXPERIMENTAL EN EL CAMPO DE LAS CIENCIAS NATURALES Y LA INGENIERÍA", "sectorial": "M07" },
+
+  "722000": { "value": "722000", "label": "INVESTIGACIONES Y DESARROLLO EXPERIMENTAL EN EL CAMPO DE LAS CIENCIAS SOCIALES Y LAS HUMANIDADES", "sectorial": "M08" },
+
+  "731001": { "value": "731001", "label": "SERVICIOS DE PUBLICIDAD PRESTADOS POR EMPRESAS", "sectorial": "M09" },
+  "731002": { "value": "731002", "label": "SERVICIOS DE PUBLICIDAD PRESTADOS POR PROFESIONALES", "sectorial": "M09" },
+
+  "732000": { "value": "732000", "label": "ESTUDIOS DE MERCADO Y ENCUESTAS DE OPINIÓN PÚBLICA", "sectorial": "M10" },
+
+  "741001": { "value": "741001", "label": "ACTIVIDADES DE DISEÑO DE VESTUARIO", "sectorial": "M11" },
+  "741002": { "value": "741002", "label": "ACTIVIDADES DE DISEÑO Y DECORACIÓN DE INTERIORES", "sectorial": "M11" },
+  "741009": { "value": "741009", "label": "OTRAS ACTIVIDADES ESPECIALIZADAS DE DISEÑO N.C.P.", "sectorial": "M11" },
+
+  "742001": { "value": "742001", "label": "SERVICIOS DE REVELADO, IMPRESIÓN Y AMPLIACIÓN DE FOTOGRAFÍAS", "sectorial": "M12" },
+  "742002": { "value": "742002", "label": "SERVICIOS Y ACTIVIDADES DE FOTOGRAFÍA", "sectorial": "M12" },
+  "742003": { "value": "742003", "label": "SERVICIOS PERSONALES DE FOTOGRAFÍA", "sectorial": "M12" },
+
+  "749001": { "value": "749001", "label": "ASESORÍA Y GESTIÓN EN LA COMPRA O VENTA DE PEQUEÑAS Y MEDIANAS EMPRESAS", "sectorial": "M13" },
+  "749002": { "value": "749002", "label": "SERVICIOS DE TRADUCCIÓN E INTERPRETACIÓN PRESTADOS POR EMPRESAS", "sectorial": "M13" },
+  "749003": { "value": "749003", "label": "SERVICIOS PERSONALES DE TRADUCCIÓN E INTERPRETACIÓN", "sectorial": "M13" },
+  "749004": { "value": "749004", "label": "ACTIVIDADES DE AGENCIAS Y AGENTES DE REPRESENTACIÓN DE ACTORES, DEPORTISTAS Y OTRAS FIGURAS PÚBLICAS", "sectorial": "M13" },
+  "749009": { "value": "749009", "label": "OTRAS ACTIVIDADES PROFESIONALES, CIENTÍFICAS Y TÉCNICAS N.C.P.", "sectorial": "M13" },
+
+  "750001": { "value": "750001", "label": "ACTIVIDADES DE CLÍNICAS VETERINARIAS", "sectorial": "M14" },
+  "750002": { "value": "750002", "label": "ACTIVIDADES DE VETERINARIOS, TÉCNICOS Y OTRO PERSONAL AUXILIAR, PRESTADOS DE FORMA INDEPENDIENTE", "sectorial": "M14" },
+
+
+  "771000": { "value": "771000", "label": "ALQUILER DE VEHÍCULOS AUTOMOTORES SIN CHOFER", "sectorial": "N01" },
+
+  "772100": { "value": "772100", "label": "ALQUILER Y ARRENDAMIENTO DE EQUIPO RECREATIVO Y DEPORTIVO", "sectorial": "N02" },
+  "772200": { "value": "772200", "label": "ALQUILER DE CINTAS DE VIDEO Y DISCOS", "sectorial": "N02" },
+  "772900": { "value": "772900", "label": "ALQUILER DE OTROS EFECTOS PERSONALES Y ENSERES DOMÉSTICOS (INCLUYE MOBILIARIO PARA EVENTOS)", "sectorial": "N02" },
+
+  "773001": { "value": "773001", "label": "ALQUILER DE EQUIPOS DE TRANSPORTE SIN OPERARIO, EXCEPTO VEHÍCULOS AUTOMOTORES", "sectorial": "N03" },
+  "773002": { "value": "773002", "label": "ALQUILER DE MAQUINARIA Y EQUIPO AGROPECUARIO, FORESTAL, DE CONSTRUCCIÓN E ING. CIVIL, SIN OPERARIOS", "sectorial": "N03" },
+  "773003": { "value": "773003", "label": "ALQUILER DE MAQUINARIA Y EQUIPO DE OFICINA, SIN OPERARIOS (SIN SERVICIO ADMINISTRATIVO)", "sectorial": "N03" },
+  "773009": { "value": "773009", "label": "ALQUILER DE OTROS TIPOS DE MAQUINARIAS Y EQUIPOS SIN OPERARIO N.C.P.", "sectorial": "N03" },
+
+  "774000": { "value": "774000", "label": "ARRENDAMIENTO DE PROPIEDAD INTELECTUAL Y SIMILARES, EXCEPTO OBRAS PROTEGIDAS POR DERECHOS DE AUTOR", "sectorial": "N04" },
+
+  "781000": { "value": "781000", "label": "ACTIVIDADES DE AGENCIAS DE EMPLEO", "sectorial": "N05" },
+
+  "782000": { "value": "782000", "label": "ACTIVIDADES DE AGENCIAS DE EMPLEO TEMPORAL (INCLUYE EMPRESAS DE SERVICIOS TRANSITORIOS)", "sectorial": "N06" },
+
+  "783000": { "value": "783000", "label": "OTRAS ACTIVIDADES DE DOTACIÓN DE RECURSOS HUMANOS", "sectorial": "N07" },
+
+  "791100": { "value": "791100", "label": "ACTIVIDADES DE AGENCIAS DE VIAJES", "sectorial": "N08" },
+  "791200": { "value": "791200", "label": "ACTIVIDADES DE OPERADORES TURÍSTICOS", "sectorial": "N08" },
+
+  "799000": { "value": "799000", "label": "OTROS SERVICIOS DE RESERVAS Y ACTIVIDADES CONEXAS (INCLUYE VENTA DE ENTRADAS PARA TEATRO, Y OTROS)", "sectorial": "N09" },
+
+  "801001": { "value": "801001", "label": "SERVICIOS DE SEGURIDAD PRIVADA PRESTADOS POR EMPRESAS", "sectorial": "N10" },
+  "801002": { "value": "801002", "label": "SERVICIO DE TRANSPORTE DE VALORES EN VEHÍCULOS BLINDADOS", "sectorial": "N10" },
+  "801003": { "value": "801003", "label": "SERVICIOS DE SEGURIDAD PRIVADA PRESTADOS POR INDEPENDIENTES", "sectorial": "N10" },
+
+  "802000": { "value": "802000", "label": "ACTIVIDADES DE SERVICIOS DE SISTEMAS DE SEGURIDAD (INCLUYE SERVICIOS DE CERRAJERÍA)", "sectorial": "N11" },
+
+  "803000": { "value": "803000", "label": "ACTIVIDADES DE INVESTIGACIÓN (INCLUYE ACTIVIDADES DE INVESTIGADORES Y DETECTIVES PRIVADOS)", "sectorial": "N12" },
+
+  "811000": { "value": "811000", "label": "ACTIVIDADES COMBINADAS DE APOYO A INSTALACIONES", "sectorial": "N13" },
+
+  "812100": { "value": "812100", "label": "LIMPIEZA GENERAL DE EDIFICIOS", "sectorial": "N14" },
+  "812901": { "value": "812901", "label": "DESRATIZACIÓN, DESINFECCIÓN Y EXTERMINIO DE PLAGAS NO AGRÍCOLAS", "sectorial": "N14" },
+  "812909": { "value": "812909", "label": "OTRAS ACTIVIDADES DE LIMPIEZA DE EDIFICIOS E INSTALACIONES INDUSTRIALES N.C.P.", "sectorial": "N14" },
+
+  "813000": { "value": "813000", "label": "ACTIVIDADES DE PAISAJISMO, SERVICIOS DE JARDINERÍA Y SERVICIOS CONEXOS", "sectorial": "N15" },
+
+  "821100": { "value": "821100", "label": "ACTIVIDADES COMBINADAS DE SERVICIOS ADMINISTRATIVOS DE OFICINA", "sectorial": "N16" },
+  "821900": { "value": "821900", "label": "FOTOCOPIADO, PREPARACIÓN DE DOCUMENTOS Y OTRAS ACTIVIDADES ESPECIALIZADAS DE APOYO DE OFICINA", "sectorial": "N16" },
+
+  "822000": { "value": "822000", "label": "ACTIVIDADES DE CALL-CENTER", "sectorial": "N17" },
+
+  "823000": { "value": "823000", "label": "ORGANIZACIÓN DE CONVENCIONES Y EXPOSICIONES COMERCIALES", "sectorial": "N18" },
+
+  "829110": { "value": "829110", "label": "ACTIVIDADES DE AGENCIAS DE COBRO", "sectorial": "N19" },
+  "829120": { "value": "829120", "label": "ACTIVIDADES DE AGENCIAS DE CALIFICACIÓN CREDITICIA", "sectorial": "N19" },
+  "829200": { "value": "829200", "label": "ACTIVIDADES DE ENVASADO Y EMPAQUETADO", "sectorial": "N19" },
+  "829900": { "value": "829900", "label": "OTRAS ACTIVIDADES DE SERVICIOS DE APOYO A LAS EMPRESAS N.C.P.", "sectorial": "N19" },
+
+  
+  "841100": { "value": "841100", "label": "ACTIVIDADES DE LA ADMINISTRACIÓN PÚBLICA EN GENERAL", "sectorial": "O01" },
+  "841200": { "value": "841200", "label": "REGULACIÓN DE LAS ACTIVIDADES DE ORGANISMOS QUE PRESTAN SERVICIOS SANITARIOS, EDUCATIVOS, CULTURALES", "sectorial": "O01" },
+  "841300": { "value": "841300", "label": "REGULACIÓN Y FACILITACIÓN DE LA ACTIVIDAD ECONÓMICA", "sectorial": "O01" },
+
+  "842100": { "value": "842100", "label": "RELACIONES EXTERIORES", "sectorial": "O02" },
+  "842200": { "value": "842200", "label": "ACTIVIDADES DE DEFENSA", "sectorial": "O02" },
+  "842300": { "value": "842300", "label": "ACTIVIDADES DE MANTENIMIENTO DEL ORDEN PÚBLICO Y DE SEGURIDAD", "sectorial": "O02" },
+
+  "843010": { "value": "843010", "label": "FONDO NACIONAL DE SALUD (FONASA)", "sectorial": "O03" },
+  "843020": { "value": "843020", "label": "INSTITUTO DE PREVISIÓN SOCIAL (IPS)", "sectorial": "O03" },
+  "843090": { "value": "843090", "label": "OTROS PLANES DE SEGURIDAD SOCIAL DE AFILIACIÓN OBLIGATORIA N.C.P.", "sectorial": "O03" },
+
+
+  "850011": { "value": "850011", "label": "ENSEÑANZA PREESCOLAR PÚBLICA", "sectorial": "P01" },
+  "850012": { "value": "850012", "label": "ENSEÑANZA PRIMARIA, SECUNDARIA CIENTÍFICO HUMANISTA Y TÉCNICO PROFESIONAL PÚBLICA", "sectorial": "P01" },
+  "850021": { "value": "850021", "label": "ENSEÑANZA PREESCOLAR PRIVADA", "sectorial": "P01" },
+  "850022": { "value": "850022", "label": "ENSEÑANZA PRIMARIA, SECUNDARIA CIENTÍFICO HUMANISTA Y TÉCNICO PROFESIONAL PRIVADA", "sectorial": "P01" },
+
+  "853110": { "value": "853110", "label": "ENSEÑANZA SUPERIOR EN UNIVERSIDADES PÚBLICAS", "sectorial": "P02" },
+  "853120": { "value": "853120", "label": "ENSEÑANZA SUPERIOR EN UNIVERSIDADES PRIVADAS", "sectorial": "P02" },
+  "853201": { "value": "853201", "label": "ENSEÑANZA SUPERIOR EN INSTITUTOS PROFESIONALES", "sectorial": "P02" },
+  "853202": { "value": "853202", "label": "ENSEÑANZA SUPERIOR EN CENTROS DE FORMACIÓN TÉCNICA", "sectorial": "P02" },
+
+  "854100": { "value": "854100", "label": "ENSEÑANZA DEPORTIVA Y RECREATIVA", "sectorial": "P03" },
+  "854200": { "value": "854200", "label": "ENSEÑANZA CULTURAL", "sectorial": "P03" },
+  "854901": { "value": "854901", "label": "ENSEÑANZA PREUNIVERSITARIA", "sectorial": "P03" },
+  "854902": { "value": "854902", "label": "SERVICIOS PERSONALES DE EDUCACIÓN", "sectorial": "P03" },
+  "854909": { "value": "854909", "label": "OTROS TIPOS DE ENSEÑANZA N.C.P.", "sectorial": "P03" },
+
+  "855000": { "value": "855000", "label": "ACTIVIDADES DE APOYO A LA ENSEÑANZA", "sectorial": "P04" },
+
+
+  "861010": { "value": "861010", "label": "ACTIVIDADES DE HOSPITALES Y CLÍNICAS PÚBLICAS", "sectorial": "Q01" },
+  "861020": { "value": "861020", "label": "ACTIVIDADES DE HOSPITALES Y CLÍNICAS PRIVADAS", "sectorial": "Q01" },
+
+  "862010": { "value": "862010", "label": "ACTIVIDADES DE CENTROS DE SALUD MUNICIPALIZADOS (SERVICIOS DE SALUD PÚBLICA)", "sectorial": "Q02" },
+  "862021": { "value": "862021", "label": "CENTROS MÉDICOS PRIVADOS (ESTABLECIMIENTOS DE ATENCIÓN AMBULATORIA)", "sectorial": "Q02" },
+  "862022": { "value": "862022", "label": "CENTROS DE ATENCIÓN ODONTOLÓGICA PRIVADOS (ESTABLECIMIENTOS DE ATENCIÓN AMBULATORIA)", "sectorial": "Q02" },
+  "862031": { "value": "862031", "label": "SERVICIOS DE MÉDICOS PRESTADOS DE FORMA INDEPENDIENTE", "sectorial": "Q02" },
+  "862032": { "value": "862032", "label": "SERVICIOS DE ODONTÓLOGOS PRESTADOS DE FORMA INDEPENDIENTE", "sectorial": "Q02" },
+
+  "869010": { "value": "869010", "label": "ACTIVIDADES DE LABORATORIOS CLÍNICOS Y BANCOS DE SANGRE", "sectorial": "Q03" },
+  "869091": { "value": "869091", "label": "OTROS SERVICIOS DE ATENCIÓN DE LA SALUD HUMANA PRESTADOS POR EMPRESAS", "sectorial": "Q03" },
+  "869092": { "value": "869092", "label": "SERVICIOS PRESTADOS DE FORMA INDEPENDIENTE POR OTROS PROFESIONALES DE LA SALUD", "sectorial": "Q03" },
+
+  "871000": { "value": "871000", "label": "ACTIVIDADES DE ATENCIÓN DE ENFERMERÍA EN INSTITUCIONES", "sectorial": "Q04" },
+
+  "872000": { "value": "872000", "label": "ACTIVIDADES DE ATENCIÓN EN INSTITUCIONES PARA PERSONAS CON DISCAPACIDAD MENTAL Y TOXICÓMANOS", "sectorial": "Q05" },
+
+  "873000": { "value": "873000", "label": "ACTIVIDADES DE ATENCIÓN EN INSTITUCIONES PARA PERSONAS DE EDAD Y PERSONAS CON DISCAPACIDAD FÍSICA", "sectorial": "Q06" },
+
+  "879000": { "value": "879000", "label": "OTRAS ACTIVIDADES DE ATENCIÓN EN INSTITUCIONES", "sectorial": "Q07" },
+
+  "881000": { "value": "881000", "label": "ACTIVIDADES DE ASISTENCIA SOCIAL SIN ALOJAMIENTO PARA PERSONAS DE EDAD Y PERSONAS CON DISCAPACIDAD", "sectorial": "Q08" },
+
+  "889000": { "value": "889000", "label": "OTRAS ACTIVIDADES DE ASISTENCIA SOCIAL SIN ALOJAMIENTO", "sectorial": "Q09" },
+
+  "900001": { "value": "900001", "label": "SERVICIOS DE PRODUCCIÓN DE OBRAS DE TEATRO, CONCIERTOS, ESPECTÁCULOS DE DANZA, OTRAS PROD. ESCÉNICAS", "sectorial": "R01" },
+  "900002": { "value": "900002", "label": "ACTIVIDADES ARTÍSTICAS REALIZADAS POR BANDAS DE MÚSICA, COMPAÑÍAS DE TEATRO, CIRCENSES Y SIMILARES", "sectorial": "R01" },
+  "900003": { "value": "900003", "label": "ACTIVIDADES DE ARTISTAS REALIZADAS DE FORMA INDEPENDIENTE: ACTORES, MÚSICOS, ESCRITORES, ENTRE OTROS", "sectorial": "R01" },
+  "900004": { "value": "900004", "label": "SERVICIOS PRESTADOS POR PERIODISTAS INDEPENDIENTES", "sectorial": "R01" },
+  "900009": { "value": "900009", "label": "OTRAS ACTIVIDADES CREATIVAS, ARTÍSTICAS Y DE ENTRETENIMIENTO N.C.P.", "sectorial": "R01" },
+
+  "910100": { "value": "910100", "label": "ACTIVIDADES DE BIBLIOTECAS Y ARCHIVOS", "sectorial": "R02" },
+  "910200": { "value": "910200", "label": "ACTIVIDADES DE MUSEOS, GESTIÓN DE LUGARES Y EDIFICIOS HISTÓRICOS", "sectorial": "R02" },
+  "910300": { "value": "910300", "label": "ACTIVIDADES DE JARDINES BOTÁNICOS, ZOOLÓGICOS Y RESERVAS NATURALES", "sectorial": "R02" },
+
+  "920010": { "value": "920010", "label": "ACTIVIDADES DE CASINOS DE JUEGOS", "sectorial": "R03" },
+  "920090": { "value": "920090", "label": "OTRAS ACTIVIDADES DE JUEGOS DE AZAR Y APUESTAS N.C.P.", "sectorial": "R03" },
+
+  "931101": { "value": "931101", "label": "HIPÓDROMOS", "sectorial": "R04" },
+  "931102": { "value": "931102", "label": "GESTIÓN DE SALAS DE BILLAR; GESTIÓN DE SALAS DE BOLOS (BOWLING)", "sectorial": "R04" },
+  "931109": { "value": "931109", "label": "GESTIÓN DE OTRAS INSTALACIONES DEPORTIVAS N.C.P.", "sectorial": "R04" },
+  "931201": { "value": "931201", "label": "ACTIVIDADES DE CLUBES DE FÚTBOL AMATEUR Y PROFESIONAL", "sectorial": "R04" },
+  "931209": { "value": "931209", "label": "ACTIVIDADES DE OTROS CLUBES DEPORTIVOS N.C.P.", "sectorial": "R04" },
+  "931901": { "value": "931901", "label": "PROMOCIÓN Y ORGANIZACIÓN DE COMPETENCIAS DEPORTIVAS", "sectorial": "R04" },
+  "931909": { "value": "931909", "label": "OTRAS ACTIVIDADES DEPORTIVAS N.C.P.", "sectorial": "R04" },
+
+  "932100": { "value": "932100", "label": "ACTIVIDADES DE PARQUES DE ATRACCIONES Y PARQUES TEMÁTICOS", "sectorial": "R05" },
+  "932901": { "value": "932901", "label": "GESTIÓN DE SALAS DE POOL; GESTIÓN (EXPLOTACIÓN) DE JUEGOS ELECTRÓNICOS", "sectorial": "R05" },
+  "932909": { "value": "932909", "label": "OTRAS ACTIVIDADES DE ESPARCIMIENTO Y RECREATIVAS N.C.P.", "sectorial": "R05" },
+
+
+  "941100": { "value": "941100", "label": "ACTIVIDADES DE ASOCIACIONES EMPRESARIALES Y DE EMPLEADORES", "sectorial": "S01" },
+  "941200": { "value": "941200", "label": "ACTIVIDADES DE ASOCIACIONES PROFESIONALES", "sectorial": "S01" },
+
+  "942000": { "value": "942000", "label": "ACTIVIDADES DE SINDICATOS", "sectorial": "S02" },
+
+  "949100": { "value": "949100", "label": "ACTIVIDADES DE ORGANIZACIONES RELIGIOSAS", "sectorial": "S03" },
+  "949200": { "value": "949200", "label": "ACTIVIDADES DE ORGANIZACIONES POLÍTICAS", "sectorial": "S03" },
+  "949901": { "value": "949901", "label": "ACTIVIDADES DE CENTROS DE MADRES", "sectorial": "S03" },
+  "949902": { "value": "949902", "label": "ACTIVIDADES DE CLUBES SOCIALES", "sectorial": "S03" },
+  "949903": { "value": "949903", "label": "FUNDACIONES Y CORPORACIONES; ASOCIACIONES QUE PROMUEVEN ACTIVIDADES CULTURALES O RECREATIVAS", "sectorial": "S03" },
+  "949904": { "value": "949904", "label": "CONSEJO DE ADMINISTRACIÓN DE EDIFICIOS Y CONDOMINIOS", "sectorial": "S03" },
+  "949909": { "value": "949909", "label": "ACTIVIDADES DE OTRAS ASOCIACIONES N.C.P.", "sectorial": "S03" },
+
+  "951100": { "value": "951100", "label": "REPARACIÓN DE COMPUTADORES Y EQUIPO PERIFÉRICO", "sectorial": "S04" },
+  "951200": { "value": "951200", "label": "REPARACIÓN DE EQUIPO DE COMUNICACIONES (INCLUYE LA REPARACIÓN TELÉFONOS CELULARES)", "sectorial": "S04" },
+
+  "952100": { "value": "952100", "label": "REPARACIÓN DE APARATOS ELECTRÓNICOS DE CONSUMO (INCLUYE APARATOS DE TELEVISIÓN Y RADIO)", "sectorial": "S05" },
+  "952200": { "value": "952200", "label": "REPARACIÓN DE APARATOS DE USO DOMÉSTICO, EQUIPO DOMÉSTICO Y DE JARDINERÍA", "sectorial": "S05" },
+  "952300": { "value": "952300", "label": "REPARACIÓN DE CALZADO Y DE ARTÍCULOS DE CUERO", "sectorial": "S05" },
+  "952400": { "value": "952400", "label": "REPARACIÓN DE MUEBLES Y ACCESORIOS DOMÉSTICOS", "sectorial": "S05" },
+  "952900": { "value": "952900", "label": "REPARACIÓN DE OTROS EFECTOS PERSONALES Y ENSERES DOMÉSTICOS", "sectorial": "S05" },
+
+  "960100": { "value": "960100", "label": "LAVADO Y LIMPIEZA, INCLUIDA LA LIMPIEZA EN SECO, DE PRODUCTOS TEXTILES Y DE PIEL", "sectorial": "S06" },
+  "960200": { "value": "960200", "label": "PELUQUERÍA Y OTROS TRATAMIENTOS DE BELLEZA", "sectorial": "S06" },
+  "960310": { "value": "960310", "label": "SERVICIOS FUNERARIOS", "sectorial": "S06" },
+  "960320": { "value": "960320", "label": "SERVICIOS DE CEMENTERIOS", "sectorial": "S06" },
+  "960901": { "value": "960901", "label": "SERVICIOS DE ADIESTRAMIENTO, GUARDERÍA, PELUQUERÍA, PASEO DE MASCOTAS (EXCEPTO ACT. VETERINARIAS)", "sectorial": "S06" },
+  "960902": { "value": "960902", "label": "ACTIVIDADES DE SALONES DE MASAJES, BAÑOS TURCOS, SAUNAS, SERVICIO DE BAÑOS PÚBLICOS", "sectorial": "S06" },
+  "960909": { "value": "960909", "label": "OTRAS ACTIVIDADES DE SERVICIOS PERSONALES N.C.P.", "sectorial": "S06" },
+
+  "970000": {
+    "value": "970000",
+    "label": "ACTIVIDADES DE LOS HOGARES COMO EMPLEADORES DE PERSONAL DOMÉSTICO",
+    "sectorial": "T01"
+  },
+
+  "990000": {
+    "value": "990000",
+    "label": "ACTIVIDADES DE ORGANIZACIONES Y ÓRGANOS EXTRATERRITORIALES",
+    "sectorial": "U01"
+  }
 }
+
+}
+
+ 
+
+
+
+  
