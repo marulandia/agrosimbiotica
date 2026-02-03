@@ -226,57 +226,66 @@ def eliminar_empresa(request, pk):
 @login_required
 def crear_empresa(request):
     import json
-    # Permitir crear múltiples empresas por usuario
-
-    if request.method == 'POST':
-        form = EmpresaForm(request.POST)
-        if form.is_valid():
-            empresa = form.save(commit=False)
-            empresa.user = request.user
-            empresa.rol = form.cleaned_data.get('rol')
-            empresa.rol_otro = form.cleaned_data.get('rol_otro') if form.cleaned_data.get('rol') == 'otro' else ''
-            empresa.macrosector = form.cleaned_data.get('macrosector')
-            
-            # Parsear actividades económicas (arrays JSON)
-            actividades_economicas = request.POST.get('actividades_economicas', '[]')
-            actividad_economica_codigos = request.POST.get('actividad_economica_codigos', '[]')
-            try:
-                empresa.actividades_economicas = json.loads(actividades_economicas) if actividades_economicas else []
-                empresa.actividad_economica_codigos = json.loads(actividad_economica_codigos) if actividad_economica_codigos else []
-            except json.JSONDecodeError:
-                empresa.actividades_economicas = []
-                empresa.actividad_economica_codigos = []
-            
-            empresa.save()
-            form.save_m2m()  # Para roles_secundarios
-            from .models import Establecimiento
-            Establecimiento.objects.create(
-                empresa=empresa,
-                nombre_establecimiento=empresa.empresa,  # Usar nombre de la empresa
-                direccion=empresa.calle_numero,
-                comuna=empresa.comuna,
-                region=empresa.region,
-                provincia=empresa.provincia,
-                tipo_establecimiento="Principal"
-            )
-            messages.success(request, 'EMPRESA CREADA CON ÉXITO')
-            return redirect('usuarios:perfil_usuario')  # Redirigir a perfil de usuario para ver todas las empresas
+    import logging
+    import time
+    logger = logging.getLogger(__name__)
+    start_time = time.time()
+    logger.info(f"[crear_empresa] request method: {request.method}, user: {request.user}")
+    try:
+        if request.method == 'POST':
+            form = EmpresaForm(request.POST)
+            if form.is_valid():
+                empresa = form.save(commit=False)
+                empresa.user = request.user
+                empresa.rol = form.cleaned_data.get('rol')
+                empresa.rol_otro = form.cleaned_data.get('rol_otro') if form.cleaned_data.get('rol') == 'otro' else ''
+                empresa.macrosector = form.cleaned_data.get('macrosector')
+                # Parsear actividades económicas (arrays JSON)
+                actividades_economicas = request.POST.get('actividades_economicas', '[]')
+                actividad_economica_codigos = request.POST.get('actividad_economica_codigos', '[]')
+                try:
+                    empresa.actividades_economicas = json.loads(actividades_economicas) if actividades_economicas else []
+                    empresa.actividad_economica_codigos = json.loads(actividad_economica_codigos) if actividad_economica_codigos else []
+                except json.JSONDecodeError:
+                    empresa.actividades_economicas = []
+                    empresa.actividad_economica_codigos = []
+                empresa.save()
+                form.save_m2m()  # Para roles_secundarios
+                from .models import Establecimiento
+                Establecimiento.objects.create(
+                    empresa=empresa,
+                    nombre_establecimiento=empresa.empresa,  # Usar nombre de la empresa
+                    direccion=empresa.calle_numero,
+                    comuna=empresa.comuna,
+                    region=empresa.region,
+                    provincia=empresa.provincia,
+                    tipo_establecimiento="Principal"
+                )
+                messages.success(request, 'EMPRESA CREADA CON ÉXITO')
+                logger.info(f"[crear_empresa] Empresa creada: {empresa.empresa}")
+                logger.info(f"[crear_empresa] Tiempo de ejecución: {time.time() - start_time:.2f}s")
+                return redirect('usuarios:perfil_usuario')  # Redirigir a perfil de usuario para ver todas las empresas
+            else:
+                # Form inválido: mostrar errores específicos
+                error_msg = 'Error al crear empresa. '
+                for field, errors in form.errors.items():
+                    error_msg += f'{field}: {', '.join(errors)}. '
+                messages.error(request, error_msg)
+                logger.error(f"[crear_empresa] Form errors: {error_msg}")
         else:
-            # Form inválido: mostrar errores específicos
-            error_msg = 'Error al crear empresa. '
-            for field, errors in form.errors.items():
-                error_msg += f'{field}: {", ".join(errors)}. '
-            messages.error(request, error_msg)
-    else:
-        form = EmpresaForm()
-
-    user_data = {
-        'nombre': request.user.first_name,
-        'apellido': request.user.last_name,
-        'correo': request.user.email,
-        'telefono': getattr(request.user, 'telefono', ''),
-    }
-    return render(request, 'empresas/crear_empresa.html', {'form': form, 'user_data': user_data})
+            form = EmpresaForm()
+        user_data = {
+            'nombre': request.user.first_name,
+            'apellido': request.user.last_name,
+            'correo': request.user.email,
+            'telefono': getattr(request.user, 'telefono', ''),
+        }
+        logger.info(f"[crear_empresa] Renderizando formulario. Tiempo de ejecución: {time.time() - start_time:.2f}s")
+        return render(request, 'empresas/crear_empresa.html', {'form': form, 'user_data': user_data})
+    except Exception as e:
+        logger.exception(f"[crear_empresa] Exception: {e}")
+        messages.error(request, f"Error inesperado: {e}")
+        return render(request, 'empresas/crear_empresa.html', {'form': EmpresaForm(), 'user_data': {}})
 
 
 
