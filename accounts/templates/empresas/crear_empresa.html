@@ -72,9 +72,12 @@
     </div>
 
     <div class="mb-3">
-      <label for="{{ form.sectorial.id_for_label }}">Sectorial</label>
-      {{ form.sectorial }}
-      {{ form.sectorial.errors }}
+      <label for="id_sectorial">Sectorial</label>
+      <select id="id_sectorial" name="sectorial" class="form-control" required disabled>
+        <option value="" selected disabled>Selecciona un sectorial</option>
+        <!-- Opciones se llenan dinámicamente por JS -->
+      </select>
+      {% if form.sectorial.errors %}{{ form.sectorial.errors }}{% endif %}
     </div>
 
     <div class="mb-3">
