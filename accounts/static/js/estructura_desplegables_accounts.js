@@ -62,65 +62,67 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // --- Cargar JSON económico y poblar macrosectores ---
-  async function initAll() {
-    const economicoData = await safeFetchJson(window.ESTRUCTURA_ECONOMICA_JSON, "estructura_economica");
-    if (!economicoData || !economicoData.macrosector_dict) {
-      console.error("No se pudo cargar macrosector_dict del JSON económico");
-      return;
-    }
-    MACROSECTOR_DATA = Object.entries(economicoData.macrosector_dict).map(([key, obj]) => ({ key, ...obj }));
-    populateMacrosectors();
-  }
 
-  function populateMacrosectors() {
-    resetSelect(macrosectorSelect, "Selecciona un macrosector", { disabled: false });
-    MACROSECTOR_DATA.forEach(item => {
+  // --- TERRITORIAL: Región, Provincia, Comuna ---
+  const regionSelect = document.getElementById("id_region");
+  const provinciaSelect = document.getElementById("id_provincia");
+  const comunaSelect = document.getElementById("id_comuna");
+
+  function populateRegiones(data) {
+    resetSelect(regionSelect, "Selecciona una región", { disabled: false });
+    data.regiones.forEach(region => {
       const opt = document.createElement("option");
-      opt.value = item.value;
-      opt.textContent = item.label;
-      macrosectorSelect.appendChild(opt);
+      opt.value = region.codigo;
+      opt.textContent = region.nombre;
+      regionSelect.appendChild(opt);
+    });
+    provinciaSelect.disabled = true;
+    comunaSelect.disabled = true;
+  }
+  function populateProvincias(data, regionCodigo) {
+    resetSelect(provinciaSelect, "Selecciona una provincia", { disabled: false });
+    const region = data.regiones.find(r => r.codigo === regionCodigo);
+    if (!region) return;
+    region.provincias.forEach(prov => {
+      const opt = document.createElement("option");
+      opt.value = prov.codigo;
+      opt.textContent = prov.nombre;
+      provinciaSelect.appendChild(opt);
+    });
+    comunaSelect.disabled = true;
+  }
+  function populateComunas(data, regionCodigo, provinciaCodigo) {
+    resetSelect(comunaSelect, "Selecciona una comuna", { disabled: false });
+    const region = data.regiones.find(r => r.codigo === regionCodigo);
+    if (!region) return;
+    const provincia = region.provincias.find(p => p.codigo === provinciaCodigo);
+    if (!provincia) return;
+    provincia.comunas.forEach(com => {
+      const opt = document.createElement("option");
+      opt.value = com.codigo;
+      opt.textContent = com.nombre;
+      comunaSelect.appendChild(opt);
     });
   }
-
-  function onMacrosectorChange() {
-    if (!sectorialSelect) return;
-    resetSelect(sectorialSelect, "Selecciona un sectorial", { disabled: false });
-    if (actividadesContainer) actividadesContainer.innerHTML = "";
-    if (actividadesHiddenInput) actividadesHiddenInput.value = "";
-    if (codigosHiddenInput) codigosHiddenInput.value = "";
-
-    // Buscar sectoriales para el macrosector seleccionado
-    const macroObj = MACROSECTOR_DATA.find(m => m.value === macrosectorSelect.value);
-    if (!macroObj) return;
-
-    // Buscar sectoriales en el JSON económico (requiere cargarlo si no está en memoria)
-    safeFetchJson(window.ESTRUCTURA_ECONOMICA_JSON, "estructura_economica").then(economicoData => {
-      if (!economicoData || !economicoData.sectorial_dict) return;
-      const sectoriales = Object.values(economicoData.sectorial_dict).filter(s => s.macrosector === macroObj.key);
-      sectoriales.forEach(sec => {
-        const opt = document.createElement("option");
-        opt.value = sec.value;
-        opt.textContent = sec.label;
-        sectorialSelect.appendChild(opt);
+  if (regionSelect && provinciaSelect && comunaSelect && window.ESTRUCTURA_TERRITORIAL_JSON) {
+    safeFetchJson(window.ESTRUCTURA_TERRITORIAL_JSON, "estructura_territorial").then(data => {
+      if (!data) return;
+      populateRegiones(data);
+      regionSelect.addEventListener("change", function() {
+        populateProvincias(data, regionSelect.value);
+        provinciaSelect.value = "";
+        comunaSelect.value = "";
+        provinciaSelect.disabled = false;
+        comunaSelect.disabled = true;
       });
-
-      // Listener para mostrar actividades al cambiar sectorial
-      sectorialSelect.onchange = function() {
-        if (!economicoData.actividad_dict) return;
-        const actividades = Object.values(economicoData.actividad_dict)
-          .filter(a => a.sectorial === sectorialSelect.value)
-          .map(a => ({ code: a.value, name: a.label }));
-        fillActividadesCheckboxes(actividades);
-      };
+      provinciaSelect.addEventListener("change", function() {
+        populateComunas(data, regionSelect.value, provinciaSelect.value);
+        comunaSelect.value = "";
+        comunaSelect.disabled = false;
+      });
     });
   }
 
-  // Listener en macrosector real
-  macrosectorSelect.addEventListener("change", onMacrosectorChange);
-
-  // Inicializar todo
-  initAll();
-});
 
   // -----------------------------
   // 4) Económico: macrosector -> sectorial/subsectorial -> actividad + código
@@ -128,58 +130,27 @@ document.addEventListener("DOMContentLoaded", () => {
   // Declaración única de selects económicos
 
   
-  const macrosectorSelect = document.getElementById("id_macrosector");
-  const sectorialSelect = document.getElementById("id_sectorial");
-  const actividadesContainer = document.getElementById("actividades-checkboxes");
-  const actividadesHiddenInput = document.getElementById("id_actividades_economicas");
-  const codigosHiddenInput = document.getElementById("id_actividad_economica_codigos");
-
-  // Crear subsectorial dinámico (manteniendo el nombre que ya usas)
-  let subsectorialSelect = null;
-  if (sectorialSelect) {
-    subsectorialSelect = document.createElement("select");
-    subsectorialSelect.id = "id_subsectorial";
-    subsectorialSelect.name = "subsectorial";
-    subsectorialSelect.className = "form-select mb-3";
-    subsectorialSelect.required = false;
-    subsectorialSelect.style.display = "none";
-    // Insertar el select de excepción/subsectorial ANTES del sectorial
-    sectorialSelect.parentNode.insertBefore(subsectorialSelect, sectorialSelect);
-  }
 
   function setSectorialMode(macroObj) {
-    if (!sectorialSelect || !subsectorialSelect || !actividadesContainer) return;
-    const useNivelExtra = macrosectoresConNivelExtra.includes(macroObj.value);
-    const hasSectorial = Array.isArray(macroObj.sectoriales) && macroObj.sectoriales.length > 0;
-    const hasOnlyActividad = !hasSectorial && Array.isArray(macroObj.actividades) && macroObj.actividades.length > 0;
+  if (!sectorialSelect || !actividadesContainer) return;
 
-    if (useNivelExtra) {
-      showSelect(subsectorialSelect);
-      showSelect(sectorialSelect);
-      hideCheckboxContainer();
-      subsectorialSelect.required = true;
-      sectorialSelect.required = true;
-    } else if (hasSectorial) {
-      hideSelect(subsectorialSelect);
-      showSelect(sectorialSelect);
-      hideCheckboxContainer();
-      sectorialSelect.required = true;
-      subsectorialSelect.required = false;
-    } else if (hasOnlyActividad) {
-      hideSelect(sectorialSelect);
-      hideSelect(subsectorialSelect);
-      fillActividadesCheckboxes(macroObj.actividades);
-      sectorialSelect.required = false;
-      subsectorialSelect.required = false;
-    } else {
-      // fallback: mostrar sectorial por defecto
-      showSelect(sectorialSelect);
-      hideSelect(subsectorialSelect);
-      hideCheckboxContainer();
-      sectorialSelect.required = true;
-      subsectorialSelect.required = false;
-    }
+  const hasSectorial = Array.isArray(macroObj.sectoriales) && macroObj.sectoriales.length > 0;
+  const hasOnlyActividad = !hasSectorial && Array.isArray(macroObj.actividades) && macroObj.actividades.length > 0;
+
+  if (hasSectorial) {
+    // Mostrar sectorial y esperar selección para poblar actividades
+    sectorialSelect.required = true;
+    // No llenamos nada aún; onMacrosectorChange poblará sectoriales
+    hideCheckboxContainer();
+  } else if (hasOnlyActividad) {
+    // No hay sectorial: actividades directas
+    sectorialSelect.required = false;
+    fillActividadesCheckboxes(macroObj.actividades);
+  } else {
+    sectorialSelect.required = true;
+    hideCheckboxContainer();
   }
+}
 
   function hideCheckboxContainer() {
     if (actividadesContainer) {
@@ -339,89 +310,41 @@ function fillActividadesSelect(actividades) {
   }
 
   function onMacrosectorChange() {
-    if (!macrosectorSelect || !sectorialSelect || !actividadesContainer) return;
+  if (!macrosectorSelect || !sectorialSelect || !actividadesContainer) return;
 
-    resetSelect(sectorialSelect, "Selecciona un sectorial", { disabled: false });
-    hideCheckboxContainer();
-    if (actividadesHiddenInput) actividadesHiddenInput.value = "";
-    if (codigosHiddenInput) codigosHiddenInput.value = "";
+  resetSelect(sectorialSelect, "Selecciona un sectorial", { disabled: false });
+  hideCheckboxContainer();
+  if (actividadesHiddenInput) actividadesHiddenInput.value = "";
+  if (codigosHiddenInput) codigosHiddenInput.value = "";
 
-    if (subsectorialSelect) {
-      resetSelect(subsectorialSelect, "Selecciona una excepción/subsectorial", { disabled: false });
-      hideSelect(subsectorialSelect);
-    }
+  const macroObj = MACROSECTOR_DATA.find((m) => m.value === macrosectorSelect.value);
+  if (!macroObj) return;
 
-    const macroObj = MACROSECTOR_DATA.find((m) => m.value === macrosectorSelect.value);
-    if (!macroObj) return;
+  setSectorialMode(macroObj);
 
-    setSectorialMode(macroObj);
-
-    // Si tiene nivel extra, llenar subsectorial y sectorial
-    if (macrosectoresConNivelExtra.includes(macroObj.value) && Array.isArray(macroObj.subsectoriales)) {
-      resetSelect(subsectorialSelect, "Selecciona una excepción/subsectorial", { disabled: false });
-      macroObj.subsectoriales.forEach((sub) => {
-        const opt = document.createElement("option");
-        opt.value = sub.value;
-        opt.textContent = sub.label;
-        subsectorialSelect.appendChild(opt);
-      });
-      enableSelect(subsectorialSelect);
-      // sectorial se llenará al seleccionar subsectorial
-      resetSelect(sectorialSelect, "Selecciona un sectorial", { disabled: true });
-      hideSelect(sectorialSelect);
-      return;
-    }
-
-    // Si solo tiene actividades, llenar directamente checkboxes
-    if (!Array.isArray(macroObj.sectoriales) && Array.isArray(macroObj.actividades)) {
-      fillActividadesCheckboxes(macroObj.actividades);
-      return;
-    }
-
-    // Si tiene sectoriales, llenar el select sectorial
-    if (Array.isArray(macroObj.sectoriales)) {
-      resetSelect(sectorialSelect, "Selecciona un sectorial", { disabled: false });
-      macroObj.sectoriales.forEach((s) => {
-        const opt = document.createElement("option");
-        opt.value = s.value;
-        opt.textContent = s.label;
-        sectorialSelect.appendChild(opt);
-      });
-      enableSelect(sectorialSelect);
-    }
+  // Si solo tiene actividades, llenar directamente checkboxes
+  if (!Array.isArray(macroObj.sectoriales) && Array.isArray(macroObj.actividades)) {
+    fillActividadesCheckboxes(macroObj.actividades);
+    // sectorial no aplica: deshabilitarlo
+    resetSelect(sectorialSelect, "Selecciona un sectorial", { disabled: true });
+    return;
   }
 
-
-  // Nueva función: llenar sectoriales desde subsectorial
-  function fillSectorialesFromSubsectorial(macroObj, subValue) {
-    if (!sectorialSelect || !actividadesContainer) return;
-
-    const subObj = (macroObj.subsectoriales || []).find(s => s.value === subValue);
-
-    // Reset
+  // Si tiene sectoriales, llenar el select sectorial
+  if (Array.isArray(macroObj.sectoriales)) {
     resetSelect(sectorialSelect, "Selecciona un sectorial", { disabled: false });
-    hideCheckboxContainer();
-    if (actividadesHiddenInput) actividadesHiddenInput.value = "";
-    if (codigosHiddenInput) codigosHiddenInput.value = "";
-
-    if (!subObj || !Array.isArray(subObj.sectoriales)) {
-      resetSelect(sectorialSelect, "Selecciona un sectorial", { disabled: true });
-      hideSelect(sectorialSelect);
-      return;
-    }
-
-    showSelect(sectorialSelect);
-    subObj.sectoriales.forEach(sec => {
+    macroObj.sectoriales.forEach((s) => {
       const opt = document.createElement("option");
-      opt.value = sec.value;
-      opt.textContent = sec.label;
+      opt.value = s.value;
+      opt.textContent = s.label;
       sectorialSelect.appendChild(opt);
     });
-
-    enableSelect(sectorialSelect);
+    sectorialSelect.disabled = false;
   }
+}
 
-  // Modificada: solo llena actividades con checkboxes
+
+    // Modificada: solo llena actividades con checkboxes
   function onSectorialChange() {
     const macroObj = MACROSECTOR_DATA.find(m => m.value === macrosectorSelect?.value);
     if (!macroObj || !sectorialSelect) return;
@@ -432,14 +355,7 @@ function fillActividadesSelect(actividades) {
   // 5) Cargar JSONs y arrancar
   // -----------------------------
   (async function initAll() {
-    // Territorio
-    const territorioData = await safeFetchJson(window.ESTRUCTURA_TERRITORIAL_JSON, "TERRITORIO");
-    if (territorioData) {
-      territorioPairs.forEach((sel) =>
-        setupTerritorialSelects(sel.region, sel.provincia, sel.comuna, territorioData)
-      );
-    }
-
+       
     // Económico
     const economicoData = await safeFetchJson(window.ESTRUCTURA_ECONOMICA_JSON, "ECONOMICO");
 
@@ -452,21 +368,6 @@ function fillActividadesSelect(actividades) {
       }));
 
       populateMacrosectors();
-
-      if (uiMacrosector && macrosectorSelect) {
-  uiMacrosector.addEventListener("change", () => {
-    // ui_macrosector guarda "A/B/C..."
-    const chosenKey = uiMacrosector.value;
-
-    // Busca el "value" real dentro del JSON económico (si ya está cargado)
-    const found = MACROSECTOR_DATA.find(m => m.key === chosenKey);
-
-    if (found) {
-      macrosectorSelect.value = found.value; // setea id_macrosector
-      macrosectorSelect.dispatchEvent(new Event("change")); // dispara flujo económico
-    }
-  });
-}
 
 
       // Caso B: formato antiguo (si algún día lo usas)
@@ -495,27 +396,14 @@ function fillActividadesSelect(actividades) {
       });
     }
 
-    if (subsectorialSelect) {
-      subsectorialSelect.addEventListener("change", () => {
-        const macroObj = MACROSECTOR_DATA.find(m => m.value === macrosectorSelect?.value);
-        if (!macroObj) return;
-
-        fillSectorialesFromSubsectorial(macroObj, subsectorialSelect.value);
-
-        // Ocultar actividades hasta que elijan sectorial
-        hideCheckboxContainer();
-        if (actividadesHiddenInput) actividadesHiddenInput.value = "";
-        if (codigosHiddenInput) codigosHiddenInput.value = "";
-      });
-    }
 
     // Estado inicial económicos
     if (sectorialSelect) resetSelect(sectorialSelect, "Selecciona un sectorial");
     hideCheckboxContainer();
-    if (subsectorialSelect) hideSelect(subsectorialSelect);
-
+    
     // Pre-poblar checkboxes si hay datos existentes (para edición)
     preloadExistingActividades();
   })();
 
 
+});
