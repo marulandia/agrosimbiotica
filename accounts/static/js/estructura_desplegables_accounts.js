@@ -1,6 +1,8 @@
 // estructura_desplegables_accounts.js
 
 let MACROSECTOR_DATA = [];
+let SECTORIAL_BY_MACRO = {};
+let ACTIVIDADES_BY_SECTORIAL = {};
 
 // Helpers
 function resetSelect(selectEl, placeholder, { disabled = true } = {}) {
@@ -36,9 +38,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const rolSelect = document.getElementById("id_rol") || document.querySelector("select[name='rol']");
   const wrapRolOtro = document.getElementById("wrap-rol-otro");
   // Ocultar por defecto si no es "otro"
-  if (rolSelect.value !== "otro") {
-    wrapRolOtro.style.display = "none";
+  if (rolSelect && wrapRolOtro) {
+    if (rolSelect.value !== "otro") wrapRolOtro.style.display = "none";
+    rolSelect.addEventListener("change", function () {
+      wrapRolOtro.style.display = (rolSelect.value === "otro") ? "block" : "none";
+    });
   }
+
 
   rolSelect.addEventListener("change", function () {
     if (rolSelect.value === "otro") {
@@ -325,6 +331,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
+  function onSectorialChange() {
+    const macroObj = MACROSECTOR_DATA.find(m => m.value === macrosectorSelect?.value);
+    if (!macroObj || !sectorialSelect) return;
+    fillActividadesFromSectorial(macroObj, sectorialSelect.value);
+  }
 
 
   // -----------------------------
@@ -417,5 +428,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Pre-poblar checkboxes si hay datos existentes (para edición)
     preloadExistingActividades();
+
+
   })();
-})();
+});
+
