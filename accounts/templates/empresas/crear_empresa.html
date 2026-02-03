@@ -5,162 +5,125 @@
 <link rel="stylesheet" href="{% static 'style/styles.css' %}">
 
 <div class="container mt-5" style="max-width: 700px;">
-  <h2 class="mb-4">Registro de empresa</h2>
+  <h1>Registro de empresa</h1>
 
-  {% if messages %}
-    {% for message in messages %}
-      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
-    {% endfor %}
-  {% endif %}
-
-  {% if form.errors %}
-    <div class="alert alert-danger">
-      <strong>Errores en el formulario:</strong>
-      <ul>
-        {% for field, errors in form.errors.items %}
-          <li><strong>{{ field }}:</strong> {{ errors|join:", " }}</li>
-        {% endfor %}
-      </ul>
-    </div>
-  {% endif %}
-
-  <form method="post">
+  <form method="POST" id="form-empresa">
     {% csrf_token %}
-    <!-- Campos simples del form Django -->
-    <div class="mb-3">
-      {{ form.nombre.label_tag }}
-      {{ form.nombre }}
-    </div>
-    <div class="mb-3">
-      {{ form.apellido.label_tag }}
-      {{ form.apellido }}
-    </div>
-    <div class="mb-3">
-      {{ form.empresa.label_tag }}
-      {{ form.empresa }}
-    </div>
-    <div class="mb-3">
-      {{ form.correo.label_tag }}
-      {{ form.correo }}
-    </div>
-    <div class="mb-3">
-      {{ form.telefono.label_tag }}
-      {{ form.telefono }}
-    </div>
 
-   
-       <!-- Rol principal -->
-    <div class="mb-3">
-      {{ form.rol.label_tag }}
-      {{ form.rol }}
-    </div>
-    <!-- Rol otro -->
-    <div class="mb-3" id="rol_otro_block" style="display:none;">
-      {{ form.rol_otro.label_tag }}
-      {{ form.rol_otro }}
-    </div>
-
-    <!-- Roles secundarios -->
-    <div class="mb-3" id="rolesSecundariosBlock" style="display:none;">
-      {{ form.roles_secundarios.label_tag }}
-      {{ form.roles_secundarios }}
-    </div>
-   
-   
-    <!-- Macrosector (select dinámico UI) -->
-    <div class="mb-3">
-      <label for="ui_macrosector" class="form-label">Macrosector</label>
-      <select id="ui_macrosector" class="form-select" required></select>
-      {{ form.macrosector }}
-    </div>
-    <!-- Sectorial (select dinámico UI) -->
-    <div class="mb-3">
-      <label for="ui_sectorial" class="form-label">Sectorial</label>
-      <select id="ui_sectorial" class="form-select" required disabled></select>
-      {{ form.sectorial }}
-    </div>
-    <!-- Actividades económicas (checkboxes dinámicos UI) -->
-    <div class="mb-3">
-      <label class="form-label">Actividades económicas</label>
-      <div id="actividades_checkboxes_container" class="border rounded p-3" style="max-height: 300px; overflow-y: auto; display: none;">
-        <!-- Checkboxes generados dinámicamente por JS -->
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger">
+        {{ form.non_field_errors }}
       </div>
-      <small class="text-muted">Selecciona todas las actividades que realiza la empresa.</small>
-      {{ form.actividades_economicas }}
-      {{ form.actividad_economica_codigos }}
-    </div>
-    <!-- Región (select dinámico UI) -->
+    {% endif %}
+
     <div class="mb-3">
-      <label for="ui_region" class="form-label">Región</label>
-      <select id="ui_region" class="form-select" required></select>
+      <label for="{{ form.nombre.id_for_label }}">Nombre:</label>
+      {{ form.nombre }}
+      {{ form.nombre.errors }}
+    </div>
+
+    <div class="mb-3">
+      <label for="{{ form.apellido.id_for_label }}">Apellido:</label>
+      {{ form.apellido }}
+      {{ form.apellido.errors }}
+    </div>
+
+    <div class="mb-3">
+      <label for="{{ form.empresa.id_for_label }}">Empresa:</label>
+      {{ form.empresa }}
+      {{ form.empresa.errors }}
+    </div>
+
+    <div class="mb-3">
+      <label for="{{ form.correo.id_for_label }}">Correo:</label>
+      {{ form.correo }}
+      {{ form.correo.errors }}
+    </div>
+
+    <div class="mb-3">
+      <label for="{{ form.telefono.id_for_label }}">Teléfono de contacto (usuario):</label>
+      {{ form.telefono }}
+      {{ form.telefono.errors }}
+    </div>
+
+    <div class="mb-3">
+      <label for="{{ form.rol.id_for_label }}">Rol principal:</label>
+      {{ form.rol }}
+      {{ form.rol.errors }}
+    </div>
+
+    {% if form.rol_otro %}
+    <div class="mb-3" id="wrap-rol-otro">
+      <label for="{{ form.rol_otro.id_for_label }}">Otro rol:</label>
+      {{ form.rol_otro }}
+      {{ form.rol_otro.errors }}
+    </div>
+    {% endif %}
+
+    <hr>
+
+    <div class="mb-3">
+      <label for="id_macrosector">Macrosector <span class="text-danger">*</span></label>
+      <select id="id_macrosector" name="macrosector" class="form-control" required>
+        <option value="" selected disabled>Selecciona un macrosector</option>
+        <!-- Opciones se llenan dinámicamente por JS -->
+      </select>
+      {% if form.macrosector.errors %}{{ form.macrosector.errors }}{% endif %}
+    </div>
+
+    <div class="mb-3">
+      <label for="{{ form.sectorial.id_for_label }}">Sectorial</label>
+      {{ form.sectorial }}
+      {{ form.sectorial.errors }}
+    </div>
+
+    <div class="mb-3">
+      <label>Actividades económicas</label>
+      <p class="helptext">Selecciona todas las actividades que realiza la empresa.</p>
+      <div id="actividades-checkboxes" style="display: flex; flex-direction: column; gap: .25rem;"></div>
+
+      {% if form.actividades_economicas %}{{ form.actividades_economicas }}{% endif %}
+      {% if form.actividad_economica_codigos %}{{ form.actividad_economica_codigos }}{% endif %}
+    </div>
+
+    <hr>
+
+    {% if form.region %}
+    <div class="mb-3">
+      <label for="{{ form.region.id_for_label }}">Región</label>
       {{ form.region }}
+      {{ form.region.errors }}
     </div>
-    <!-- Provincia (select dinámico UI) -->
+    {% endif %}
+
+    {% if form.provincia %}
     <div class="mb-3">
-      <label for="ui_provincia" class="form-label">Provincia</label>
-      <select id="ui_provincia" class="form-select" required></select>
+      <label for="{{ form.provincia.id_for_label }}">Provincia</label>
       {{ form.provincia }}
+      {{ form.provincia.errors }}
     </div>
-    <!-- Comuna (select dinámico UI) -->
+    {% endif %}
+
+    {% if form.comuna %}
     <div class="mb-3">
-      <label for="ui_comuna" class="form-label">Comuna</label>
-      <select id="ui_comuna" class="form-select" required></select>
+      <label for="{{ form.comuna.id_for_label }}">Comuna</label>
       {{ form.comuna }}
+      {{ form.comuna.errors }}
     </div>
+    {% endif %}
 
-    <!-- Dirección física -->
-    <div class="mb-3">
-      {{ form.calle_numero.label_tag }}
-      {{ form.calle_numero }}
+    <div class="mt-4">
+      <button type="submit" class="btn btn-success w-100">
+        Registrar empresa
+      </button>
     </div>
-
-
- 
-
-    <button type="submit" class="btn btn-success w-100">
-      Registrar empresa
-    </button>
   </form>
-  <!-- JSON paths para JS -->
-  <script>
-    window.ESTRUCTURA_TERRITORIAL_JSON = "{% static 'data/estructura_territorial.json' %}";
-    window.ESTRUCTURA_ECONOMICA_JSON = "{% static 'data/estructura_economica.json' %}";
-  </script>
-  <script src="{% static 'js/estructura_desplegables_accounts.js' %}"></script>
-  <!-- Sincroniza selects dinámicos con los campos del form Django antes de enviar -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const sync = [
-        ['ui_macrosector', 'id_macrosector'],
-        ['ui_sectorial', 'id_sectorial'],
-        ['ui_region', 'id_region'],
-        ['ui_provincia', 'id_provincia'],
-        ['ui_comuna', 'id_comuna']
-      ];
-      sync.forEach(([ui, hidden]) => {
-        const uiEl = document.getElementById(ui);
-        const hidEl = document.getElementById(hidden);
-        if (uiEl && hidEl) {
-          uiEl.addEventListener('change', () => {
-            hidEl.value = uiEl.value;
-          });
-        }
-      });
-      // Al enviar el form, asegúrate de copiar los valores actuales
-      const form = document.querySelector('form');
-      if (form) {
-        form.addEventListener('submit', function() {
-          sync.forEach(([ui, hidden]) => {
-            const uiEl = document.getElementById(ui);
-            const hidEl = document.getElementById(hidden);
-            if (uiEl && hidEl) {
-              hidEl.value = uiEl.value;
-            }
-          });
-        });
-      }
-    });
-  </script>
 </div>
 
+<script>
+  window.ESTRUCTURA_TERRITORIAL_JSON = "{% static 'data/estructura_territorial.json' %}";
+  window.ESTRUCTURA_ECONOMICA_JSON = "{% static 'data/estructura_economica.json' %}";
+</script>
+
+<script src="{% static 'js/estructura_desplegables_accounts.js' %}"></script>
 {% endblock %}
