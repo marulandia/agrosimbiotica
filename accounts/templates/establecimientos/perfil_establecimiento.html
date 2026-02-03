@@ -62,70 +62,70 @@
     <div class="card mb-4">
         <div class="card-header bg-success text-white">Ofertas y Demandas Asociadas</div>
         <div class="card-body">
-            <h5>Ofertas de Residuos</h5>
-            {% if establecimiento.ofertas_residuo.exists %}
-                <table class="table table-sm table-bordered">
-                    <thead>
-                        <tr>
-                            <th>Tipo</th>
-                            <th>Cantidad</th>
-                            <th>Unidad</th>
-                            <th>Estado físico</th>
-                            <th>Disponible</th>
-                            <th>Activa</th>
-                            <th>Estado</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for oferta in ofertas_residuo %}
-                            <tr>
-                                <td>{{ oferta.tipo }}</td>
-                                <td>{{ oferta.cantidad }}</td>
-                                <td>{{ oferta.unidad }}</td>
-                                <td>{{ oferta.estado_fisico }}</td>
-                                <td>{{ oferta.disponible|yesno:"Sí,No" }}</td>
-                                <td>{{ oferta.activa|yesno:"Sí,No" }}</td>
-                                <td>{{ oferta.estado }}</td>
-                            </tr>
-                        {% empty %}
-                            <tr><td colspan="7">No hay ofertas registradas.</td></tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            {% else %}
-                <p>No hay ofertas asociadas.</p>
-            {% endif %}
-            <h5 class="mt-3">Demandas de Residuos</h5>
-            {% if establecimiento.demandas_residuo.exists %}
-                <table class="table table-sm table-bordered">
-                    <thead>
-                        <tr>
-                            <th>Tipo</th>
-                            <th>Cantidad</th>
-                            <th>Unidad</th>
-                            <th>Estado físico</th>
-                            <th>Activa</th>
-                            <th>Estado</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for demanda in establecimiento.demandas_residuo.all %}
-                            <tr>
-                                <td>{{ demanda.tipo }}</td>
-                                <td>{{ demanda.cantidad }}</td>
-                                <td>{{ demanda.unidad }}</td>
-                                <td>{{ demanda.estado_fisico }}</td>
-                                <td>{{ demanda.activa|yesno:"Sí,No" }}</td>
-                                <td>{{ demanda.estado }}</td>
-                            </tr>
-                        {% empty %}
-                            <tr><td colspan="6">No hay demandas registradas.</td></tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            {% else %}
-                <p>No hay demandas asociadas.</p>
-            {% endif %}
+                        <h5>Ofertas de Residuos</h5>
+                        {% if establecimiento.ofertas_residuo.exists %}
+                                <table class="table table-sm table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Tipo</th>
+                                            <th>Subtipo</th>
+                                            <th>Cantidad</th>
+                                            <th>Unidad</th>
+                                            <th>Estado físico</th>
+                                            <th>Disponible</th>
+                                            <th>Activa</th>
+                                            <th>Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for oferta in ofertas_residuo %}
+                                            <tr>
+                                                <td>{{ oferta.tipo }}</td>
+                                                <td>{{ oferta.subtipo }}</td>
+                                                <td>{{ oferta.cantidad }}</td>
+                                                <td>{{ oferta.unidad }}</td>
+                                                <td>{{ oferta.estado_fisico }}</td>
+                                                <td>{{ oferta.disponible|yesno:"Sí,No" }}</td>
+                                                <td>{{ oferta.activa|yesno:"Sí,No" }}</td>
+                                                <td>{{ oferta.estado }}</td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                        {% else %}
+                                <p>No hay ofertas asociadas.</p>
+                        {% endif %}
+                        <h5 class="mt-3">Demandas de Residuos</h5>
+                        {% if establecimiento.demandas_residuo.exists %}
+                                <table class="table table-sm table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Tipo</th>
+                                            <th>Subtipo</th>
+                                            <th>Cantidad</th>
+                                            <th>Unidad</th>
+                                            <th>Estado físico</th>
+                                            <th>Activa</th>
+                                            <th>Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for demanda in establecimiento.demandas_residuo.all %}
+                                            <tr>
+                                                <td>{{ demanda.tipo }}</td>
+                                                <td>{{ demanda.subtipo }}</td>
+                                                <td>{{ demanda.cantidad }}</td>
+                                                <td>{{ demanda.unidad }}</td>
+                                                <td>{{ demanda.estado_fisico }}</td>
+                                                <td>{{ demanda.activa|yesno:"Sí,No" }}</td>
+                                                <td>{{ demanda.estado }}</td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                        {% else %}
+                                <p>No hay demandas asociadas.</p>
+                        {% endif %}
         </div>
     </div>
 

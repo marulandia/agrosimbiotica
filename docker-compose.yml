@@ -16,7 +16,7 @@ services:
   web:
     build: .
     container_name: django-agrosimbiotica
-    command: gunicorn asb_diagnostico.wsgi:application --bind 0.0.0.0:8000
+    command: gunicorn asb_diagnostico.wsgi:application --bind 0.0.0.0:8000 --timeout 120 --workers 3
     volumes:
       - .:/code
     ports:
