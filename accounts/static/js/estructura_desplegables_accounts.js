@@ -35,19 +35,19 @@ document.addEventListener("DOMContentLoaded", () => {
   // Mostrar/ocultar campo Otro rol según selección
   const rolSelect = document.getElementById("id_rol") || document.querySelector("select[name='rol']");
   const wrapRolOtro = document.getElementById("wrap-rol-otro");
-  if (rolSelect && wrapRolOtro) {
-    // Ocultar por defecto si no es "Otro"
-    if (rolSelect.value !== "Otro") {
+  // Ocultar por defecto si no es "otro"
+  if (rolSelect.value !== "otro") {
+    wrapRolOtro.style.display = "none";
+  }
+
+  rolSelect.addEventListener("change", function () {
+    if (rolSelect.value === "otro") {
+      wrapRolOtro.style.display = "block";
+    } else {
       wrapRolOtro.style.display = "none";
     }
-    rolSelect.addEventListener("change", function () {
-      if (rolSelect.value === "Otro") {
-        wrapRolOtro.style.display = "block";
-      } else {
-        wrapRolOtro.style.display = "none";
-      }
-    });
-  }
+  });
+
   // --- Declarar selects y contenedores ---
   const macrosectorSelect = document.getElementById("id_macrosector");
   const sectorialSelect = document.getElementById("id_sectorial");
@@ -418,4 +418,4 @@ document.addEventListener("DOMContentLoaded", () => {
     // Pre-poblar checkboxes si hay datos existentes (para edición)
     preloadExistingActividades();
   })();
-  })();
+})();
