@@ -47,31 +47,80 @@ Este documento explica el flujo de uso del módulo Marketplace y cómo cualquier
    python manage.py runserver
    ```
 
-## 3. Flujo de uso del Marketplace
 
-### A. Registro y autenticación
-- Registra una cuenta de usuario (persona natural o jurídica)
-- Inicia sesión
+## 3. Modelos, formularios y funcionamiento del Marketplace
 
-### B. Creación de empresa y establecimiento
-- Crea el perfil de empresa y uno o más establecimientos
-- Define actividades económicas y ubicación
+### Modelos principales
 
-### C. Publicación de ofertas y demandas
-- Accede al módulo Marketplace desde el menú principal
-- Publica una **Oferta de Residuo**: especifica tipo, cantidad, unidad, estado físico, restricciones y observaciones
-- Publica una **Demanda de Residuo**: especifica tipo, cantidad mínima, unidad, requerimientos y observaciones
+**OfertaResiduo**
+- empresa: ForeignKey a EmpresaProfile
+- establecimiento: ForeignKey a Establecimiento
+- tipo: CharField (opciones personalizables)
+- subtipo: CharField (opciones personalizables)
+- descripcion: TextField
+- cantidad: FloatField
+- unidad: CharField (kg, ton, unidades, m3, L)
+- estado_fisico: CharField
+- restricciones: TextField
+- observaciones: TextField
+- fecha_publicacion: DateTimeField (auto)
+- disponible: BooleanField
 
-### D. Exploración y matching
-- Explora las ofertas y demandas públicas
-- Filtra por tipo, ubicación, estado, etc.
-- Visualiza detalles de cada publicación
-- Si existe compatibilidad, se genera una **Oportunidad** (match) entre oferta y demanda
+**DemandaResiduo**
+- empresa: ForeignKey a EmpresaProfile
+- establecimiento: ForeignKey a Establecimiento
+- tipo: CharField (opciones personalizables)
+- subtipo: CharField (opciones personalizables)
+- descripcion: TextField
+- requerimientos: TextField
+- cantidad_minima: FloatField
+- unidad: CharField (kg, ton, unidades, m3, L)
+- observaciones: TextField
+- fecha_publicacion: DateTimeField (auto)
+- activa: BooleanField
 
-### E. Gestión y trazabilidad
-- El usuario puede editar o eliminar sus publicaciones
-- Los administradores pueden gestionar todas las publicaciones y matches
-- El sistema asegura trazabilidad y control de permisos
+### Formularios
+
+**OfertaResiduoForm** y **DemandaResiduoForm** son ModelForms personalizados:
+- El campo establecimiento se filtra según la empresa del usuario.
+- Los campos tipo, subtipo y unidad usan opciones predefinidas.
+- Incluyen todos los campos relevantes del modelo.
+
+Campos en OfertaResiduoForm:
+- establecimiento, tipo, subtipo, descripcion, cantidad, unidad, estado_fisico, restricciones, observaciones, disponible
+
+Campos en DemandaResiduoForm:
+- establecimiento, tipo, subtipo, descripcion, requerimientos, cantidad_minima, unidad, observaciones, activa
+
+### Funcionamiento y flujo
+
+1. Registro y autenticación de usuario.
+2. Creación de empresa y establecimiento (EmpresaProfile y Establecimiento).
+3. Publicación de ofertas y demandas:
+   - Solo usuarios autenticados pueden crear, editar o eliminar sus propias publicaciones.
+   - Al crear una oferta/demanda, el formulario filtra los establecimientos según la empresa del usuario.
+   - Los campos tipo, subtipo y unidad son seleccionables.
+   - Al guardar, se asocia la publicación a la empresa del usuario.
+4. Listado y exploración:
+   - Los usuarios ven sus propias publicaciones y las de otros.
+   - Se pueden ver detalles de cada publicación.
+5. Edición y eliminación:
+   - Solo el propietario puede editar o eliminar sus publicaciones.
+   - Se valida la pertenencia antes de permitir la acción.
+6. Administración:
+   - Los administradores pueden gestionar todas las publicaciones desde el panel admin.
+
+### Replicación en otra plataforma
+
+Para replicar este flujo en otra plataforma:
+- Implementa modelos equivalentes para ofertas y demandas de residuos, con los mismos campos y relaciones.
+- Crea formularios que filtren los establecimientos según la empresa del usuario y usen opciones predefinidas para tipo, subtipo y unidad.
+- Asegura que solo el propietario pueda editar/eliminar sus publicaciones.
+- Implementa vistas para crear, listar, ver detalle, editar y eliminar ofertas y demandas.
+- Controla permisos y autenticación en cada acción.
+- Permite a los administradores gestionar todas las publicaciones.
+
+## 4. Estructura de URLs relevante
 
 ## 4. Estructura de URLs relevante
 ```
