@@ -1,51 +1,152 @@
 {% extends 'home/base.html' %}
 {% load static %}
 
-{% block title %}Registro de Usuario{% endblock %}
+{% block title %}Registro de usuario{% endblock %}
 
 {% block content %}
-<div class="container mt-5" style="max-width: 400px;">
-  <h2 class="mb-4">Registro de Usuario</h2>
-  <form method="post" id="registroForm" novalidate>
-    {% csrf_token %}
-    <div class="card mb-4">
-      <div class="card-header bg-primary text-white">Datos de la cuenta</div>
-      <div class="card-body">
-        <div class="mb-3">
-          <label for="id_username" class="form-label">Usuario <span class="text-danger">*</span></label>
-          <input type="text" name="username" id="id_username" class="form-control" value="{{ form.username.value|default_if_none:'' }}" required>
-          {% if form.username.errors %}
-            <div class="invalid-feedback d-block">{{ form.username.errors|striptags }}</div>
-          {% endif %}
-        </div>
-        <div class="mb-3">
-          <label for="id_email" class="form-label">Email <span class="text-danger">*</span></label>
-          <input type="email" name="email" id="id_email" class="form-control" value="{{ form.email.value|default_if_none:'' }}" required>
-          {% if form.email.errors %}
-            <div class="invalid-feedback d-block">{{ form.email.errors|striptags }}</div>
-          {% endif %}
-        </div>
-        <div class="mb-3">
-          <label for="id_password1" class="form-label">Contraseña <span class="text-danger">*</span></label>
-          <input type="password" name="password1" id="id_password1" class="form-control" required>
-          <div class="form-text small text-muted">
-            La contraseña debe tener al menos 8 caracteres, no puede ser solo numérica y no debe ser similar a tus datos personales.
-          </div>
-          {% if form.password1.errors %}
-            <div class="invalid-feedback d-block">{{ form.password1.errors|striptags }}</div>
-          {% endif %}
-        </div>
-        <div class="mb-3">
-          <label for="id_password2" class="form-label">Confirmar contraseña <span class="text-danger">*</span></label>
-          <input type="password" name="password2" id="id_password2" class="form-control" required>
-          {% if form.password2.errors %}
-            <div class="invalid-feedback d-block">{{ form.password2.errors|striptags }}</div>
-          {% endif %}
-        </div>
+<style>
+  body {
+    background: #23432d !important;
+  }
+  .signup-center {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #23432d;
+  }
+  .signup-card {
+    background: #1a2d1e;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    padding: 2.5rem 2rem 2rem 2rem;
+    .signup-card label {
+      color: #fff;
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+    }
+    .signup-card .form-text {
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+    max-width: 400px;
+    width: 100%;
+    color: #fff;
+  }
+  .signup-card h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .signup-card p {
+    color: #b7cbb7;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+  .signup-card label {
+    color: #b7cbb7;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+  }
+  .signup-card input.form-control {
+    background: #223c29;
+    border: 1px solid #2e4d36;
+    color: #fff;
+    border-radius: 8px;
+    margin-bottom: 1.2rem;
+  }
+  .signup-card input.form-control:focus {
+    background: #223c29;
+    color: #fff;
+    border-color: #4caf50;
+    box-shadow: 0 0 0 2px #4caf5040;
+  }
+  .signup-card .btn-success {
+    background: #4caf50;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    transition: background 0.2s;
+  }
+  .signup-card .btn-success:hover {
+    background: #388e3c;
+  }
+  .signup-card .form-text {
+    color: #b7cbb7;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+  .signup-card .invalid-feedback {
+    color: #ffb3b3;
+    font-size: 0.95rem;
+    margin-top: -0.8rem;
+    margin-bottom: 0.8rem;
+  }
+    .signup-card p {
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+  .signup-card .signup-link {
+    color: #b7cbb7;
+    font-size: 1rem;
+    text-align: center;
+    margin-top: 1.2rem;
+  }
+  .signup-card .signup-link a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+</style>
+
+<div class="signup-center">
+  <div class="signup-card">
+    <h2>Registro de usuario</h2>
+    <p>Ingrese su información para crear una cuenta</p>
+    <form method="post" id="registroForm" novalidate autocomplete="off">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="id_username">Nombre</label>
+        <input type="text" name="username" id="id_username" class="form-control" placeholder="Name" value="{{ form.username.value|default_if_none:'' }}" required>
+        {% if form.username.errors %}
+          <div class="invalid-feedback d-block">{{ form.username.errors|striptags }}</div>
+        {% endif %}
       </div>
+      <div class="mb-3">
+        <label for="id_email">Email</label>
+        <input type="email" name="email" id="id_email" class="form-control" placeholder="m@example.com" value="{{ form.email.value|default_if_none:'' }}" required>
+        {% if form.email.errors %}
+          <div class="invalid-feedback d-block">{{ form.email.errors|striptags }}</div>
+        {% endif %}
+      </div>
+      <div class="mb-3">
+        <label for="id_password1">Contraseña</label>
+        <input type="password" name="password1" id="id_password1" class="form-control" placeholder="Contraseña" required>
+        <div class="form-text small text-muted">
+          La contraseña debe tener al menos 8 caracteres, no puede ser solo numérica y no debe ser similar a tus datos personales.
+        </div>
+        {% if form.password1.errors %}
+          <div class="invalid-feedback d-block">{{ form.password1.errors|striptags }}</div>
+        {% endif %}
+      </div>
+      <div class="mb-3">
+        <label for="id_password2">Confirmar contraseña</label>
+        <input type="password" name="password2" id="id_password2" class="form-control" placeholder="Confirmar contraseña" required>
+        {% if form.password2.errors %}
+          <div class="invalid-feedback d-block">{{ form.password2.errors|striptags }}</div>
+        {% endif %}
+      </div>
+      <button type="submit" class="btn btn-success w-100">Crear cuenta</button>
+    </form>
+    <div class="signup-link">
+      ¿Ya tienes una cuenta? <a href="{% url 'usuarios:login' %}">Iniciar sesión</a>
     </div>
-    <button type="submit" class="btn btn-success w-100">Registrarse</button>
-  </form>
+  </div>
 </div>
 {% endblock %}
 
