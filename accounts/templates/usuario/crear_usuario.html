@@ -4,27 +4,13 @@
 {% block title %}Registro de Usuario{% endblock %}
 
 {% block content %}
-<div class="container mt-5" style="max-width: 700px;">
+<div class="container mt-5" style="max-width: 400px;">
   <h2 class="mb-4">Registro de Usuario</h2>
-
   <form method="post" id="registroForm" novalidate>
     {% csrf_token %}
-
     <div class="card mb-4">
       <div class="card-header bg-primary text-white">Datos de la cuenta</div>
-
       <div class="card-body">
-        <!-- Tipo de usuario (necesario para la lógica de empresa) -->
-        <div class="mb-3">
-          <label for="tipo_usuario" class="form-label">Tipo de usuario <span class="text-danger">*</span></label>
-          <select name="tipo_usuario" id="tipo_usuario" class="form-select" required>
-            <option value="" selected disabled>Seleccione...</option>
-            <option value="natural">Persona Natural</option>
-            <option value="juridica">Persona Jurídica</option>
-          </select>
-          <div class="invalid-feedback">Selecciona un tipo de usuario.</div>
-        </div>
-
         <div class="mb-3">
           <label for="id_username" class="form-label">Usuario <span class="text-danger">*</span></label>
           <input type="text" name="username" id="id_username" class="form-control" value="{{ form.username.value|default_if_none:'' }}" required>
@@ -32,7 +18,6 @@
             <div class="invalid-feedback d-block">{{ form.username.errors|striptags }}</div>
           {% endif %}
         </div>
-
         <div class="mb-3">
           <label for="id_email" class="form-label">Email <span class="text-danger">*</span></label>
           <input type="email" name="email" id="id_email" class="form-control" value="{{ form.email.value|default_if_none:'' }}" required>
@@ -40,30 +25,6 @@
             <div class="invalid-feedback d-block">{{ form.email.errors|striptags }}</div>
           {% endif %}
         </div>
-
-        <div class="mb-3">
-          <label for="id_nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
-          <input type="text" name="first_name" id="id_nombre" class="form-control" value="{{ form.first_name.value|default_if_none:'' }}" required>
-          {% if form.first_name.errors %}
-            <div class="invalid-feedback d-block">{{ form.first_name.errors|striptags }}</div>
-          {% endif %}
-        </div>
-
-        <div class="mb-3">
-          <label for="id_apellido" class="form-label">Apellido <span class="text-danger">*</span></label>
-          <input type="text" name="last_name" id="id_apellido" class="form-control" value="{{ form.last_name.value|default_if_none:'' }}" required>
-          {% if form.last_name.errors %}
-            <div class="invalid-feedback d-block">{{ form.last_name.errors|striptags }}</div>
-          {% endif %}
-        </div>
-        <div class="mb-3">
-          <label for="id_telefono" class="form-label">Teléfono</label>
-          <input type="text" name="telefono" id="id_telefono" class="form-control" value="{{ form.telefono.value|default_if_none:'' }}">
-          {% if form.telefono.errors %}
-            <div class="invalid-feedback d-block">{{ form.telefono.errors|striptags }}</div>
-          {% endif %}
-        </div>
-
         <div class="mb-3">
           <label for="id_password1" class="form-label">Contraseña <span class="text-danger">*</span></label>
           <input type="password" name="password1" id="id_password1" class="form-control" required>
@@ -74,7 +35,6 @@
             <div class="invalid-feedback d-block">{{ form.password1.errors|striptags }}</div>
           {% endif %}
         </div>
-
         <div class="mb-3">
           <label for="id_password2" class="form-label">Confirmar contraseña <span class="text-danger">*</span></label>
           <input type="password" name="password2" id="id_password2" class="form-control" required>
@@ -82,168 +42,10 @@
             <div class="invalid-feedback d-block">{{ form.password2.errors|striptags }}</div>
           {% endif %}
         </div>
-
-        <div class="row">
-          <div class="col-md-6 mb-3">
-            <label for="id_region" class="form-label">Región <span class="text-danger">*</span></label>
-            <select id="id_region" name="region" class="form-select" required></select>
-            <div class="invalid-feedback">Selecciona una región.</div>
-          </div>
-
-          <div class="col-md-6 mb-3">
-            <label for="id_provincia" class="form-label">Provincia <span class="text-danger">*</span></label>
-            <select id="id_provincia" name="provincia" class="form-select" required></select>
-            <div class="invalid-feedback">Selecciona una provincia.</div>
-          </div>
-
-          <div class="col-md-6 mb-3">
-            <label for="id_comuna" class="form-label">Comuna <span class="text-danger">*</span></label>
-            <select id="id_comuna" name="comuna" class="form-select" required></select>
-            <div class="invalid-feedback">Selecciona una comuna.</div>
-          </div>
-
-          <div class="col-md-6 mb-3">
-            <label for="id_calle_numero" class="form-label">Dirección (calle y n°) <span class="text-danger">*</span></label>
-            <input type="text" id="id_calle_numero" name="calle_numero" class="form-control" required />
-            <div class="invalid-feedback">Ingresa tu dirección.</div>
-          </div>
-        </div>
       </div>
     </div>
-
-    <div class="card mb-4" id="empresaCard" style="display:none;">
-
-      <div class="card-header bg-success text-white">Datos de la Empresa</div>
-      <div class="card-body">
-        <div class="mb-3">
-          <label for="id_empresa" class="form-label">Razón social o nombre comercial <span class="text-danger">*</span></label>
-          <input type="text" id="id_empresa" name="empresa" class="form-control" />
-          <div class="invalid-feedback">Ingresa el nombre de la empresa.</div>
-        </div>
-
-        <hr>
-        <div class="mb-3">
-          <label class="form-label">Datos de contacto</label>
-          <div id="empresaContactoCampos">
-            <div class="mb-3">
-              <label for="id_empresa_contacto_nombre" class="form-label">Nombre de contacto <span class="text-danger">*</span></label>
-              <input type="text" id="id_empresa_contacto_nombre" name="empresa_contacto_nombre" class="form-control" />
-            </div>
-            <div class="mb-3">
-              <label for="id_empresa_contacto_apellido" class="form-label">Apellido de contacto <span class="text-danger">*</span></label>
-              <input type="text" id="id_empresa_contacto_apellido" name="empresa_contacto_apellido" class="form-control" />
-            </div>
-            <div class="mb-3">
-              <label for="id_empresa_contacto_email" class="form-label">Email de contacto <span class="text-danger">*</span></label>
-              <input type="email" id="id_empresa_contacto_email" name="empresa_contacto_email" class="form-control" />
-            </div>
-            <div class="mb-3">
-              <label for="id_empresa_contacto_telefono" class="form-label">Teléfono de contacto <span class="text-danger">*</span></label>
-              <input type="text" id="id_empresa_contacto_telefono" name="empresa_contacto_telefono" class="form-control" />
-            </div>
-          </div>
-          <div class="form-check mt-2">
-            <input class="form-check-input" type="checkbox" id="empresa_contacto_mismo" name="empresa_contacto_mismo">
-            <label class="form-check-label" for="empresa_contacto_mismo">Son los mismos que los datos de usuario</label>
-          </div>
-        </div>
-
-        <hr>
-        <!-- Roles y sector económico -->
-        <div class="mb-3">
-          <label for="id_rol" class="form-label">Rol principal <span class="text-danger">*</span></label>
-          <select id="id_rol" name="rol" class="form-control" required onchange="document.getElementById('rol_otro_block').style.display = this.value === 'otro' ? '' : 'none';">
-            <option value="" selected disabled>Selecciona un rol principal</option>
-            <option value="extraccion_primaria">Extracción primaria</option>
-            <option value="productor">Productor</option>
-            <option value="packing">Packing</option>
-            <option value="industrial_transformador">Industrial o Transformador</option>
-            <option value="acopio_almacenamiento">Acopio o almacenamiento</option>
-            <option value="logistica">Logística</option>
-            <option value="distribuidor">Distribuidor</option>
-            <option value="comercializador">Comercializador</option>
-            <option value="usuario_consumidor_final">Usuario o consumidor final</option>
-            <option value="gestor_residuos">Gestor de residuos</option>
-            <option value="otro">Otro</option>
-            <option value="mixto">Mixto</option>
-          </select>
-          <div class="invalid-feedback">Selecciona un rol principal.</div>
-
-        <div class="mb-3 mt-3" id="rolesSecundariosBlock" style="display:none;">
-          <label class="form-label">Roles secundarios (si aplica)</label>
-          <div class="form-control" style="height:auto;">
-            ...existing code...
-          </div>
-        </div>
-        <div class="mb-3" id="rol_otro_block" style="display:none;">
-          <label for="id_rol_otro" class="form-label">Especificar si rol es 'Otro'</label>
-          <input type="text" id="id_rol_otro" name="rol_otro" class="form-control" />
-        </div>
-        </div>
-        <div class="mb-3">
-          <label for="id_macrosector" class="form-label">Macrosector <span class="text-danger">*</span></label>
-          <select id="id_macrosector" name="macrosector" class="form-control" required>
-            <option value="" selected disabled>Selecciona un macrosector</option>
-            <option value="agricultura">Agricultura, servicios agrícolas, caza, pesca y silvicultura</option>
-            <option value="minas">Minas, canteras y petróleo</option>
-            <option value="industria_manufacturera">Industria manufacturera</option>
-            <!-- Las demás opciones se agregarán dinámicamente por JS si es necesario -->
-          </select>
-          <div class="invalid-feedback">Selecciona un macrosector.</div>
-        </div>
-
-        <div class="mb-3">
-          <label for="id_sectorial" class="form-label">Sectorial <span class="text-danger">*</span></label>
-          <select id="id_sectorial" name="sectorial" class="form-control" required disabled>
-            <option value="" selected disabled>Selecciona un sectorial</option>
-          </select>
-          <div class="invalid-feedback">Selecciona un sectorial.</div>
-        </div>
-
-        <div class="mb-3">
-          <label class="form-label">Actividades económicas <span class="text-danger">*</span></label>
-          <div id="actividades_checkboxes_container" class="border rounded p-3" style="max-height: 300px; overflow-y: auto; display: none;">
-            <!-- Checkboxes generados dinámicamente por JS -->
-          </div>
-          <small class="text-muted">Selecciona todas las actividades que realiza la empresa dentro del sectorial elegido.</small>
-          <!-- Campos ocultos para arrays JSON -->
-          <input type="hidden" id="id_actividades_economicas" name="actividades_economicas" />
-          <input type="hidden" id="id_actividad_economica_codigos" name="actividad_economica_codigos" />
-        </div>
-        <div class="row">
-          <div class="col-md-6 mb-3">
-            <label for="id_region_empresa" class="form-label">Región <span class="text-danger">*</span></label>
-            <select id="id_region_empresa" name="region_empresa" class="form-select" required></select>
-            <div class="invalid-feedback">Selecciona una región.</div>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label for="id_provincia_empresa" class="form-label">Provincia <span class="text-danger">*</span></label>
-            <select id="id_provincia_empresa" name="provincia_empresa" class="form-select" required></select>
-            <div class="invalid-feedback">Selecciona una provincia.</div>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label for="id_comuna_empresa" class="form-label">Comuna <span class="text-danger">*</span></label>
-            <select id="id_comuna_empresa" name="comuna_empresa" class="form-select" required></select>
-            <div class="invalid-feedback">Selecciona una comuna.</div>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label for="id_calle_numero_empresa" class="form-label">Dirección (calle y n°) <span class="text-danger">*</span></label>
-            <input type="text" id="id_calle_numero_empresa" name="calle_numero_empresa" class="form-control" required />
-            <div class="invalid-feedback">Ingresa la dirección de la empresa.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <button type="submit" class="btn btn-success w-100">Registrarse</button>
   </form>
 </div>
-
-<script>
-  window.ESTRUCTURA_TERRITORIAL_JSON = '{% static "data/estructura_territorial.json" %}';
-  window.ESTRUCTURA_ECONOMICA_JSON = '{% static "data/estructura_economica.json" %}'
-</script>
-
-<script src="{% static 'js/estructura_desplegables_accounts.js' %}"></script>
 {% endblock %}
 

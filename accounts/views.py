@@ -111,77 +111,10 @@ def eliminar_establecimiento(request, establecimiento_id):
 def crear_usuario(request):
     if request.method == 'POST':
         form = UserRegisterForm(request.POST)
-        tipo_usuario = request.POST.get('tipo_usuario')
-
         if form.is_valid():
-            user = form.save(commit=False)
-            user.email = form.cleaned_data.get('email', '')
-            user.first_name = form.cleaned_data.get('first_name', '')
-            user.last_name = form.cleaned_data.get('last_name', '')
-            user.save()
+            user = form.save(commit=True)
             login(request, user)
-
-            if tipo_usuario == 'juridica':
-                contacto_mismo = request.POST.get('empresa_contacto_mismo', None)
-                telefono_usuario = request.POST.get('telefono', '')
-                
-                # Parsear actividades económicas (arrays JSON)
-                import json
-                actividades_economicas = request.POST.get('actividades_economicas', '[]')
-                actividad_economica_codigos = request.POST.get('actividad_economica_codigos', '[]')
-                try:
-                    actividades_list = json.loads(actividades_economicas) if actividades_economicas else []
-                    codigos_list = json.loads(actividad_economica_codigos) if actividad_economica_codigos else []
-                except json.JSONDecodeError:
-                    actividades_list = []
-                    codigos_list = []
-                
-                if contacto_mismo:
-                    # Usar datos de usuario
-                    empresa_contacto_nombre = user.first_name or request.POST.get('first_name', '')
-                    empresa_contacto_apellido = user.last_name or request.POST.get('last_name', '')
-                    empresa_contacto_email = user.email or request.POST.get('email', '')
-                    empresa_contacto_telefono = telefono_usuario
-                else:
-                    empresa_contacto_nombre = request.POST.get('empresa_contacto_nombre', '')
-                    empresa_contacto_apellido = request.POST.get('empresa_contacto_apellido', '')
-                    empresa_contacto_email = request.POST.get('empresa_contacto_email', '')
-                    empresa_contacto_telefono = request.POST.get('empresa_contacto_telefono', '')
-                empresa = EmpresaProfile.objects.create(
-                    user=user,
-                    empresa=request.POST.get('empresa', ''),
-                    rol=request.POST.get('rol', ''),
-                    rol_otro=request.POST.get('rol_otro', ''),
-                    macrosector=request.POST.get('macrosector', ''),
-                    actividades_economicas=actividades_list,
-                    actividad_economica_codigos=codigos_list,
-                    nombre=user.first_name or request.POST.get('first_name', ''),
-                    apellido=user.last_name or request.POST.get('last_name', ''),
-                    telefono=telefono_usuario,
-                    correo=user.email or request.POST.get('email', ''),
-                    empresa_contacto_nombre=empresa_contacto_nombre,
-                    empresa_contacto_apellido=empresa_contacto_apellido,
-                    empresa_contacto_email=empresa_contacto_email,
-                    empresa_contacto_telefono=empresa_contacto_telefono,
-                    region=request.POST.get('region_empresa', ''),
-                    provincia=request.POST.get('provincia_empresa', ''),
-                    comuna=request.POST.get('comuna_empresa', ''),
-                    calle_numero=request.POST.get('calle_numero_empresa', ''),
-                )
-                # Crear el primer establecimiento automáticamente
-                from .models import Establecimiento
-                Establecimiento.objects.create(
-                    empresa=empresa,
-                    nombre_establecimiento=request.POST.get('empresa', ''),
-                    direccion=request.POST.get('calle_numero_empresa', ''),
-                    comuna=request.POST.get('comuna_empresa', ''),
-                    region=request.POST.get('region_empresa', ''),
-                    provincia=request.POST.get('provincia_empresa', ''),
-                    tipo_establecimiento='casa_matriz',
-                )
-                return redirect('usuarios:perfil_empresa', pk=empresa.pk)
-
-            return redirect('usuarios:login')
+            return redirect('usuarios:perfil_usuario')
     else:
         form = UserRegisterForm()
 
