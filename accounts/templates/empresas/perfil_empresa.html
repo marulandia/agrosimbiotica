@@ -1,16 +1,27 @@
 {% extends 'home/base.html' %}
 {% block title %}Perfil de Empresa{% endblock %}
 {% block content %}
-<div class="container mt-5">
+<div class="container mt-5" style="max-width: 900px;">
     <h2 class="mb-4">Perfil de Empresa</h2>
-    <div class="card mb-4">
+    <div class="card mb-4 shadow" style="background: #162422; color: #fff;">
         <div class="card-body">
-            <h4 class="card-title">{{ empresa.empresa }}</h4>
-            <p><strong>Nombre representante:</strong> {{ empresa.nombre }} {{ empresa.apellido }}</p>
-            <p><strong>Rubro:</strong> {{ empresa.rol }}</p>
-            <p><strong>Macrosector:</strong> {{ empresa.macrosector }}</p>
-            <p><strong>Sectorial:</strong> {{ empresa.sectorial }}</p>
-            <p><strong>Actividades económicas:</strong>
+            <div class="d-flex align-items-center mb-3">
+                <div class="me-3">
+                    <i class="bi bi-buildings" style="font-size:2.2rem; color:#ffb300;"></i>
+                </div>
+                <div>
+                    <h4 class="card-title mb-0">{{ empresa.empresa }}</h4>
+                </div>
+                <div class="ms-auto d-flex gap-2">
+                    <a href="{% url 'usuarios:editar_empresa' empresa.pk %}" class="btn btn-outline-light btn-sm"><i class="bi bi-pencil"></i> Editar</a>
+                    <a href="{% url 'usuarios:eliminar_empresa' empresa.pk %}" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i> Eliminar</a>
+                </div>
+            </div>
+            <div class="mb-2"><strong>Nombre representante:</strong> {{ empresa.nombre }} {{ empresa.apellido }}</div>
+            <div class="mb-2"><strong>Rubro:</strong> <span class="badge bg-success">{{ empresa.rol }}</span></div>
+            <div class="mb-2"><strong>Macrosector:</strong> <span class="badge bg-secondary">{{ empresa.macrosector }}</span></div>
+            <div class="mb-2"><strong>Sectorial:</strong> <span class="badge bg-info text-dark">{{ empresa.sectorial|default:'Sin especificar' }}</span></div>
+            <div class="mb-2"><strong>Actividades económicas:</strong>
                 {% if empresa.actividades_economicas %}
                     <ul class="mb-0">
                         {% for actividad in empresa.actividades_economicas %}
@@ -18,53 +29,53 @@
                         {% endfor %}
                     </ul>
                 {% else %}
-                    Sin especificar
+                    <span class="text-muted">Sin especificar</span>
                 {% endif %}
-            </p>
-            <p><strong>Correo:</strong> {{ empresa.correo }}</p>
-            <p><strong>Región:</strong> {{ empresa.region }}</p>
-            <p><strong>Provincia:</strong> {{ empresa.provincia }}</p>
-            <p><strong>Comuna:</strong> {{ empresa.comuna }}</p>
-            <p><strong>Dirección:</strong> {{ empresa.calle_numero }}</p>
-            <div class="mt-3">
-                <a href="{% url 'usuarios:editar_empresa' empresa.pk %}" class="btn btn-primary">
-                    <i class="bi bi-pencil"></i> Editar
-                </a>
-                <a href="{% url 'usuarios:eliminar_empresa' empresa.pk %}" class="btn btn-danger">
-                    <i class="bi bi-trash"></i> Eliminar
-                </a>
             </div>
+            <div class="mb-2"><strong>Correo:</strong> {{ empresa.correo }}</div>
+            <div class="mb-2"><strong>Región:</strong> {{ empresa.region }}</div>
+            <div class="mb-2"><strong>Provincia:</strong> {{ empresa.provincia }}</div>
+            <div class="mb-2"><strong>Comuna:</strong> {{ empresa.comuna }}</div>
+            <div class="mb-2"><strong>Dirección:</strong> {{ empresa.calle_numero }}</div>
         </div>
     </div>
-        <h3>Mis Establecimientos</h3>
-        <a href="{% url 'usuarios:crear_establecimiento' empresa.pk %}" class="btn btn-success mb-3">Agregar establecimiento</a>
 
-        <ul class="list-group mb-4">
-            {% for est in establecimientos %}
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span>
-                        <strong>{{ est.nombre_establecimiento }}</strong> - {{ est.comuna }}, {{ est.provincia }}
-                        {% if est.tipo_establecimiento == "Principal" or forloop.first %} <span class="badge bg-primary ms-2">Principal</span>{% endif %}
-                    </span>
-                    <span>
+    <div class="card mb-4 shadow" style="background: #1e2d29; color: #fff;">
+        <div class="card-header bg-info text-white">Mis Establecimientos</div>
+        <div class="card-body">
+            <a href="{% url 'usuarios:crear_establecimiento' empresa.pk %}" class="btn btn-outline-success mb-3"><i class="bi bi-plus"></i> Agregar establecimiento</a>
+            <ul class="list-group mb-4">
+                {% for est in establecimientos %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center" style="background: #22332e; color: #fff;">
+                        <span>
+                            <strong>{{ est.nombre_establecimiento }}</strong> - {{ est.comuna }}, {{ est.provincia }}
+                            {% if est.tipo_establecimiento == "Principal" or forloop.first %} <span class="badge bg-primary ms-2">Principal</span>{% endif %}
+                        </span>
+                        <span>
+                            <a href="{% url 'usuarios:detalle_establecimiento' est.pk %}" class="btn btn-sm btn-info ms-1">Ver</a>
+                            <a href="{% url 'usuarios:editar_establecimiento' est.pk %}" class="btn btn-sm btn-outline-light ms-1">Editar</a>
+                            <a href="{% url 'usuarios:eliminar_establecimiento' est.pk %}" class="btn btn-sm btn-outline-danger ms-1">Eliminar</a>
+                        </span>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item" style="background: #22332e; color: #fff;">No hay establecimientos registrados.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
 
-                        <a href="{% url 'usuarios:detalle_establecimiento' est.pk %}" class="btn btn-sm btn-info ms-1">Ver</a>
-                        <a href="{% url 'usuarios:editar_establecimiento' est.pk %}" class="btn btn-sm btn-outline-primary ms-1">Editar</a>
-                        <a href="{% url 'usuarios:eliminar_establecimiento' est.pk %}" class="btn btn-sm btn-outline-danger ms-1">Eliminar</a>
+    <div class="card mb-4 shadow" style="background: #1e2d29; color: #fff;">
+        <div class="card-header bg-info text-white">Usuarios asociados</div>
+        <div class="card-body">
+            <ul class="list-group mb-0">
+                <li class="list-group-item d-flex justify-content-between align-items-center" style="background: #22332e; color: #fff;">
+                    {{ empresa.user.get_full_name }} ({{ empresa.user.email }})
+                    <span>
+                        <a href="{% url 'usuarios:perfil_usuario' %}" class="btn btn-sm btn-outline-info">Ver perfil</a>
                     </span>
                 </li>
-            {% empty %}
-                <li class="list-group-item">No hay establecimientos registrados.</li>
-            {% endfor %}
-        </ul>
-    <h3>Usuarios asociados</h3>
-    <ul class="list-group mb-4">
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-            {{ empresa.user.get_full_name }} ({{ empresa.user.email }})
-            <span>
-                <a href="{% url 'usuarios:perfil_usuario' %}" class="btn btn-sm btn-outline-info">Ver perfil</a>
-            </span>
-        </li>
-    </ul>
+            </ul>
+        </div>
+    </div>
 </div>
 {% endblock %}
