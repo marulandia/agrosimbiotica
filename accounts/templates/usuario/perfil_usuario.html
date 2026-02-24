@@ -379,7 +379,7 @@
     <h4 class="mb-3 mt-5"><i class="bi bi-buildings"></i> Mis Empresas</h4>
     {% if empresas and empresas|length > 0 %}
       {% for empresa in empresas %}
-        <div class="card mb-4 shadow" style="background: #162422; color: #fff;">
+        <div class="card mb-4 shadow" style="background: #e6f4ea; color: #22332e;">
         <div class="card-body">
           <div class="d-flex align-items-center mb-2">
             <div class="me-2">
@@ -390,8 +390,9 @@
               <span class="badge bg-secondary">{{ empresa.establecimientos.count|default_if_none:0 }} establecimientos</span>
             </div>
             <div class="ms-auto d-flex gap-2">
-              <a href="{% url 'usuarios:editar_empresa' empresa.pk %}" class="btn btn-outline-light btn-sm"><i class="bi bi-pencil"></i></a>
-              <a href="{% url 'usuarios:eliminar_empresa' empresa.pk %}" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></a>
+              <a href="{% url 'usuarios:perfil_empresa' empresa.pk %}" class="btn btn-outline-primary btn-sm" title="Ver empresa"><i class="bi bi-eye"></i></a>
+              <a href="{% url 'usuarios:editar_empresa' empresa.pk %}" class="btn btn-outline-light btn-sm" title="Editar empresa"><i class="bi bi-pencil"></i></a>
+              <a href="{% url 'usuarios:eliminar_empresa' empresa.pk %}" class="btn btn-outline-danger btn-sm" title="Eliminar empresa"><i class="bi bi-trash"></i></a>
             </div>
           </div>
           <div class="mb-2">
@@ -406,7 +407,7 @@
           <div class="collapse show" id="establecimientos-{{ empresa.pk }}">
             {% if empresa.establecimientos.count > 0 %}
               {% for est in empresa.establecimientos.all %}
-                <div class="card mb-2" style="background: #22332e; color: #fff;">
+                <div class="card mb-2" style="background: #c8ecd7; color: #22332e;">
                   <div class="card-body d-flex align-items-center">
                     <div class="me-2">
                       <i class="bi bi-house-door" style="font-size:1.5rem; color:#00e676;"></i>
