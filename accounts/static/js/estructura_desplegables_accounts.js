@@ -34,10 +34,10 @@ async function safeFetchJson(url, label) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+
   // Mostrar/ocultar campo Otro rol según selección
   const rolSelect = document.getElementById("id_rol") || document.querySelector("select[name='rol']");
   const wrapRolOtro = document.getElementById("wrap-rol-otro");
-  // Ocultar por defecto si no es "otro"
   if (rolSelect && wrapRolOtro) {
     if (rolSelect.value !== "otro") wrapRolOtro.style.display = "none";
     rolSelect.addEventListener("change", function () {
@@ -45,14 +45,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-
-  rolSelect.addEventListener("change", function () {
-    if (rolSelect.value === "otro") {
-      wrapRolOtro.style.display = "block";
-    } else {
-      wrapRolOtro.style.display = "none";
-    }
-  });
+  // --- Sincronizar selects visibles con campos ocultos antes de submit ---
+  const form = document.querySelector("form");
+  const macrosectorHidden = document.querySelector("input[name='macrosector'][type='hidden']");
+  const sectorialHidden = document.querySelector("input[name='sectorial'][type='hidden']");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      // Copiar valores seleccionados a los campos ocultos
+      if (macrosectorSelect && macrosectorHidden) {
+        macrosectorHidden.value = macrosectorSelect.value || "";
+      }
+      if (sectorialSelect && sectorialHidden) {
+        sectorialHidden.value = sectorialSelect.value || "";
+      }
+      // Asegurar que los campos de actividades sean JSON válidos
+      if (actividadesHiddenInput && !actividadesHiddenInput.value) {
+        actividadesHiddenInput.value = "[]";
+      }
+      if (codigosHiddenInput && !codigosHiddenInput.value) {
+        codigosHiddenInput.value = "[]";
+      }
+    });
+  }
 
   // --- Declarar selects y contenedores ---
   const macrosectorSelect = document.getElementById("id_macrosector");
