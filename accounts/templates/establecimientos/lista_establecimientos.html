@@ -2,6 +2,10 @@
 
 {% block content %}
 <h1>Lista de Establecimientos</h1>
+<div class="mb-3">
+    <strong>Empresa:</strong> {{ empresa.empresa }}<br>
+    <strong>RUT:</strong> {{ empresa.rut|default:"-" }}
+</div>
 <table class="table table-striped">
     <thead>
         <tr>
@@ -24,9 +28,15 @@
             <td>{{ establecimiento.provincia }}</td>
             <td>{{ establecimiento.tipo_establecimiento }}</td>
             <td>
-                <a href="{% url 'usuarios:detalle_establecimiento' establecimiento.id %}" class="btn btn-info btn-sm">Ver</a>
-                <a href="{% url 'usuarios:editar_establecimiento' establecimiento.id %}" class="btn btn-warning btn-sm">Editar</a>
-                <a href="{% url 'usuarios:eliminar_establecimiento' establecimiento.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+                <a href="{% url 'usuarios:detalle_establecimiento' establecimiento.id %}" class="btn btn-info btn-sm" title="Ver">
+                    <i class="bi bi-eye"></i>
+                </a>
+                <a href="{% url 'usuarios:editar_establecimiento' establecimiento.id %}" class="btn btn-warning btn-sm" title="Editar">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                <a href="{% url 'usuarios:eliminar_establecimiento' establecimiento.id %}" class="btn btn-danger btn-sm" title="Eliminar">
+                    <i class="bi bi-trash"></i>
+                </a>
             </td>
         </tr>
         {% empty %}

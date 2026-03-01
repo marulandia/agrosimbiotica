@@ -312,8 +312,9 @@
                       <div class="text-muted" style="font-size:0.9em;">{{ est.descripcion }}</div>
                     </div>
                     <div class="ms-auto d-flex gap-2">
-                      <a href="{% url 'usuarios:editar_establecimiento' est.pk %}" class="btn btn-outline-light btn-sm"><i class="bi bi-pencil"></i></a>
-                      <a href="{% url 'usuarios:eliminar_establecimiento' est.pk %}" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></a>
+                      <a href="{% url 'usuarios:detalle_establecimiento' est.pk %}" class="btn btn-outline-info btn-sm" title="Ver"><i class="bi bi-eye"></i></a>
+                      <a href="{% url 'usuarios:editar_establecimiento' est.pk %}" class="btn btn-outline-light btn-sm" title="Editar"><i class="bi bi-pencil"></i></a>
+                      <a href="{% url 'usuarios:eliminar_establecimiento' est.pk %}" class="btn btn-outline-danger btn-sm" title="Eliminar"><i class="bi bi-trash"></i></a>
                     </div>
                   </div>
                 </div>

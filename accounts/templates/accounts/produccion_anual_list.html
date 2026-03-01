@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block content %}
 <h2>Producción anual de {{ establecimiento }}</h2>
-<a href="{% url 'produccion_anual_create' establecimiento.id %}" class="btn btn-success mb-3">Agregar producción anual</a>
+<a href="{% url 'usuarios:produccion_anual_create' establecimiento.id %}" class="btn btn-success mb-3">Agregar producción anual</a>
 <table class="table">
   <thead>
     <tr>
@@ -18,8 +18,8 @@
       <td>{{ prod.volumen_total }}</td>
       <td>{{ prod.observaciones }}</td>
       <td>
-        <a href="{% url 'produccion_anual_edit' establecimiento.id prod.id %}" class="btn btn-primary btn-sm">Editar</a>
-        <a href="{% url 'produccion_anual_delete' establecimiento.id prod.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+        <a href="{% url 'usuarios:produccion_anual_edit' establecimiento.id prod.id %}" class="btn btn-primary btn-sm">Editar</a>
+        <a href="{% url 'usuarios:produccion_anual_delete' establecimiento.id prod.id %}" class="btn btn-danger btn-sm">Eliminar</a>
       </td>
     </tr>
     {% empty %}

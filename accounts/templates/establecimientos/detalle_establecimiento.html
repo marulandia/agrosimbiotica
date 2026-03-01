@@ -1,5 +1,6 @@
 
 {% extends 'home/base.html' %}
+{% load territorial_tags %}
 
 {% block content %}
 <div class="container mt-4">
@@ -12,9 +13,9 @@
             <ul class="list-group list-group-flush">
                 <li class="list-group-item"><strong>Nombre:</strong> {{ establecimiento.nombre_establecimiento }}</li>
                 <li class="list-group-item"><strong>Dirección:</strong> {{ establecimiento.direccion }}</li>
-                <li class="list-group-item"><strong>Comuna:</strong> {{ establecimiento.comuna }}</li>
-                <li class="list-group-item"><strong>Provincia:</strong> {{ establecimiento.provincia }}</li>
-                <li class="list-group-item"><strong>Región:</strong> {{ establecimiento.region }}</li>
+                <li class="list-group-item"><strong>Comuna:</strong> {{ establecimiento.comuna|nombre_comuna }}</li>
+                <li class="list-group-item"><strong>Provincia:</strong> {{ establecimiento.provincia|nombre_provincia }}</li>
+                <li class="list-group-item"><strong>Región:</strong> {{ establecimiento.region|nombre_region }}</li>
                 <li class="list-group-item"><strong>Tipo:</strong> {{ establecimiento.tipo_establecimiento }}</li>
                 <li class="list-group-item"><strong>Empresa:</strong> {{ establecimiento.empresa.empresa }}</li>
             </ul>

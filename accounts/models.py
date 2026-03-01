@@ -295,7 +295,7 @@ class EmpresaProfile(models.Model):
     macrosector = models.CharField(
         max_length=200,
         choices=MACROSECTOR_CHOICES,
-        default="agricultura_servicios_agricolas_caza_silvicultura_pesca",
+        default="agricultura_ganaderia_silvicultura_pesca",
         blank=False, null=False,
         verbose_name="Macrosector"
     )
