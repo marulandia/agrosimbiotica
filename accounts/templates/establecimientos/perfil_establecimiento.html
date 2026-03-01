@@ -1,15 +1,64 @@
 {% extends 'home/base.html' %}
-{% load territorial_tags %}
 {% load string_extras %}
+{% load territorial_tags %}
 {% load type_extras %}
-{% block title %}Perfil de Establecimiento{% endblock %}
+<!-- Bloque duplicado eliminado: title -->
 {% block content %}
 <div class="container mt-5">
     <h2 class="mb-4">Perfil de Establecimiento</h2>
     <div class="row">
-        <!-- Tarjeta 1: Información general -->
-        <div class="col-md-6">
+        <!-- Tarjeta: Perfil Sectorial Estructural (dinámico) -->
+        <div class="col-md-12">
             <div class="card mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <strong>Perfil Sectorial Estructural</strong>
+                </div>
+                <div class="card-body">
+                    {% if not establecimiento.sectorial %}
+                        <div class="alert alert-warning mb-0">
+                            <strong>Sectorial no definido.</strong> Debe definir el sectorial del establecimiento para completar el perfil sectorial.
+                        </div>
+                    {% else %}
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <a href="{% url 'usuarios:perfil_sectorial' establecimiento.id %}" class="btn btn-primary">
+                                {% if establecimiento.perfil_sectorial %}Editar{% else %}Completar{% endif %} Perfil Sectorial
+                            </a>
+                        </div>
+                        {% if establecimiento.perfil_sectorial %}
+                            <ul class="list-group mb-3">
+                                <li class="list-group-item"><strong>Sectorial:</strong> {{ establecimiento.perfil_sectorial.get_sectorial_display|default:establecimiento.sectorial }}</li>
+                                {% for section_key, section_data in establecimiento.perfil_sectorial.data.items %}
+                                    <li class="list-group-item">
+                                        <strong>{{ section_key|capfirst|underscore_to_space }}:</strong>
+                                        <ul>
+                                        {% for field_key, field_value in section_data.items %}
+                                            <li>
+                                                <span class="fw-semibold">{{ field_key|underscore_to_space|capfirst }}:</span>
+                                                {% if field_value is list %}
+                                                    {{ field_value|join:", " }}
+                                                {% elif field_value is boolean %}
+                                                    {{ field_value|yesno:"Sí,No" }}
+                                                {% else %}
+                                                    {{ field_value }}
+                                                {% endif %}
+                                            </li>
+                                        {% endfor %}
+                                        </ul>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <div class="alert alert-info mb-0">
+                                Perfil sectorial pendiente de completar.
+                            </div>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <!-- ...resto del contenido... -->
+{% block title %}Perfil de Establecimiento{% endblock %}
+<!-- Bloque duplicado eliminado: content -->
                 <div class="card-header bg-light"><strong>Datos Generales</strong></div>
                 <div class="card-body">
                     <h4 class="card-title">{{ establecimiento.nombre_establecimiento }}</h4>
