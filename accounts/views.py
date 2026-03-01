@@ -1,4 +1,381 @@
 
+# --- WIZARD Campaña Anual Agrícola ---
+from .forms import CampaniaAgricolaForm, CampaniaEspecieForm, CampaniaEspecieTemporalidadForm, CampaniaLaborForm, CampaniaResiduoForm
+from .models import CampaniaAgricola, CampaniaEspecie, CampaniaEspecieTemporalidad, CampaniaLabor, CampaniaResiduo
+import json, os
+from django.conf import settings
+from django.forms import modelformset_factory, formset_factory
+from django.views.generic import CreateView, DetailView
+from django.urls import reverse_lazy, reverse
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
+
+def campania_agricola_wizard(request):
+    paso = int(request.GET.get('paso', 1))
+    context = {'paso': paso}
+
+    # Paso 1: Datos de campaña
+    if paso == 1:
+        if request.method == 'POST':
+            form = CampaniaAgricolaForm(request.POST)
+            if form.is_valid():
+                campania = form.save()
+                return redirect(f'?paso=2&campania_id={campania.id}')
+        else:
+            form = CampaniaAgricolaForm()
+        context['form'] = form
+        return render(request, 'accounts/campania_agricola/paso1_cabecera.html', context)
+
+    # Paso 2: Actividad y especies (dinámico desde JSON)
+    if paso == 2:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        # Cargar actividades desde JSON
+        especies_json_path = os.path.join(settings.BASE_DIR, 'accounts', 'static', 'data', 'especies_por_actividad.json')
+        with open(especies_json_path, encoding='utf-8') as f:
+            especies_data = json.load(f)
+        actividades = [(k, v['nombre']) for k, v in especies_data.items() if k != 'default']
+        if request.method == 'POST':
+            actividad = request.POST.get('actividad_codigo')
+            especies = request.POST.getlist('especies')
+            campania.actividad_codigo = actividad
+            campania.save()
+            # Guardar especies seleccionadas
+            for cod in especies:
+                nombre = next((e['nombre'] for e in especies_data[actividad]['especies'] if e['codigo'] == cod), cod)
+                CampaniaEspecie.objects.create(campania=campania, especie_codigo=cod, especie_nombre=nombre, superficie_ha=0)
+            return redirect(f'?paso=3&campania_id={campania.id}')
+        else:
+            actividad_actual = campania.actividad_codigo or ''
+            especies_opciones = especies_data.get(actividad_actual, {}).get('especies', []) if actividad_actual else []
+        context.update({
+            'campania': campania,
+            'actividades': actividades,
+            'especies_opciones': especies_opciones,
+        })
+        return render(request, 'accounts/campania_agricola/paso2_actividad_especies.html', context)
+
+    # (Pasos siguientes: estructura base, se implementarán en detalle después)
+    # Paso 3: Ficha por especie
+    if paso == 3:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        especies = campania.especies.all()
+        EspecieFormSet = modelformset_factory(CampaniaEspecie, form=CampaniaEspecieForm, extra=0)
+        if request.method == 'POST':
+            formset = EspecieFormSet(request.POST, queryset=especies)
+            if formset.is_valid():
+                formset.save()
+                return redirect(f'?paso=4&campania_id={campania.id}')
+        else:
+            formset = EspecieFormSet(queryset=especies)
+        context.update({'campania': campania, 'formset': formset})
+        return render(request, 'accounts/campania_agricola/paso3_ficha_especie.html', context)
+
+    # Paso 4: Temporalidad por especie
+    if paso == 4:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        especies = campania.especies.all()
+        TemporalidadFormSet = formset_factory(CampaniaEspecieTemporalidadForm, extra=0)
+        initial = []
+        especie_ids = []
+        for especie in especies:
+            temp = especie.temporalidades.first()
+            especie_ids.append(especie.id)
+            if temp:
+                initial.append({
+                    'mes_inicio_siembra': temp.mes_inicio_siembra,
+                    'mes_inicio_cosecha': temp.mes_inicio_cosecha,
+                    'mes_fin_cosecha': temp.mes_fin_cosecha,
+                    'meses_intensidad': temp.meses_intensidad,
+                    'cosecha_escalonada': temp.cosecha_escalonada,
+                })
+            else:
+                initial.append({})
+        if request.method == 'POST':
+            formset = TemporalidadFormSet(request.POST, initial=initial)
+            if formset.is_valid():
+                for i, form in enumerate(formset):
+                    especie = especies[i]
+                    temp, _ = CampaniaEspecieTemporalidad.objects.get_or_create(especie=especie)
+                    temp.mes_inicio_siembra = form.cleaned_data['mes_inicio_siembra']
+                    temp.mes_inicio_cosecha = form.cleaned_data['mes_inicio_cosecha']
+                    temp.mes_fin_cosecha = form.cleaned_data['mes_fin_cosecha']
+                    temp.meses_intensidad = form.cleaned_data['meses_intensidad']
+                    temp.cosecha_escalonada = form.cleaned_data['cosecha_escalonada']
+                    temp.save()
+                return redirect(f'?paso=5&campania_id={campania.id}')
+        else:
+            formset = TemporalidadFormSet(initial=initial)
+        especie_nombres = [e.especie_nombre for e in especies]
+        context.update({'campania': campania, 'formset': formset, 'especie_nombres': especie_nombres})
+        return render(request, 'accounts/campania_agricola/paso4_temporalidad.html', context)
+
+    # Paso 5: Labores realizadas
+    if paso == 5:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        # Cargar labores desde JSON según actividad
+        import os, json
+        labores_json_path = os.path.join(settings.BASE_DIR, 'accounts', 'static', 'data', 'labores_por_actividad.json')
+        with open(labores_json_path, encoding='utf-8') as f:
+            labores_data = json.load(f)
+        actividad = campania.actividad_codigo
+        labores_opciones = labores_data.get(actividad, {}).get('labores', [])
+        if request.method == 'POST':
+            labores_seleccionadas = request.POST.getlist('labores')
+            # Limpiar labores previas
+            campania.labores.all().delete()
+            # Guardar nuevas labores
+            for labor in labores_opciones:
+                if labor['codigo'] in labores_seleccionadas:
+                    CampaniaLabor.objects.create(
+                        campania=campania,
+                        labor_codigo=labor['codigo'],
+                        labor_nombre=labor['nombre']
+                    )
+            return redirect(f'?paso=6&campania_id={campania.id}')
+        labores_actuales = set(campania.labores.values_list('labor_codigo', flat=True))
+        context.update({'campania': campania, 'labores_opciones': labores_opciones, 'labores_actuales': labores_actuales})
+        return render(request, 'accounts/campania_agricola/paso5_labores.html', context)
+
+    # Paso 6: Residuos por labor
+    if paso == 6:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        # Cargar matriz de residuos desde JSON según actividad y labores
+        import os, json
+        matriz_json_path = os.path.join(settings.BASE_DIR, 'accounts', 'static', 'data', 'matriz_residuos.json')
+        with open(matriz_json_path, encoding='utf-8') as f:
+            matriz_data = json.load(f)
+        actividad = campania.actividad_codigo
+        labores = list(campania.labores.all())
+        residuos_por_labor = []
+        for labor in labores:
+            residuos = matriz_data.get(actividad, {}).get(labor.labor_codigo, [])
+            residuos_guardados = {r.residuo_codigo: r for r in campania.residuos.filter(labor_codigo=labor.labor_codigo)}
+            residuos_labor = []
+            for residuo in residuos:
+                r_guardado = residuos_guardados.get(residuo['codigo'])
+                residuos_labor.append({
+                    'codigo': residuo['codigo'],
+                    'nombre': residuo['nombre'],
+                    'descripcion': residuo.get('descripcion', ''),
+                    'generado': r_guardado.generado if r_guardado else False,
+                    'cantidad': r_guardado.cantidad if r_guardado else '',
+                    'unidad': r_guardado.unidad if r_guardado else '',
+                    'periodicidad': r_guardado.periodicidad if r_guardado else '',
+                    'metodo_estimacion': r_guardado.metodo_estimacion if r_guardado else '',
+                    'ler_codigo': r_guardado.ler_codigo if r_guardado else '',
+                    'ler_descripcion': r_guardado.ler_descripcion if r_guardado else '',
+                })
+            residuos_por_labor.append({'labor': labor, 'residuos': residuos_labor})
+        if request.method == 'POST':
+            # Limpiar residuos previos
+            campania.residuos.all().delete()
+            for labor in labores:
+                residuos = matriz_data.get(actividad, {}).get(labor.labor_codigo, [])
+                for residuo in residuos:
+                    codigo = residuo['codigo']
+                    generado = request.POST.get(f'generado_{labor.labor_codigo}_{codigo}') == 'on'
+                    cantidad = request.POST.get(f'cantidad_{labor.labor_codigo}_{codigo}') or None
+                    unidad = request.POST.get(f'unidad_{labor.labor_codigo}_{codigo}') or ''
+                    periodicidad = request.POST.get(f'periodicidad_{labor.labor_codigo}_{codigo}') or ''
+                    metodo_estimacion = request.POST.get(f'metodo_estimacion_{labor.labor_codigo}_{codigo}') or ''
+                    ler_codigo = request.POST.get(f'ler_codigo_{labor.labor_codigo}_{codigo}') or ''
+                    ler_descripcion = request.POST.get(f'ler_descripcion_{labor.labor_codigo}_{codigo}') or ''
+                    if generado:
+                        CampaniaResiduo.objects.create(
+                            campania=campania,
+                            labor_codigo=labor.labor_codigo,
+                            residuo_codigo=codigo,
+                            residuo_nombre=residuo['nombre'],
+                            generado=generado,
+                            cantidad=cantidad,
+                            unidad=unidad,
+                            periodicidad=periodicidad,
+                            metodo_estimacion=metodo_estimacion,
+                            ler_codigo=ler_codigo,
+                            ler_descripcion=ler_descripcion
+                        )
+            return redirect(f'?paso=7&campania_id={campania.id}')
+        context.update({'campania': campania, 'residuos_por_labor': residuos_por_labor})
+        return render(request, 'accounts/campania_agricola/paso6_residuos.html', context)
+
+    # Paso 7: Resumen
+    if paso == 7:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        # Aquí se mostrará el resumen
+        context.update({'campania': campania})
+        return render(request, 'accounts/campania_agricola/paso7_resumen.html', context)
+# --- Vista genérica para perfiles estructurales de cualquier macrosector ---
+from django.utils.text import slugify
+
+class PerfilEstructuralCreateView(CreateView):
+    template_name = "accounts/perfil_estructural_form.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        self.perfil = self.kwargs['perfil']
+        self.establecimiento_id = self.kwargs['establecimiento_id']
+        ModelClass, FormClass = PERFIL_FORM_MAP[self.perfil]
+        self.model = ModelClass
+        self.form_class = FormClass
+        if ModelClass.objects.filter(establecimiento_id=self.establecimiento_id).exists():
+            return redirect('perfil_estructural_detail', perfil=self.perfil, establecimiento_id=self.establecimiento_id)
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_form_class(self):
+        return PERFIL_FORM_MAP[self.kwargs['perfil']][1]
+
+    def form_valid(self, form):
+        form.instance.establecimiento_id = self.kwargs['establecimiento_id']
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        return reverse_lazy('perfil_estructural_detail', kwargs={
+            'perfil': self.kwargs['perfil'],
+            'establecimiento_id': self.object.establecimiento_id
+        })
+
+class PerfilEstructuralDetailView(DetailView):
+    template_name = "accounts/perfil_estructural_detail.html"
+
+    def get_object(self):
+        perfil = self.kwargs['perfil']
+        establecimiento_id = self.kwargs['establecimiento_id']
+        ModelClass, _ = PERFIL_FORM_MAP[perfil]
+        return ModelClass.objects.get(establecimiento_id=establecimiento_id)
+from .models import (
+    Establecimiento, SECTORIAL_PERFIL_MAP, PerfilAgricola, PerfilGanadero, PerfilServiciosAgricolas, PerfilForestal, PerfilPesca, PerfilAcuicultura, ProduccionAnualEstablecimiento
+)
+from .forms import (
+    PerfilAgricolaForm, PerfilGanaderoForm, PerfilServiciosAgricolasForm, PerfilForestalForm, PerfilPescaForm, PerfilAcuiculturaForm, ProduccionAnualEstablecimientoForm
+)
+from django.urls import reverse_lazy
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.views.generic import CreateView, DetailView
+
+# --- Perfiles estructurales Macrosector A ---
+PERFIL_FORM_MAP = {
+    'PerfilAgricola': (PerfilAgricola, PerfilAgricolaForm),
+    'PerfilGanadero': (PerfilGanadero, PerfilGanaderoForm),
+    'PerfilServiciosAgricolas': (PerfilServiciosAgricolas, PerfilServiciosAgricolasForm),
+    'PerfilForestal': (PerfilForestal, PerfilForestalForm),
+    'PerfilPesca': (PerfilPesca, PerfilPescaForm),
+    'PerfilAcuicultura': (PerfilAcuicultura, PerfilAcuiculturaForm),
+}
+
+def perfil_estructural_view(request, establecimiento_id, perfil):
+    establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_id)
+    ModelClass, FormClass = PERFIL_FORM_MAP[perfil]
+    try:
+        instance = getattr(establecimiento, f'{perfil.lower()}')
+    except AttributeError:
+        instance = None
+    if instance:
+        return render(request, 'accounts/perfil_estructural_detail.html', {'perfil': perfil, 'obj': instance, 'establecimiento': establecimiento})
+    else:
+        return redirect('perfil_estructural_edit', establecimiento_id=establecimiento.id, perfil=perfil)
+
+class PerfilAgricolaCreateView(CreateView):
+    model = PerfilAgricola
+    form_class = PerfilAgricolaForm
+    template_name = "accounts/perfil_agricola_form.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        # Solo permitir crear si no existe para el establecimiento
+        establecimiento_id = kwargs.get('establecimiento_id')
+        if PerfilAgricola.objects.filter(establecimiento_id=establecimiento_id).exists():
+            messages.info(request, "Ya existe un perfil agrícola para este establecimiento.")
+            return redirect('perfil_agricola_detail', establecimiento_id=establecimiento_id)
+        return super().dispatch(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        establecimiento_id = self.kwargs.get('establecimiento_id')
+        form.instance.establecimiento_id = establecimiento_id
+        messages.success(self.request, "Perfil agrícola guardado correctamente.")
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        return reverse_lazy('perfil_agricola_detail', kwargs={'establecimiento_id': self.object.establecimiento_id})
+
+class PerfilAgricolaDetailView(DetailView):
+    model = PerfilAgricola
+    template_name = "accounts/perfil_agricola_detail.html"
+
+    def get_object(self):
+        establecimiento_id = self.kwargs.get('establecimiento_id')
+        return PerfilAgricola.objects.get(establecimiento_id=establecimiento_id)
+
+def perfil_estructural_edit(request, establecimiento_id, perfil):
+    establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_id)
+    ModelClass, FormClass = PERFIL_FORM_MAP[perfil]
+    instance = getattr(establecimiento, f'{perfil.lower()}', None)
+    if request.method == 'POST':
+        form = FormClass(request.POST, instance=instance)
+        if form.is_valid():
+            obj = form.save(commit=False)
+            obj.establecimiento = establecimiento
+            obj.save()
+            messages.success(request, f'{perfil} guardado correctamente.')
+            return redirect('perfil_estructural', establecimiento_id=establecimiento.id, perfil=perfil)
+    else:
+        form = FormClass(instance=instance)
+    return render(request, 'accounts/perfil_estructural_form.html', {'form': form, 'perfil': perfil, 'establecimiento': establecimiento})
+
+def perfil_estructural_delete(request, establecimiento_id, perfil):
+    establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_id)
+    ModelClass, _ = PERFIL_FORM_MAP[perfil]
+    instance = getattr(establecimiento, f'{perfil.lower()}', None)
+    if instance:
+        instance.delete()
+        messages.success(request, f'{perfil} eliminado.')
+    return redirect('perfil_estructural', establecimiento_id=establecimiento.id, perfil=perfil)
+
+# --- Producción anual ---
+def produccion_anual_list(request, establecimiento_id):
+    establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_id)
+    producciones = establecimiento.producciones_anuales.all()
+    return render(request, 'accounts/produccion_anual_list.html', {'establecimiento': establecimiento, 'producciones': producciones})
+
+def produccion_anual_create(request, establecimiento_id):
+    establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_id)
+    if request.method == 'POST':
+        form = ProduccionAnualEstablecimientoForm(request.POST)
+        if form.is_valid():
+            obj = form.save(commit=False)
+            obj.establecimiento = establecimiento
+            obj.save()
+            messages.success(request, 'Producción anual registrada.')
+            return redirect('produccion_anual_list', establecimiento_id=establecimiento.id)
+    else:
+        form = ProduccionAnualEstablecimientoForm()
+    return render(request, 'accounts/produccion_anual_form.html', {'form': form, 'establecimiento': establecimiento})
+
+def produccion_anual_edit(request, establecimiento_id, pk):
+    establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_id)
+    obj = get_object_or_404(ProduccionAnualEstablecimiento, pk=pk, establecimiento=establecimiento)
+    if request.method == 'POST':
+        form = ProduccionAnualEstablecimientoForm(request.POST, instance=obj)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Producción anual actualizada.')
+            return redirect('produccion_anual_list', establecimiento_id=establecimiento.id)
+    else:
+        form = ProduccionAnualEstablecimientoForm(instance=obj)
+    return render(request, 'accounts/produccion_anual_form.html', {'form': form, 'establecimiento': establecimiento})
+
+def produccion_anual_delete(request, establecimiento_id, pk):
+    establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_id)
+    obj = get_object_or_404(ProduccionAnualEstablecimiento, pk=pk, establecimiento=establecimiento)
+    obj.delete()
+    messages.success(request, 'Producción anual eliminada.')
+    return redirect('produccion_anual_list', establecimiento_id=establecimiento.id)
+
 # --- IMPORTS ---
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth import authenticate, login, logout

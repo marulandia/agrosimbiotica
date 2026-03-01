@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>6. Residuos por labor</h2>
+<form method="post">
+  {% csrf_token %}
+  {% for bloque in residuos_por_labor %}
+    <h4>{{ bloque.labor.labor_nombre }}</h4>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Generado</th>
+          <th>Residuo</th>
+          <th>Descripción</th>
+          <th>Cantidad</th>
+          <th>Unidad</th>
+          <th>Periodicidad</th>
+          <th>Método estimación</th>
+          <th>LER</th>
+          <th>Descripción LER</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for residuo in bloque.residuos %}
+        <tr>
+          <td><input type="checkbox" name="generado_{{ bloque.labor.labor_codigo }}_{{ residuo.codigo }}" {% if residuo.generado %}checked{% endif %}></td>
+          <td>{{ residuo.nombre }}</td>
+          <td>{{ residuo.descripcion }}</td>
+          <td><input type="number" step="0.01" min="0" name="cantidad_{{ bloque.labor.labor_codigo }}_{{ residuo.codigo }}" value="{{ residuo.cantidad }}"></td>
+          <td>
+            <select name="unidad_{{ bloque.labor.labor_codigo }}_{{ residuo.codigo }}">
+              <option value="">---------</option>
+              <option value="kg" {% if residuo.unidad == 'kg' %}selected{% endif %}>kg</option>
+              <option value="ton" {% if residuo.unidad == 'ton' %}selected{% endif %}>ton</option>
+              <option value="L" {% if residuo.unidad == 'L' %}selected{% endif %}>L</option>
+              <option value="m3" {% if residuo.unidad == 'm3' %}selected{% endif %}>m3</option>
+            </select>
+          </td>
+          <td>
+            <select name="periodicidad_{{ bloque.labor.labor_codigo }}_{{ residuo.codigo }}">
+              <option value="">---------</option>
+              <option value="anual" {% if residuo.periodicidad == 'anual' %}selected{% endif %}>anual</option>
+              <option value="mensual" {% if residuo.periodicidad == 'mensual' %}selected{% endif %}>mensual</option>
+              <option value="por_evento" {% if residuo.periodicidad == 'por_evento' %}selected{% endif %}>por evento</option>
+            </select>
+          </td>
+          <td>
+            <select name="metodo_estimacion_{{ bloque.labor.labor_codigo }}_{{ residuo.codigo }}">
+              <option value="">---------</option>
+              <option value="pesaje" {% if residuo.metodo_estimacion == 'pesaje' %}selected{% endif %}>pesaje</option>
+              <option value="factura_guia" {% if residuo.metodo_estimacion == 'factura_guia' %}selected{% endif %}>factura/guía</option>
+              <option value="estimacion_volumen" {% if residuo.metodo_estimacion == 'estimacion_volumen' %}selected{% endif %}>estimación volumen</option>
+              <option value="estimacion_interna" {% if residuo.metodo_estimacion == 'estimacion_interna' %}selected{% endif %}>estimación interna</option>
+            </select>
+          </td>
+          <td><input type="text" name="ler_codigo_{{ bloque.labor.labor_codigo }}_{{ residuo.codigo }}" value="{{ residuo.ler_codigo }}"></td>
+          <td><input type="text" name="ler_descripcion_{{ bloque.labor.labor_codigo }}_{{ residuo.codigo }}" value="{{ residuo.ler_descripcion }}"></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endfor %}
+  <button type="submit" class="btn btn-primary">Siguiente</button>
+</form>
+{% endblock %}

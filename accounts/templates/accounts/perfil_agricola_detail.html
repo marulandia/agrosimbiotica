@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Perfil Agrícola — Detalle</h2>
+<table class="table table-bordered">
+  <tr><th>Nombre unidad productiva</th><td>{{ object.nombre_unidad_productiva }}</td></tr>
+  <tr><th>Tipo unidad productiva</th><td>{{ object.tipo_unidad_productiva }}</td></tr>
+  <tr><th>Superficie total (ha)</th><td>{{ object.superficie_total }}</td></tr>
+  <tr><th>Superficie bajo riego (ha)</th><td>{{ object.superficie_bajo_riego }}</td></tr>
+  <tr><th>Superficie productiva (ha)</th><td>{{ object.superficie_productiva }}</td></tr>
+  <tr><th>Sistema productivo</th><td>{{ object.sistema_productivo }}</td></tr>
+  <tr><th>Certificaciones</th><td>{% for cert in object.certificaciones %}{{ cert }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if object.certificacion_otro %} ({{ object.certificacion_otro }}){% endif %}</td></tr>
+  <tr><th>Trabajadores permanentes</th><td>{{ object.trabajadores_permanentes }}</td></tr>
+  <tr><th>Trabajadores temporales</th><td>{{ object.trabajadores_temporales }}</td></tr>
+  <tr><th>Externaliza labores</th><td>{{ object.externaliza_labores|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Asesor técnico permanente</th><td>{{ object.tiene_asesor_tecnico|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Bodega insumos</th><td>{{ object.bodega_insumos|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Bodega productos</th><td>{{ object.bodega_productos|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Packing</th><td>{{ object.packing|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Cámara de frío</th><td>{{ object.camara_frio|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Invernaderos</th><td>{{ object.invernaderos|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Sistema compostaje</th><td>{{ object.sistema_compostaje|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Área almacenamiento residuos</th><td>{{ object.area_almacenamiento_residuos|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Área residuos peligrosos</th><td>{{ object.area_residuos_peligrosos|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Pozo lavado maquinaria</th><td>{{ object.pozo_lavado_maquinaria|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Zona acopio orgánico</th><td>{{ object.zona_acopio_organico|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Separa residuos en origen</th><td>{{ object.separa_residuos_origen|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Separa residuos peligrosos</th><td>{{ object.separa_residuos_peligrosos|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Compostaje interno</th><td>{{ object.compostaje_interno|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Reincorpora orgánicos</th><td>{{ object.reincorpora_organicos|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Gestor autorizado</th><td>{{ object.tiene_gestor_autorizado|yesno:"Sí,No" }}</td></tr>
+  {% if object.tiene_gestor_autorizado %}
+    <tr><th>Nombre gestor</th><td>{{ object.nombre_gestor }}</td></tr>
+    <tr><th>Frecuencia retiro</th><td>{{ object.frecuencia_retiro }}</td></tr>
+  {% endif %}
+  <tr><th>Transporte propio</th><td>{{ object.transporte_propio|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Transporte externo</th><td>{{ object.transporte_externo|yesno:"Sí,No" }}</td></tr>
+  <tr><th>Distancia centro acopio (km)</th><td>{{ object.distancia_centro_acopio }}</td></tr>
+  <tr><th>Distancia mercado (km)</th><td>{{ object.distancia_mercado }}</td></tr>
+</table>
+<a href="{% url 'usuarios:detalle_establecimiento' object.establecimiento_id %}" class="btn btn-secondary">Volver a establecimiento</a>
+{% endblock %}

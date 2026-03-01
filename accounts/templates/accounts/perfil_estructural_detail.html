@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Perfil {{ perfil|title }} — Detalle</h2>
+<table class="table table-bordered">
+  {% for field in obj._meta.fields %}
+    {% if field.name != 'id' and field.name != 'establecimiento' %}
+    <tr>
+      <th>{{ field.verbose_name|capfirst }}</th>
+      <td>{{ obj|attr:field.name }}</td>
+    </tr>
+    {% endif %}
+  {% endfor %}
+</table>
+<a href="{% url 'usuarios:detalle_establecimiento' obj.establecimiento_id %}" class="btn btn-secondary">Volver a establecimiento</a>
+{% endblock %}

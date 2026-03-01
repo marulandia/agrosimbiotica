@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>3. Ficha por especie</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ formset.management_form }}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Especie</th>
+        <th>Superficie (ha)</th>
+        <th>Producción</th>
+        <th>Unidad</th>
+        <th>Destino</th>
+        <th>Observación</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for form in formset %}
+      <tr>
+        <td>{{ form.especie_nombre.value }}</td>
+        <td>{{ form.superficie_ha }}</td>
+        <td>{{ form.produccion }}</td>
+        <td>{{ form.unidad_produccion }}</td>
+        <td>{{ form.destino }}</td>
+        <td>{{ form.observacion }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <button type="submit" class="btn btn-primary">Siguiente</button>
+</form>
+{% endblock %}

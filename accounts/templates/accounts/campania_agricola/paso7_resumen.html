@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>7. Resumen de campaña agrícola</h2>
+<div class="mb-4">
+	<h4>Cabecera de campaña</h4>
+	<ul>
+		<li><b>Año:</b> {{ campania.anio }}</li>
+		<li><b>Nombre:</b> {{ campania.nombre }}</li>
+		<li><b>Establecimiento:</b> {{ campania.establecimiento }}</li>
+		<li><b>Actividad:</b> {{ campania.actividad_codigo }}</li>
+		<li><b>Observaciones:</b> {{ campania.observaciones }}</li>
+	</ul>
+</div>
+<div class="mb-4">
+	<h4>Especies</h4>
+	<table class="table table-bordered">
+		<thead><tr><th>Nombre</th><th>Superficie (ha)</th><th>Producción</th><th>Unidad</th><th>Destino</th><th>Observación</th></tr></thead>
+		<tbody>
+			{% for especie in campania.especies.all %}
+			<tr>
+				<td>{{ especie.especie_nombre }}</td>
+				<td>{{ especie.superficie_ha }}</td>
+				<td>{{ especie.produccion }}</td>
+				<td>{{ especie.unidad_produccion }}</td>
+				<td>{{ especie.destino }}</td>
+				<td>{{ especie.observacion }}</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</div>
+<div class="mb-4">
+	<h4>Temporalidad por especie</h4>
+	<table class="table table-bordered">
+		<thead><tr><th>Especie</th><th>Siembra</th><th>Cosecha inicio</th><th>Cosecha fin</th><th>Meses intensidad</th><th>Cosecha escalonada</th></tr></thead>
+		<tbody>
+			{% for especie in campania.especies.all %}
+				{% for temp in especie.temporalidades.all %}
+				<tr>
+					<td>{{ especie.especie_nombre }}</td>
+					<td>{{ temp.mes_inicio_siembra }}</td>
+					<td>{{ temp.mes_inicio_cosecha }}</td>
+					<td>{{ temp.mes_fin_cosecha }}</td>
+					<td>{{ temp.meses_intensidad }}</td>
+					<td>{% if temp.cosecha_escalonada %}Sí{% else %}No{% endif %}</td>
+				</tr>
+				{% endfor %}
+			{% endfor %}
+		</tbody>
+	</table>
+</div>
+<div class="mb-4">
+	<h4>Labores realizadas</h4>
+	<table class="table table-bordered">
+		<thead><tr><th>Labor</th><th>Meses ejecución</th><th>Intensidad</th><th>Observación</th></tr></thead>
+		<tbody>
+			{% for labor in campania.labores.all %}
+			<tr>
+				<td>{{ labor.labor_nombre }}</td>
+				<td>{{ labor.meses_ejecucion }}</td>
+				<td>{{ labor.intensidad }}</td>
+				<td>{{ labor.observacion }}</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</div>
+<div class="mb-4">
+	<h4>Residuos generados</h4>
+	<table class="table table-bordered">
+		<thead><tr><th>Labor</th><th>Residuo</th><th>Cantidad</th><th>Unidad</th><th>Periodicidad</th><th>Método estimación</th><th>LER</th><th>Descripción LER</th></tr></thead>
+		<tbody>
+			{% for residuo in campania.residuos.all %}
+			<tr>
+				<td>{{ residuo.labor_codigo }}</td>
+				<td>{{ residuo.residuo_nombre }}</td>
+				<td>{{ residuo.cantidad }}</td>
+				<td>{{ residuo.unidad }}</td>
+				<td>{{ residuo.periodicidad }}</td>
+				<td>{{ residuo.metodo_estimacion }}</td>
+				<td>{{ residuo.ler_codigo }}</td>
+				<td>{{ residuo.ler_descripcion }}</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</div>
+<a href="?paso=1&campania_id={{ campania.id }}" class="btn btn-secondary">Editar</a>
+<a href="/" class="btn btn-success">Finalizar</a>
+{% endblock %}

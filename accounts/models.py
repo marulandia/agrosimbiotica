@@ -1,3 +1,215 @@
+# --- MODELOS PARA CAMPAÑA ANUAL AGRÍCOLA ---
+from django.db import models
+class CampaniaAgricola(models.Model):
+    anio = models.PositiveIntegerField(verbose_name="Año de campaña")
+    nombre = models.CharField(max_length=100, blank=True, verbose_name="Nombre campaña")
+    establecimiento = models.ForeignKey('Establecimiento', on_delete=models.CASCADE, related_name='campanias')
+    actividad_codigo = models.CharField(max_length=50, verbose_name="Actividad productiva (código JSON)")
+    observaciones = models.TextField(blank=True, verbose_name="Observaciones generales")
+    fecha_creacion = models.DateTimeField(auto_now_add=True)
+    fecha_modificacion = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Campaña {self.anio} - {self.establecimiento}"
+
+class CampaniaEspecie(models.Model):
+    campania = models.ForeignKey(CampaniaAgricola, on_delete=models.CASCADE, related_name='especies')
+    especie_codigo = models.CharField(max_length=50, verbose_name="Código especie (JSON)")
+    especie_nombre = models.CharField(max_length=100, verbose_name="Nombre especie")
+    superficie_ha = models.DecimalField(max_digits=8, decimal_places=2, verbose_name="Superficie (ha)")
+    produccion = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True, verbose_name="Producción anual")
+    unidad_produccion = models.CharField(max_length=10, blank=True, verbose_name="Unidad producción")
+    destino = models.CharField(max_length=30, blank=True, verbose_name="Destino principal")
+    observacion = models.TextField(blank=True, verbose_name="Observación por especie")
+
+    def __str__(self):
+        return f"{self.especie_nombre} ({self.campania})"
+
+class CampaniaEspecieTemporalidad(models.Model):
+    especie = models.ForeignKey(CampaniaEspecie, on_delete=models.CASCADE, related_name='temporalidades')
+    mes_inicio_siembra = models.PositiveSmallIntegerField(verbose_name="Mes inicio siembra/plantación")
+    mes_inicio_cosecha = models.PositiveSmallIntegerField(verbose_name="Mes inicio cosecha")
+    mes_fin_cosecha = models.PositiveSmallIntegerField(verbose_name="Mes fin cosecha")
+    meses_intensidad = models.JSONField(default=list, blank=True, verbose_name="Meses mayor intensidad (lista de int)")
+    cosecha_escalonada = models.BooleanField(default=False, verbose_name="¿Cosecha escalonada?")
+
+class CampaniaLabor(models.Model):
+    campania = models.ForeignKey(CampaniaAgricola, on_delete=models.CASCADE, related_name='labores')
+    labor_codigo = models.CharField(max_length=50, verbose_name="Código labor (JSON)")
+    labor_nombre = models.CharField(max_length=100, verbose_name="Nombre labor")
+    meses_ejecucion = models.JSONField(default=list, blank=True, verbose_name="Meses ejecución (lista de int)")
+    intensidad = models.CharField(max_length=10, blank=True, verbose_name="Intensidad")
+    observacion = models.CharField(max_length=200, blank=True, verbose_name="Observación labor")
+
+    def __str__(self):
+        return f"{self.labor_nombre} ({self.campania})"
+
+class CampaniaResiduo(models.Model):
+    campania = models.ForeignKey(CampaniaAgricola, on_delete=models.CASCADE, related_name='residuos')
+    labor_codigo = models.CharField(max_length=50, verbose_name="Código labor (JSON)")
+    residuo_codigo = models.CharField(max_length=50, verbose_name="Código residuo (JSON)")
+    residuo_nombre = models.CharField(max_length=100, verbose_name="Nombre residuo")
+    generado = models.BooleanField(default=False, verbose_name="¿Generado?")
+    cantidad = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True, verbose_name="Cantidad")
+    unidad = models.CharField(max_length=10, blank=True, verbose_name="Unidad")
+    periodicidad = models.CharField(max_length=20, blank=True, verbose_name="Periodicidad")
+    metodo_estimacion = models.CharField(max_length=30, blank=True, verbose_name="Método estimación")
+    ler_codigo = models.CharField(max_length=20, blank=True, verbose_name="Código LER")
+    ler_descripcion = models.CharField(max_length=200, blank=True, verbose_name="Descripción LER")
+
+    def __str__(self):
+        return f"{self.residuo_nombre} ({self.campania})"
+# =============================
+# DATOS ANUALES DE PRODUCCIÓN POR ESTABLECIMIENTO
+# =============================
+
+class ProduccionAnualEstablecimiento(models.Model):
+    establecimiento = models.ForeignKey('Establecimiento', on_delete=models.CASCADE, related_name='producciones_anuales')
+    anio = models.PositiveIntegerField(verbose_name="Año de producción")
+    # Ejemplo de campos, puedes agregar más según necesidades
+    volumen_total = models.DecimalField(max_digits=12, decimal_places=2, verbose_name="Volumen total producido (ton)")
+    observaciones = models.TextField(blank=True, verbose_name="Observaciones")
+    fecha_registro = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ['establecimiento', 'anio']
+        ordering = ['-anio']
+        verbose_name = "Producción Anual de Establecimiento"
+        verbose_name_plural = "Producciones Anuales de Establecimiento"
+
+    def __str__(self):
+        return f"{self.establecimiento} - {self.anio}"
+# =============================
+# PERFILES ESTRUCTURALES MACROSECTOR A
+# =============================
+
+SECTORIAL_PERFIL_MAP = {
+    # Agrícola
+    "cultivo_plantas_no_perennes": "PerfilAgricola",
+    "cultivo_plantas_perennes": "PerfilAgricola",
+    "propagacion_plantas": "PerfilAgricola",
+    "cultivo_productos_agricolas_con_ganaderia": "PerfilAgricola",
+    # Ganadero
+    "ganaderia": "PerfilGanadero",
+    # Servicios agrícolas
+    "apoyo_agricultura_ganaderia_poscosecha": "PerfilServiciosAgricolas",
+    # Forestal
+    "silvicultura_otras_actividades_forestales": "PerfilForestal",
+    "extraccion_madera": "PerfilForestal",
+    "recoleccion_productos_forestales_no_madera": "PerfilForestal",
+    "servicios_apoyo_silvicultura": "PerfilForestal",
+    # Pesca
+    "pesca": "PerfilPesca",
+    # Acuicultura
+    "acuicultura": "PerfilAcuicultura",
+}
+
+class PerfilAgricola(models.Model):
+    establecimiento = models.OneToOneField('Establecimiento', on_delete=models.CASCADE, related_name='perfil_agricola')
+    # Bloque 1
+    nombre_unidad_productiva = models.CharField(max_length=200, verbose_name="Nombre de la unidad productiva")
+    tipo_unidad_productiva = models.CharField(max_length=50, choices=[
+        ("Predio", "Predio"),
+        ("Parcela", "Parcela"),
+        ("Invernadero", "Invernadero"),
+        ("Centro de propagación", "Centro de propagación"),
+        ("Otro", "Otro")
+    ], verbose_name="Tipo de unidad productiva")
+
+    # Bloque 2
+    superficie_total = models.DecimalField(max_digits=8, decimal_places=2, verbose_name="Superficie total del predio (ha)")
+    superficie_bajo_riego = models.DecimalField(max_digits=8, decimal_places=2, verbose_name="Superficie bajo riego (ha)")
+    superficie_productiva = models.DecimalField(max_digits=8, decimal_places=2, verbose_name="Superficie actualmente productiva (ha)")
+    sistema_productivo = models.CharField(max_length=30, choices=[
+        ("Convencional", "Convencional"),
+        ("Orgánico certificado", "Orgánico certificado"),
+        ("Agroecológico", "Agroecológico"),
+        ("Mixto", "Mixto")
+    ], verbose_name="Sistema productivo predominante")
+    certificaciones = models.JSONField(default=list, blank=True, verbose_name="Certificaciones")
+    certificacion_otro = models.CharField(max_length=100, blank=True, verbose_name="Otra certificación")
+
+    # Bloque 3
+    trabajadores_permanentes = models.PositiveIntegerField(verbose_name="Nº trabajadores permanentes")
+    trabajadores_temporales = models.PositiveIntegerField(verbose_name="Nº trabajadores temporales promedio por temporada")
+    externaliza_labores = models.BooleanField(default=False, verbose_name="¿Externaliza labores agrícolas?")
+    tiene_asesor_tecnico = models.BooleanField(default=False, verbose_name="¿Cuenta con asesor técnico permanente?")
+
+    # Bloque 4
+    bodega_insumos = models.BooleanField(default=False, verbose_name="Bodega de insumos")
+    bodega_productos = models.BooleanField(default=False, verbose_name="Bodega de productos")
+    packing = models.BooleanField(default=False, verbose_name="Packing")
+    camara_frio = models.BooleanField(default=False, verbose_name="Cámara de frío")
+    invernaderos = models.BooleanField(default=False, verbose_name="Invernaderos")
+    sistema_compostaje = models.BooleanField(default=False, verbose_name="Sistema de compostaje")
+    area_almacenamiento_residuos = models.BooleanField(default=False, verbose_name="Área de almacenamiento temporal de residuos")
+    area_residuos_peligrosos = models.BooleanField(default=False, verbose_name="Área específica para residuos peligrosos")
+    pozo_lavado_maquinaria = models.BooleanField(default=False, verbose_name="Pozo de lavado de maquinaria")
+    zona_acopio_organico = models.BooleanField(default=False, verbose_name="Zona de acopio orgánico")
+
+    # Bloque 5
+    separa_residuos_origen = models.BooleanField(default=False, verbose_name="¿Se realiza separación de residuos en origen?")
+    separa_residuos_peligrosos = models.BooleanField(default=False, verbose_name="¿Se separan residuos peligrosos?")
+    compostaje_interno = models.BooleanField(default=False, verbose_name="¿Se realiza compostaje interno?")
+    reincorpora_organicos = models.BooleanField(default=False, verbose_name="¿Se reincorporan residuos orgánicos al suelo?")
+    tiene_gestor_autorizado = models.BooleanField(default=False, verbose_name="¿Cuenta con gestor autorizado para residuos?")
+    nombre_gestor = models.CharField(max_length=100, blank=True, verbose_name="Nombre del gestor")
+    frecuencia_retiro = models.CharField(max_length=20, blank=True, choices=[
+        ("Semanal", "Semanal"),
+        ("Quincenal", "Quincenal"),
+        ("Mensual", "Mensual"),
+        ("Eventual", "Eventual")
+    ], verbose_name="Frecuencia de retiro")
+
+    # Bloque 6
+    transporte_propio = models.BooleanField(default=False, verbose_name="¿Realiza transporte propio?")
+    transporte_externo = models.BooleanField(default=False, verbose_name="¿Contrata transporte externo?")
+    distancia_centro_acopio = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True, verbose_name="Distancia promedio al centro de acopio o gestor (km)")
+    distancia_mercado = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True, verbose_name="Distancia promedio al principal mercado (km)")
+
+    def __str__(self):
+        return f"Perfil Agrícola de {self.establecimiento}" 
+
+class PerfilGanadero(models.Model):
+    establecimiento = models.OneToOneField('Establecimiento', on_delete=models.CASCADE, related_name='perfil_ganadero')
+    tipo_ganado = models.CharField(max_length=100, verbose_name="Tipo de ganado")
+    cantidad_animales = models.PositiveIntegerField(verbose_name="Cantidad de animales")
+    sistema_produccion = models.CharField(max_length=100, blank=True, verbose_name="Sistema de producción")
+    infraestructura = models.TextField(blank=True, verbose_name="Infraestructura relevante")
+    def __str__(self):
+        return f"Perfil Ganadero de {self.establecimiento}"
+
+class PerfilServiciosAgricolas(models.Model):
+    establecimiento = models.OneToOneField('Establecimiento', on_delete=models.CASCADE, related_name='perfil_servicios_agricolas')
+    tipo_servicio = models.CharField(max_length=100, verbose_name="Tipo de servicio")
+    maquinaria = models.TextField(blank=True, verbose_name="Maquinaria disponible")
+    personal = models.PositiveIntegerField(verbose_name="Personal empleado")
+    def __str__(self):
+        return f"Perfil Servicios Agrícolas de {self.establecimiento}"
+
+class PerfilForestal(models.Model):
+    establecimiento = models.OneToOneField('Establecimiento', on_delete=models.CASCADE, related_name='perfil_forestal')
+    superficie_forestal_ha = models.DecimalField(max_digits=8, decimal_places=2, verbose_name="Superficie forestal (ha)")
+    especies_forestales = models.TextField(blank=True, verbose_name="Especies forestales")
+    manejo_forestal = models.CharField(max_length=100, blank=True, verbose_name="Manejo forestal")
+    def __str__(self):
+        return f"Perfil Forestal de {self.establecimiento}"
+
+class PerfilPesca(models.Model):
+    establecimiento = models.OneToOneField('Establecimiento', on_delete=models.CASCADE, related_name='perfil_pesca')
+    tipo_pesca = models.CharField(max_length=100, verbose_name="Tipo de pesca")
+    embarcaciones = models.PositiveIntegerField(verbose_name="Cantidad de embarcaciones")
+    volumen_desembarque = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Volumen de desembarque anual (ton)")
+    def __str__(self):
+        return f"Perfil Pesca de {self.establecimiento}"
+
+class PerfilAcuicultura(models.Model):
+    establecimiento = models.OneToOneField('Establecimiento', on_delete=models.CASCADE, related_name='perfil_acuicultura')
+    especie_cultivada = models.CharField(max_length=100, verbose_name="Especie cultivada principal")
+    volumen_produccion = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Volumen de producción anual (ton)")
+    sistema_cultivo = models.CharField(max_length=100, blank=True, verbose_name="Sistema de cultivo")
+    def __str__(self):
+        return f"Perfil Acuicultura de {self.establecimiento}"
 from django.db import models
 from django.contrib.auth.models import User
 

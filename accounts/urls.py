@@ -1,4 +1,36 @@
 from django.urls import path
+from .views import campania_agricola_wizard
+urlpatterns = []
+urlpatterns += [
+    path('campania-agricola/wizard/', campania_agricola_wizard, name='campania_agricola_wizard'),
+]
+# URLs genéricas para perfiles estructurales de cualquier macrosector
+from .views import PerfilEstructuralCreateView, PerfilEstructuralDetailView
+
+urlpatterns += [
+    path('perfil/<str:perfil>/<int:establecimiento_id>/crear/', PerfilEstructuralCreateView.as_view(), name='perfil_estructural_create'),
+    path('perfil/<str:perfil>/<int:establecimiento_id>/', PerfilEstructuralDetailView.as_view(), name='perfil_estructural_detail'),
+]
+from . import views
+from .views import PerfilAgricolaCreateView, PerfilAgricolaDetailView
+
+# Perfiles estructurales Macrosector A
+urlpatterns += [
+    path('perfil-agricola/<int:establecimiento_id>/crear/', PerfilAgricolaCreateView.as_view(), name='perfil_agricola_create'),
+    path('perfil-agricola/<int:establecimiento_id>/', PerfilAgricolaDetailView.as_view(), name='perfil_agricola_detail'),
+    path('establecimiento/<int:establecimiento_id>/perfil/<str:perfil>/', views.perfil_estructural_view, name='perfil_estructural'),
+    path('establecimiento/<int:establecimiento_id>/perfil/<str:perfil>/editar/', views.perfil_estructural_edit, name='perfil_estructural_edit'),
+    path('establecimiento/<int:establecimiento_id>/perfil/<str:perfil>/eliminar/', views.perfil_estructural_delete, name='perfil_estructural_delete'),
+]
+
+# Producción anual
+urlpatterns += [
+    path('establecimiento/<int:establecimiento_id>/produccion/', views.produccion_anual_list, name='produccion_anual_list'),
+    path('establecimiento/<int:establecimiento_id>/produccion/nuevo/', views.produccion_anual_create, name='produccion_anual_create'),
+    path('establecimiento/<int:establecimiento_id>/produccion/<int:pk>/editar/', views.produccion_anual_edit, name='produccion_anual_edit'),
+    path('establecimiento/<int:establecimiento_id>/produccion/<int:pk>/eliminar/', views.produccion_anual_delete, name='produccion_anual_delete'),
+]
+from django.urls import path
 from . import views
 from . import views_caracterizacion
 

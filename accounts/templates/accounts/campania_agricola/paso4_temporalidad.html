@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>4. Temporalidad por especie</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ formset.management_form }}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Especie</th>
+        <th>Mes inicio siembra</th>
+        <th>Mes inicio cosecha</th>
+        <th>Mes fin cosecha</th>
+        <th>Meses mayor intensidad</th>
+        <th>Cosecha escalonada</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for form in formset %}
+      <tr>
+        <td>{{ especie_nombres|index:forloop.counter0 }}</td>
+        <td>{{ form.mes_inicio_siembra }}</td>
+        <td>{{ form.mes_inicio_cosecha }}</td>
+        <td>{{ form.mes_fin_cosecha }}</td>
+        <td>{{ form.meses_intensidad }}</td>
+        <td>{{ form.cosecha_escalonada }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <button type="submit" class="btn btn-primary">Siguiente</button>
+</form>
+{% endblock %}

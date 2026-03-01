@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>2. Actividad productiva y especies</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="id_actividad_codigo">Actividad productiva:</label>
+    <select name="actividad_codigo" id="id_actividad_codigo" class="form-select" required>
+      <option value="">---------</option>
+      {% for cod, nombre in actividades %}
+        <option value="{{ cod }}" {% if campania.actividad_codigo == cod %}selected{% endif %}>{{ nombre }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label>Especies cultivadas este año:</label>
+    <div>
+      {% for especie in especies_opciones %}
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="especies" value="{{ especie.codigo }}" id="esp_{{ especie.codigo }}">
+          <label class="form-check-label" for="esp_{{ especie.codigo }}">{{ especie.nombre }}</label>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary">Siguiente</button>
+</form>
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Perfil Agrícola — Identificación de Unidad Productiva</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="accordion" id="perfilAgricolaAccordion">
+    <!-- 1️⃣ Identificación -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="heading1">
+        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
+          1️⃣ Identificación
+        </button>
+      </h2>
+      <div id="collapse1" class="accordion-collapse collapse show" aria-labelledby="heading1" data-bs-parent="#perfilAgricolaAccordion">
+        <div class="accordion-body">
+          {{ form.nombre_unidad_productiva.label_tag }} {{ form.nombre_unidad_productiva }}<br>
+          {{ form.tipo_unidad_productiva.label_tag }} {{ form.tipo_unidad_productiva }}
+        </div>
+      </div>
+    </div>
+    <!-- 2️⃣ Estructura Predial -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="heading2">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+          2️⃣ Estructura Predial
+        </button>
+      </h2>
+      <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="heading2" data-bs-parent="#perfilAgricolaAccordion">
+        <div class="accordion-body">
+          {{ form.superficie_total.label_tag }} {{ form.superficie_total }}<br>
+          {{ form.superficie_bajo_riego.label_tag }} {{ form.superficie_bajo_riego }}<br>
+          {{ form.superficie_productiva.label_tag }} {{ form.superficie_productiva }}<br>
+          {{ form.sistema_productivo.label_tag }} {{ form.sistema_productivo }}<br>
+          {{ form.certificaciones.label_tag }}<br>
+          {{ form.certificaciones }}<br>
+          {{ form.certificacion_otro.label_tag }} {{ form.certificacion_otro }}
+        </div>
+      </div>
+    </div>
+    <!-- 3️⃣ Recursos Humanos -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="heading3">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+          3️⃣ Recursos Humanos
+        </button>
+      </h2>
+      <div id="collapse3" class="accordion-collapse collapse" aria-labelledby="heading3" data-bs-parent="#perfilAgricolaAccordion">
+        <div class="accordion-body">
+          {{ form.trabajadores_permanentes.label_tag }} {{ form.trabajadores_permanentes }}<br>
+          {{ form.trabajadores_temporales.label_tag }} {{ form.trabajadores_temporales }}<br>
+          {{ form.externaliza_labores.label_tag }} {{ form.externaliza_labores }}<br>
+          {{ form.tiene_asesor_tecnico.label_tag }} {{ form.tiene_asesor_tecnico }}
+        </div>
+      </div>
+    </div>
+    <!-- 4️⃣ Infraestructura -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="heading4">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">
+          4️⃣ Infraestructura
+        </button>
+      </h2>
+      <div id="collapse4" class="accordion-collapse collapse" aria-labelledby="heading4" data-bs-parent="#perfilAgricolaAccordion">
+        <div class="accordion-body">
+          <div class="form-check">{{ form.bodega_insumos }} {{ form.bodega_insumos.label_tag }}</div>
+          <div class="form-check">{{ form.bodega_productos }} {{ form.bodega_productos.label_tag }}</div>
+          <div class="form-check">{{ form.packing }} {{ form.packing.label_tag }}</div>
+          <div class="form-check">{{ form.camara_frio }} {{ form.camara_frio.label_tag }}</div>
+          <div class="form-check">{{ form.invernaderos }} {{ form.invernaderos.label_tag }}</div>
+          <div class="form-check">{{ form.sistema_compostaje }} {{ form.sistema_compostaje.label_tag }}</div>
+          <div class="form-check">{{ form.area_almacenamiento_residuos }} {{ form.area_almacenamiento_residuos.label_tag }}</div>
+          <div class="form-check">{{ form.area_residuos_peligrosos }} {{ form.area_residuos_peligrosos.label_tag }}</div>
+          <div class="form-check">{{ form.pozo_lavado_maquinaria }} {{ form.pozo_lavado_maquinaria.label_tag }}</div>
+          <div class="form-check">{{ form.zona_acopio_organico }} {{ form.zona_acopio_organico.label_tag }}</div>
+        </div>
+      </div>
+    </div>
+    <!-- 5️⃣ Gestión Ambiental -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="heading5">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5" aria-expanded="false" aria-controls="collapse5">
+          5️⃣ Gestión Ambiental
+        </button>
+      </h2>
+      <div id="collapse5" class="accordion-collapse collapse" aria-labelledby="heading5" data-bs-parent="#perfilAgricolaAccordion">
+        <div class="accordion-body">
+          {{ form.separa_residuos_origen.label_tag }} {{ form.separa_residuos_origen }}<br>
+          {{ form.separa_residuos_peligrosos.label_tag }} {{ form.separa_residuos_peligrosos }}<br>
+          {{ form.compostaje_interno.label_tag }} {{ form.compostaje_interno }}<br>
+          {{ form.reincorpora_organicos.label_tag }} {{ form.reincorpora_organicos }}<br>
+          {{ form.tiene_gestor_autorizado.label_tag }} {{ form.tiene_gestor_autorizado }}<br>
+          <div id="gestorFields">
+            {{ form.nombre_gestor.label_tag }} {{ form.nombre_gestor }}<br>
+            {{ form.frecuencia_retiro.label_tag }} {{ form.frecuencia_retiro }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 6️⃣ Logística -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="heading6">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse6" aria-expanded="false" aria-controls="collapse6">
+          6️⃣ Logística
+        </button>
+      </h2>
+      <div id="collapse6" class="accordion-collapse collapse" aria-labelledby="heading6" data-bs-parent="#perfilAgricolaAccordion">
+        <div class="accordion-body">
+          {{ form.transporte_propio.label_tag }} {{ form.transporte_propio }}<br>
+          {{ form.transporte_externo.label_tag }} {{ form.transporte_externo }}<br>
+          {{ form.distancia_centro_acopio.label_tag }} {{ form.distancia_centro_acopio }}<br>
+          {{ form.distancia_mercado.label_tag }} {{ form.distancia_mercado }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <br>
+  <button type="submit" class="btn btn-primary">Guardar y continuar → Campaña Agrícola</button>
+</form>
+<script>
+// Mostrar campo "Otra certificación" solo si está seleccionada
+function toggleCertificacionOtro() {
+  const checkboxes = document.querySelectorAll('input[name="certificaciones"]');
+  let otraChecked = false;
+  checkboxes.forEach(cb => { if(cb.value === 'Otra' && cb.checked) otraChecked = true; });
+  document.getElementById('id_certificacion_otro').parentElement.style.display = otraChecked ? '' : 'none';
+}
+document.querySelectorAll('input[name="certificaciones"]').forEach(cb => {
+  cb.addEventListener('change', toggleCertificacionOtro);
+});
+toggleCertificacionOtro();
+// Mostrar campos de gestor solo si tiene_gestor_autorizado
+function toggleGestorFields() {
+  const gestor = document.getElementById('id_tiene_gestor_autorizado');
+  const fields = document.getElementById('gestorFields');
+  if (gestor && fields) {
+    fields.style.display = gestor.checked ? '' : 'none';
+  }
+}
+const gestorCheckbox = document.getElementById('id_tiene_gestor_autorizado');
+if (gestorCheckbox) {
+  gestorCheckbox.addEventListener('change', toggleGestorFields);
+  toggleGestorFields();
+}
+</script>
+{% endblock %}
