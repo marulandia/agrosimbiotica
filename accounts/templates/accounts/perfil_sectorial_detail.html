@@ -1,6 +1,6 @@
-{% extends 'base.html' %}
+{% extends 'home/base.html' %}
 {% block content %}
-<h2>Perfil {{ perfil|title }} — Detalle</h2>
+<h2>Perfil Sectorial {{ perfil|title }} — Detalle</h2>
 <table class="table table-bordered">
   {% for field in obj._meta.fields %}
     {% if field.name != 'id' and field.name != 'establecimiento' %}

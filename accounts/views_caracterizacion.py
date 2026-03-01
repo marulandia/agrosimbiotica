@@ -106,38 +106,32 @@ def cargar_especies_organizadas():
 
 @login_required
 def caracterizacion_productiva(request, establecimiento_pk):
-    """Vista principal: muestra estado de caracterizaciones o pagina de inicio."""
+    """Vista principal: redirige al perfil sectorial correspondiente segun el sectorial del establecimiento."""
     establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_pk)
 
     if not verificar_propietario(request, establecimiento):
         messages.error(request, 'No tienes permiso para acceder a este establecimiento.')
         return redirect('usuarios:perfil_usuario')
 
-    empresa = establecimiento.empresa
-
-    # Determinar el perfil estructural segun sectorial del establecimiento
+    # Determinar el perfil sectorial segun sectorial del establecimiento
     sectorial_code = establecimiento.sectorial or ''
     perfil_class_name = SECTORIAL_PERFIL_MAP.get(sectorial_code)
 
-    # Si hay perfil estructural asignado, redirigir al flujo correspondiente
-    if perfil_class_name == 'PerfilAgricola':
-        if PerfilAgricola.objects.filter(establecimiento=establecimiento).exists():
-            return redirect('usuarios:perfil_agricola_detail', establecimiento_id=establecimiento.pk)
+    if perfil_class_name:
+        # Redirigir al perfil sectorial correspondiente (crear o ver detalle)
+        if perfil_class_name == 'PerfilAgricola':
+            # PerfilAgricola tiene vistas dedicadas
+            if PerfilAgricola.objects.filter(establecimiento=establecimiento).exists():
+                return redirect('usuarios:perfil_agricola_detail', establecimiento_id=establecimiento.pk)
+            else:
+                return redirect('usuarios:perfil_agricola_create', establecimiento_id=establecimiento.pk)
         else:
-            return redirect('usuarios:perfil_agricola_create', establecimiento_id=establecimiento.pk)
+            # Otros perfiles sectoriales usan el sistema generico
+            return redirect('usuarios:perfil_sectorial', establecimiento_id=establecimiento.pk, perfil=perfil_class_name)
 
-    # Verificar si hay caracterizaciones existentes (wizard de 4 pasos)
-    caracterizaciones = CaracterizacionProductiva.objects.filter(
-        establecimiento=establecimiento
-    )
-
-    context = {
-        'establecimiento': establecimiento,
-        'empresa': empresa,
-        'caracterizaciones': caracterizaciones,
-        'tiene_caracterizaciones': caracterizaciones.exists(),
-    }
-    return render(request, 'caracterizacion/inicio.html', context)
+    # Si no hay sectorial definido, mostrar mensaje y volver
+    messages.warning(request, 'Este establecimiento no tiene un sectorial asignado. Edite el establecimiento para definir su actividad economica.')
+    return redirect('usuarios:detalle_establecimiento', establecimiento_id=establecimiento.pk)
 
 
 @login_required

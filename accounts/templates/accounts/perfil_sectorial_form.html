@@ -1,6 +1,6 @@
-{% extends 'base.html' %}
+{% extends 'home/base.html' %}
 {% block content %}
-<h2>Perfil {{ perfil|title }} — Formulario</h2>
+<h2>Perfil Sectorial {{ perfil|title }} — Formulario</h2>
 <form method="post">
   {% csrf_token %}
   {{ form.non_field_errors }}

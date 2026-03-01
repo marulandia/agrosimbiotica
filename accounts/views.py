@@ -314,13 +314,26 @@ def lista_establecimientos(request):
 
 @login_required
 def detalle_establecimiento(request, establecimiento_id):
+    import json
+    from django.conf import settings
+    from pathlib import Path
     establecimiento = get_object_or_404(Establecimiento, id=establecimiento_id, empresa__user=request.user)
     ofertas_residuo = establecimiento.ofertas_residuo.all()
     demandas_residuo = establecimiento.demandas_residuo.all()
+
+    # Cargar estructura_economica.json y extraer labels
+    estructura_path = Path(settings.BASE_DIR) / 'accounts' / 'static' / 'data' / 'estructura_economica.json'
+    with open(estructura_path, encoding='utf-8') as f:
+        estructura = json.load(f)
+    macrosector_labels = {v['value']: v['label'] for v in estructura['macrosector_dict'].values()}
+    sectorial_labels = {v['value']: v['label'] for v in estructura['sectorial_dict'].values()}
+
     return render(request, 'establecimientos/perfil_establecimiento.html', {
         'establecimiento': establecimiento,
         'ofertas_residuo': ofertas_residuo,
         'demandas_residuo': demandas_residuo,
+        'macrosector_labels': macrosector_labels,
+        'sectorial_labels': sectorial_labels,
     })
 
 

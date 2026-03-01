@@ -1,0 +1,13 @@
+{% extends "home/base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <div class="alert alert-warning">
+        <h4>Perfil Sectorial no disponible</h4>
+        <p>No se encontró una configuración de perfil sectorial para el sectorial <strong>"{{ sectorial|default:'sin definir' }}"</strong> del establecimiento <strong>{{ establecimiento.nombre_establecimiento }}</strong>.</p>
+        <p>Asegúrese de que el establecimiento tenga un sectorial válido asignado (agricultura, ganadería, caza, silvicultura, pesca o acuicultura).</p>
+        <a href="{% url 'usuarios:detalle_establecimiento' establecimiento.id %}" class="btn btn-secondary mt-2">
+            <i class="bi bi-arrow-left"></i> Volver al establecimiento
+        </a>
+    </div>
+</div>
+{% endblock %}
