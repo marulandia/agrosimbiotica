@@ -356,6 +356,40 @@ document.addEventListener("DOMContentLoaded", () => {
   // 5) Cargar JSONs y arrancar
   // -----------------------------
   (async function initAll() {
+    // --- NUEVO: Preselección de región, provincia, comuna y rol en edición ---
+    // 1. Preseleccionar región, provincia, comuna si existen valores
+    const regionHidden = document.querySelector("#id_region");
+    const provinciaHidden = document.querySelector("#id_provincia");
+    const comunaHidden = document.querySelector("#id_comuna");
+    if (regionSelect && regionHidden && regionHidden.value) {
+      regionSelect.value = regionHidden.value;
+      // Disparar cambio para poblar provincias
+      if (typeof window.ESTRUCTURA_TERRITORIAL_JSON !== 'undefined') {
+        safeFetchJson(window.ESTRUCTURA_TERRITORIAL_JSON, "estructura_territorial").then(data => {
+          if (!data) return;
+          populateProvincias(data, regionSelect.value);
+          if (provinciaSelect && provinciaHidden && provinciaHidden.value) {
+            provinciaSelect.value = provinciaHidden.value;
+            populateComunas(data, regionSelect.value, provinciaSelect.value);
+            if (comunaSelect && comunaHidden && comunaHidden.value) {
+              comunaSelect.value = comunaHidden.value;
+            }
+          }
+        });
+      }
+    }
+
+    // 2. Preseleccionar rol principal y secundario si existen
+    const rolSelectEl = document.getElementById("id_rol");
+    const rolHidden = document.querySelector("#id_rol");
+    if (rolSelectEl && rolHidden && rolHidden.value) {
+      rolSelectEl.value = rolHidden.value;
+    }
+    const rolSecundarioSelectEl = document.getElementById("id_rol_secundario");
+    const rolSecundarioHidden = document.querySelector("#id_rol_secundario");
+    if (rolSecundarioSelectEl && rolSecundarioHidden && rolSecundarioHidden.value) {
+      rolSecundarioSelectEl.value = rolSecundarioHidden.value;
+    }
 
     // Económico
     const economicoData = await safeFetchJson(window.ESTRUCTURA_ECONOMICA_JSON, "ECONOMICO");
