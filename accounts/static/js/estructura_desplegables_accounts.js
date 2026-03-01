@@ -443,6 +443,22 @@ document.addEventListener("DOMContentLoaded", () => {
     // Pre-poblar checkboxes si hay datos existentes (para edición)
     preloadExistingActividades();
 
+    // --- NUEVO: Preselección de macrosector, sectorial y actividades en edición ---
+    // 1. Preseleccionar macrosector si hay valor oculto
+    if (macrosectorSelect && macrosectorHidden && macrosectorHidden.value) {
+      macrosectorSelect.value = macrosectorHidden.value;
+      // Disparar cambio para poblar sectorial y actividades
+      onMacrosectorChange();
+    }
+
+    // 2. Preseleccionar sectorial si hay valor oculto (después de poblar macrosector)
+    if (sectorialSelect && sectorialHidden && sectorialHidden.value) {
+      sectorialSelect.value = sectorialHidden.value;
+      // Disparar cambio para poblar actividades
+      onSectorialChange();
+    }
+
+    // 3. Las actividades se marcan automáticamente por markExistingCheckboxes()
 
   })();
 });
