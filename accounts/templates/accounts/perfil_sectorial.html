@@ -56,24 +56,37 @@
                                         {% endfor %}
                                     </select>
                                 {% elif field.type == "multiselect" %}
-                                    <select name="{{ field.name }}" class="form-select">
-                                        <option value="">Seleccione...</option>
+                                    <div>
                                         {% for choice in field.choices %}
-                                            <option value="{{ choice }}"
-                                                {% if section_data|get_item:field.name == choice %}selected{% endif %}
-                                            >
-                                                {{ choice }}
-                                            </option>
+                                            <div class="form-check">
+                                                <input type="checkbox"
+                                                       name="{{ field.name }}"
+                                                       value="{{ choice }}"
+                                                       class="form-check-input"
+                                                       id="{{ field.name }}_{{ forloop.counter }}"
+                                                       {% if section_data|get_item:field.name and choice in section_data|get_item:field.name %}checked{% endif %}>
+                                                <label class="form-check-label" for="{{ field.name }}_{{ forloop.counter }}">{{ choice }}</label>
+                                            </div>
                                         {% endfor %}
-                                    </select>
+                                    </div>
                                 {% elif field.type == "checkbox" %}
-                                    <div class="form-check">
-                                        <input type="checkbox"
+                                    <div class="form-check form-check-inline">
+                                        <input type="radio"
                                                name="{{ field.name }}"
+                                               value="True"
                                                class="form-check-input"
-                                               {% if section_data|get_item:field.name %}
-                                                   checked
-                                               {% endif %}>
+                                               id="{{ field.name }}_si"
+                                               {% if section_data|get_item:field.name is True %}checked{% endif %}>
+                                        <label class="form-check-label" for="{{ field.name }}_si">Sí</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input type="radio"
+                                               name="{{ field.name }}"
+                                               value="False"
+                                               class="form-check-input"
+                                               id="{{ field.name }}_no"
+                                               {% if section_data|get_item:field.name is False %}checked{% endif %}>
+                                        <label class="form-check-label" for="{{ field.name }}_no">No</label>
                                     </div>
                                 {% endif %}
                             {% endwith %}
