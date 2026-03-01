@@ -55,17 +55,7 @@
       </div>
     </div>
 
-    <!-- ROL -->
-    <div class="mb-3">
-      <label for="id_rol" class="form-label">Rol principal <span class="text-danger">*</span></label>
-      {{ form.rol }}
-    </div>
-
-    <!-- Rol otro -->
-    <div class="mb-3" id="rol_otro_block" style="display:none;">
-      <label for="id_rol_otro" class="form-label">Especificar si rol es "Otro"</label>
-      {{ form.rol_otro }}
-    </div>
+    <!-- Eliminado campo de rol principal y rol_otro, ahora van en el paso de Perfil Agrícola -->
 
     <!-- ESTRUCTURA ECONÓMICA -->
     <div class="mb-3">
@@ -133,16 +123,7 @@
 
 <script>
   document.addEventListener('DOMContentLoaded', function() {
-    // Mostrar "rol_otro" si el rol actual es "otro"
-    const rolSelect = document.getElementById('id_rol');
-    const rolOtroBlock = document.getElementById('rol_otro_block');
-    if (rolSelect && rolOtroBlock) {
-      function updateRolOtroVisibility() {
-        rolOtroBlock.style.display = rolSelect.value === 'otro' ? '' : 'none';
-      }
-      rolSelect.addEventListener('change', updateRolOtroVisibility);
-      updateRolOtroVisibility();
-    }
+    // Eliminado JS de visibilidad de rol_otro, ahora va en el paso de Perfil Agrícola
 
     // Pre-seleccionar valores actuales de la empresa
     setTimeout(function() {

@@ -171,7 +171,6 @@ def crear_empresa(request):
                 empresa = form.save(commit=False)
                 empresa.user = request.user
                 empresa.rol = form.cleaned_data.get('rol')
-                empresa.rol_otro = form.cleaned_data.get('rol_otro') if form.cleaned_data.get('rol') == 'otro' else ''
                 empresa.macrosector = form.cleaned_data.get('macrosector')
                 # Parsear actividades económicas (arrays JSON)
                 actividades_economicas = request.POST.get('actividades_economicas', '[]')

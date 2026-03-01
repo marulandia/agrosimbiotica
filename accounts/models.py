@@ -98,6 +98,10 @@ class EmpresaProfile(models.Model):
         return self.empresa
 
 class Establecimiento(models.Model):
+    macrosector = models.CharField(max_length=100, blank=True, null=True, verbose_name="Macrosector")
+    sectorial = models.CharField(max_length=200, blank=True, null=True, verbose_name="Sectorial")
+    actividades_economicas = models.JSONField(blank=True, null=True, default=list, verbose_name="Actividades económicas")
+    actividad_economica_codigos = models.JSONField(blank=True, null=True, default=list, verbose_name="Códigos actividades económicas")
     TIPO_ESTABLECIMIENTO_CHOICES = [
         ("casa_matriz", "Casa Matriz"),
         ("planta_produccion", "Planta de producción"),

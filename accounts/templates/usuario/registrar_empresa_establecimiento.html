@@ -12,6 +12,17 @@
         <h4>Registrar establecimiento</h4>
         <form method="post">
             {% csrf_token %}
+            <!-- Renderizar campos clave de Establecimiento explícitamente para mejor control -->
+            {{ form_establecimiento.nombre.label_tag }} {{ form_establecimiento.nombre }}<br>
+            {{ form_establecimiento.tipo.label_tag }} {{ form_establecimiento.tipo }}<br>
+            {{ form_establecimiento.macrosector.label_tag }} {{ form_establecimiento.macrosector }}<br>
+            {{ form_establecimiento.sectorial.label_tag }} {{ form_establecimiento.sectorial }}<br>
+            {{ form_establecimiento.actividades_economicas.label_tag }} {{ form_establecimiento.actividades_economicas }}<br>
+            {{ form_establecimiento.actividad_economica_codigos.label_tag }} {{ form_establecimiento.actividad_economica_codigos }}<br>
+            {{ form_establecimiento.rol.label_tag }} {{ form_establecimiento.rol }}<br>
+            {{ form_establecimiento.rol_otro.label_tag }} {{ form_establecimiento.rol_otro }}<br>
+            {{ form_establecimiento.roles_secundarios.label_tag }} {{ form_establecimiento.roles_secundarios }}<br>
+            <!-- Otros campos -->
             {{ form_establecimiento.as_p }}
             <button type="submit" class="btn btn-success">Guardar establecimiento</button>
         </form>

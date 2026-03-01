@@ -11,7 +11,7 @@
                     <option value="">-- Selecciona --</option>
                     {% for est in establecimientos %}
                         <option value="{{ est.id }}" {% if est == establecimiento_seleccionado %}selected{% endif %}>
-                            {{ est.nombre_establecimiento }}
+                            {{ est.nombre_establecimiento|default:est.nombre }}
                         </option>
                     {% endfor %}
                 </select>
@@ -22,7 +22,7 @@
     {% if establecimiento_seleccionado %}
         <div class="card shadow">
             <div class="card-header bg-primary text-white">
-                <h4 class="mb-0">Diagnósticos de: {{ establecimiento_seleccionado.nombre_establecimiento }}</h4>
+                <h4 class="mb-0">Diagnósticos de: {{ establecimiento_seleccionado.nombre_establecimiento|default:establecimiento_seleccionado.nombre }}</h4>
             </div>
             <div class="card-body">
                 {% if diagnosticos %}

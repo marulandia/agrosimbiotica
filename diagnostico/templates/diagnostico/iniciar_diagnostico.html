@@ -26,7 +26,7 @@
                                 <option value="" disabled selected>Selecciona...</option>
                                 {% for est in establecimientos %}
                                     <option value="{{ est.id }}">
-                                        {{ est.nombre_establecimiento }} - {{ est.get_tipo_establecimiento_display }} ({{ est.comuna }})
+                                        {{ est.nombre_establecimiento|default:est.nombre }} - {{ est.get_tipo_establecimiento_display }} ({{ est.comuna }})
                                     </option>
                                 {% endfor %}
                             </select>

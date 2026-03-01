@@ -47,48 +47,10 @@
     </div>
 
     <div class="mb-3">
-      <label for="{{ form.rol.id_for_label }}">Rol principal:</label>
-      {{ form.rol }}
-      {{ form.rol.errors }}
-    </div>
+    <!-- Eliminado campo de rol principal y rol_otro, ahora van en el paso de Perfil Agrícola -->
 
-    {% if form.rol_otro %}
-    <div class="mb-3" id="wrap-rol-otro">
-      <label for="{{ form.rol_otro.id_for_label }}">Otro rol:</label>
-      {{ form.rol_otro }}
-      {{ form.rol_otro.errors }}
-    </div>
-    {% endif %}
-
-    <hr>
-
-    <div class="mb-3">
-      <label for="id_macrosector">Macrosector <span class="text-danger">*</span></label>
-      <select id="id_macrosector" name="macrosector" class="form-control" required>
-        <option value="" selected disabled>Selecciona un macrosector</option>
-        <!-- Opciones se llenan dinámicamente por JS -->
-      </select>
-      {% if form.macrosector.errors %}{{ form.macrosector.errors }}{% endif %}
-    </div>
-
-    <div class="mb-3">
-      <label for="id_sectorial">Sectorial</label>
-      <select id="id_sectorial" name="sectorial" class="form-control" required disabled>
-        <option value="" selected disabled>Selecciona un sectorial</option>
-        <!-- Opciones se llenan dinámicamente por JS -->
-      </select>
-      {% if form.sectorial.errors %}{{ form.sectorial.errors }}{% endif %}
-    </div>
-
-    <div class="mb-3">
-      <label>Actividades económicas</label>
-      <p class="helptext">Selecciona todas las actividades que realiza la empresa.</p>
-      <div id="actividades-checkboxes" style="display: flex; flex-direction: column; gap: .25rem;"></div>
-      {% if form.actividades_economicas %}{{ form.actividades_economicas }}{% endif %}
-      {% if form.actividad_economica_codigos %}{{ form.actividad_economica_codigos }}{% endif %}
-    </div>
-
-    <hr>
+    <!-- Campos de estructura económica y roles se movieron al formulario de Establecimiento -->
+    <!-- Aquí solo van los datos básicos de la empresa -->
 
     <div class="mb-3">
       <label for="id_region">Región</label>
