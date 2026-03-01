@@ -127,6 +127,27 @@ document.addEventListener("DOMContentLoaded", () => {
     safeFetchJson(window.ESTRUCTURA_TERRITORIAL_JSON, "estructura_territorial").then(data => {
       if (!data) return;
       populateRegiones(data);
+
+      // --- Preselección en modo edición ---
+      // Leer valores actuales de los selects (ya puestos por Django)
+      const regionValue = regionSelect.value;
+      const provinciaValue = provinciaSelect.value;
+      const comunaValue = comunaSelect.value;
+
+      if (regionValue) {
+        regionSelect.value = regionValue;
+        populateProvincias(data, regionValue);
+        provinciaSelect.disabled = false;
+        if (provinciaValue) {
+          provinciaSelect.value = provinciaValue;
+          populateComunas(data, regionValue, provinciaValue);
+          comunaSelect.disabled = false;
+          if (comunaValue) {
+            comunaSelect.value = comunaValue;
+          }
+        }
+      }
+
       regionSelect.addEventListener("change", function () {
         populateProvincias(data, regionSelect.value);
         provinciaSelect.value = "";
