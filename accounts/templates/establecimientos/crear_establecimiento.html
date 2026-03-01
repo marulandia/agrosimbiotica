@@ -37,6 +37,24 @@
             <label for="id_rol_secundario" class="form-label">Rol secundario (si aplica):</label>
             {{ form.rol_secundario }}
         </div>
+
+        <!-- NUEVO: Selección de macrosector, sectorial y actividades económicas -->
+        <div class="mb-3">
+            <label for="id_macrosector" class="form-label">Macrosector económico:</label>
+            <select id="id_macrosector" name="macrosector" class="form-select" required></select>
+            {{ form.macrosector }} <!-- hidden, para fallback/JS -->
+        </div>
+        <div class="mb-3">
+            <label for="id_sectorial" class="form-label">Sectorial:</label>
+            <select id="id_sectorial" name="sectorial" class="form-select"></select>
+            {{ form.sectorial }} <!-- hidden, para fallback/JS -->
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Actividades económicas:</label>
+            <div id="actividades-checkboxes" class="border rounded p-2" style="min-height:40px;"></div>
+            {{ form.actividades_economicas }} <!-- hidden, para fallback/JS -->
+            {{ form.actividad_economica_codigos }} <!-- hidden, para fallback/JS -->
+        </div>
         <div class="d-flex gap-2 mt-3">
             <button type="submit" class="btn btn-success flex-fill">Guardar</button>
             {% if empresa_id %}
@@ -51,6 +69,7 @@
 <script src="{% static 'js/estructura_desplegables_accounts.js' %}"></script>
 <script>
 window.ESTRUCTURA_TERRITORIAL_JSON = '{% static "data/estructura_territorial.json" %}';
+window.ESTRUCTURA_ECONOMICA_JSON = '{% static "data/estructura_economica.json" %}';
 
 document.addEventListener('DOMContentLoaded', function() {
     // Inicializar selects dependientes de región, provincia, comuna
