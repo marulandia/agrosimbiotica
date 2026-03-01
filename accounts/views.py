@@ -442,7 +442,7 @@ def crear_establecimiento(request, empresa_pk):
             establecimiento = form.save(commit=False)
             establecimiento.empresa = empresa
             establecimiento.save()
-            messages.success(request, f'Establecimiento "{establecimiento.nombre_establecimiento}" creado exitosamente.')
+            messages.success(request, 'Sus datos se han guardado con éxito.')
             return redirect('usuarios:perfil_empresa', pk=empresa.pk)
     else:
         form = EstablecimientoForm()
@@ -570,7 +570,7 @@ def crear_empresa(request):
                     provincia=empresa.provincia,
                     tipo_establecimiento="Principal"
                 )
-                messages.success(request, 'EMPRESA CREADA CON ÉXITO')
+                messages.success(request, 'Sus datos se han guardado con éxito.')
                 logger.info(f"[crear_empresa] Empresa creada: {empresa.empresa}")
                 logger.info(f"[crear_empresa] Tiempo de ejecución: {time.time() - start_time:.2f}s")
                 return redirect('usuarios:perfil_usuario')  # Redirigir a perfil de usuario para ver todas las empresas
