@@ -452,7 +452,7 @@ Reutilización, reciclaje, compostaje, valorización energética, vertedero, alm
 
 ## Contacto
 
-Para preguntas o soporte, contactar a [tu-email@ejemplo.com]
+Para preguntas o soporte, contactar a Maru
 
 ---
 
