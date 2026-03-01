@@ -357,9 +357,20 @@ class EstablecimientoForm(forms.ModelForm):
         }
 
     def clean(self):
+        import json
         cleaned_data = super().clean()
         rol = cleaned_data.get('rol')
         rol_secundario = cleaned_data.get('rol_secundario')
         # No permitir que el secundario sea igual al principal
         if rol_secundario and rol_secundario == rol:
             self.add_error('rol_secundario', 'El rol secundario debe ser diferente al principal.')
+
+        # Parsear los campos JSON ocultos
+        for field in ['actividades_economicas', 'actividad_economica_codigos']:
+            val = cleaned_data.get(field)
+            if val and isinstance(val, str):
+                try:
+                    cleaned_data[field] = json.loads(val)
+                except Exception:
+                    cleaned_data[field] = []
+        return cleaned_data
