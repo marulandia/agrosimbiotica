@@ -17,6 +17,7 @@ from django.contrib.auth.models import User
 from django.forms import modelformset_factory, formset_factory
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
+from django.views.decorators.http import require_http_methods
 from django.views.generic import CreateView, DetailView
 
 from .models import (
@@ -35,6 +36,7 @@ from .models import (
     PerfilAcuicultura,
     ProduccionAnualEstablecimiento,
     SECTORIAL_PERFIL_MAP,
+    PerfilSectorial,
 )
 from .forms import (
     CampaniaAgricolaForm,
@@ -53,6 +55,7 @@ from .forms import (
     ProduccionAnualEstablecimientoForm,
     UserRegisterForm,
 )
+from .sectorial_schemas import get_schema_por_sectorial
 
 logger = logging.getLogger(__name__)
 
@@ -376,8 +379,8 @@ def eliminar_establecimiento(request, establecimiento_id):
 # PERFILES ESTRUCTURALES
 # =============================================
 
-class PerfilEstructuralCreateView(CreateView):
-    template_name = "accounts/perfil_estructural_form.html"
+class PerfilSectorialCreateView(CreateView):
+    template_name = "accounts/perfil_sectorial_form.html"
 
     def dispatch(self, request, *args, **kwargs):
         self.perfil = self.kwargs['perfil']
@@ -386,7 +389,7 @@ class PerfilEstructuralCreateView(CreateView):
         self.model = ModelClass
         self.form_class = FormClass
         if ModelClass.objects.filter(establecimiento_id=self.establecimiento_id).exists():
-            return redirect('usuarios:perfil_estructural_detail', perfil=self.perfil, establecimiento_id=self.establecimiento_id)
+            return redirect('usuarios:perfil_sectorial_detail', perfil=self.perfil, establecimiento_id=self.establecimiento_id)
         return super().dispatch(request, *args, **kwargs)
 
     def get_form_class(self):
@@ -397,14 +400,14 @@ class PerfilEstructuralCreateView(CreateView):
         return super().form_valid(form)
 
     def get_success_url(self):
-        return reverse_lazy('usuarios:perfil_estructural_detail', kwargs={
+        return reverse_lazy('usuarios:perfil_sectorial_detail', kwargs={
             'perfil': self.kwargs['perfil'],
             'establecimiento_id': self.object.establecimiento_id,
         })
 
 
-class PerfilEstructuralDetailView(DetailView):
-    template_name = "accounts/perfil_estructural_detail.html"
+class PerfilSectorialDetailView(DetailView):
+    template_name = "accounts/perfil_sectorial_detail.html"
 
     def get_object(self):
         perfil = self.kwargs['perfil']
@@ -413,21 +416,7 @@ class PerfilEstructuralDetailView(DetailView):
         return ModelClass.objects.get(establecimiento_id=establecimiento_id)
 
 
-def perfil_estructural_view(request, establecimiento_id, perfil):
-    establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_id)
-    ModelClass, FormClass = PERFIL_FORM_MAP[perfil]
-    try:
-        instance = getattr(establecimiento, f'{perfil.lower()}')
-    except AttributeError:
-        instance = None
-    if instance:
-        return render(request, 'accounts/perfil_estructural_detail.html', {
-            'perfil': perfil,
-            'obj': instance,
-            'establecimiento': establecimiento,
-        })
-    else:
-        return redirect('usuarios:perfil_estructural_edit', establecimiento_id=establecimiento.id, perfil=perfil)
+
 
 
 class PerfilAgricolaCreateView(CreateView):
@@ -462,7 +451,7 @@ class PerfilAgricolaDetailView(DetailView):
         return PerfilAgricola.objects.get(establecimiento_id=establecimiento_id)
 
 
-def perfil_estructural_edit(request, establecimiento_id, perfil):
+def perfil_sectorial_edit(request, establecimiento_id, perfil):
     establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_id)
     ModelClass, FormClass = PERFIL_FORM_MAP[perfil]
     instance = getattr(establecimiento, f'{perfil.lower()}', None)
@@ -473,24 +462,24 @@ def perfil_estructural_edit(request, establecimiento_id, perfil):
             obj.establecimiento = establecimiento
             obj.save()
             messages.success(request, f'{perfil} guardado correctamente.')
-            return redirect('usuarios:perfil_estructural', establecimiento_id=establecimiento.id, perfil=perfil)
+            return redirect('usuarios:perfil_sectorial', establecimiento_id=establecimiento.id, perfil=perfil)
     else:
         form = FormClass(instance=instance)
-    return render(request, 'accounts/perfil_estructural_form.html', {
+    return render(request, 'accounts/perfil_sectorial_form.html', {
         'form': form,
         'perfil': perfil,
         'establecimiento': establecimiento,
     })
 
 
-def perfil_estructural_delete(request, establecimiento_id, perfil):
+def perfil_sectorial_delete(request, establecimiento_id, perfil):
     establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_id)
     ModelClass, _ = PERFIL_FORM_MAP[perfil]
     instance = getattr(establecimiento, f'{perfil.lower()}', None)
     if instance:
         instance.delete()
         messages.success(request, f'{perfil} eliminado.')
-    return redirect('usuarios:perfil_estructural', establecimiento_id=establecimiento.id, perfil=perfil)
+    return redirect('usuarios:perfil_sectorial', establecimiento_id=establecimiento.id, perfil=perfil)
 
 
 # =============================================
@@ -742,3 +731,44 @@ def campania_agricola_wizard(request):
         campania = CampaniaAgricola.objects.get(id=campania_id)
         context.update({'campania': campania})
         return render(request, 'accounts/campania_agricola/paso7_resumen.html', context)
+
+
+@require_http_methods(["GET", "POST"])
+def perfil_sectorial_view(request, establecimiento_id):
+    establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_id)
+    sectorial = (establecimiento.sectorial or '').lower()
+    schema = get_schema_por_sectorial(sectorial)
+    if not schema:
+        return render(request, "accounts/perfil_sectorial_no_schema.html", {"sectorial": sectorial, "establecimiento": establecimiento})
+
+    try:
+        perfil = PerfilSectorial.objects.get(establecimiento=establecimiento)
+    except PerfilSectorial.DoesNotExist:
+        perfil = None
+
+    if request.method == "POST":
+        data = request.POST.dict()
+        data.pop("csrfmiddlewaretoken", None)
+        # Manejo multiselect: convierte listas de string a listas reales
+        for section in schema["sections"]:
+            for field in section["fields"]:
+                if field["type"] == "multiselect":
+                    value = request.POST.getlist(field["name"])
+                    data[field["name"]] = value
+        # Validar sectorial coherente
+        if establecimiento.sectorial and establecimiento.sectorial.lower() != sectorial:
+            return render(request, "accounts/perfil_sectorial_error.html", {"msg": "Sectorial inconsistente", "establecimiento": establecimiento})
+        perfil, _ = PerfilSectorial.objects.update_or_create(
+            establecimiento=establecimiento,
+            defaults={"sectorial": sectorial, "data": data}
+        )
+        return redirect(reverse("usuarios:perfil_sectorial", args=[establecimiento.id]))
+
+    initial = perfil.data if perfil else {}
+    return render(request, "accounts/perfil_sectorial.html", {
+        "establecimiento": establecimiento,
+        "schema": schema,
+        "sectorial": sectorial,
+        "perfil": perfil,
+        "initial": initial
+    })

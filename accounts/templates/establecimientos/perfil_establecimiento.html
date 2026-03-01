@@ -1,5 +1,7 @@
 {% extends 'home/base.html' %}
 {% load territorial_tags %}
+{% load string_extras %}
+{% load type_extras %}
 {% block title %}Perfil de Establecimiento{% endblock %}
 {% block content %}
 <div class="container mt-5">
@@ -30,9 +32,17 @@
             <p><strong>Dirección:</strong> {{ establecimiento.direccion }}</p>
             
             <div class="mt-3 d-flex flex-wrap gap-2">
-                <a href="{% url 'usuarios:caracterizacion_productiva' establecimiento.id %}" class="btn btn-success">
-                    <i class="bi bi-clipboard-data"></i> Caracterización Productiva
-                </a>
+                {% if establecimiento.perfil_sectorial %}
+                    <a href="{% url 'usuarios:perfil_sectorial' establecimiento.id %}"
+                       class="btn btn-warning">
+                       <i class="bi bi-clipboard-data"></i> Editar Perfil Sectorial
+                    </a>
+                {% else %}
+                    <a href="{% url 'usuarios:perfil_sectorial' establecimiento.id %}"
+                       class="btn btn-primary">
+                       <i class="bi bi-clipboard-data"></i> Completar Perfil Sectorial
+                    </a>
+                {% endif %}
                 <a href="{% url 'usuarios:editar_establecimiento' establecimiento.id %}" class="btn btn-primary">
                     <i class="bi bi-pencil-square"></i> Editar
                 </a>
@@ -71,7 +81,40 @@
         </div>
     </div>
 
-    
+    <!-- Sección: Perfil Sectorial -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">Perfil Sectorial del Establecimiento</div>
+        <div class="card-body">
+            {% if not establecimiento.sectorial %}
+                <div class="alert alert-warning mb-0">
+                    <strong>Sectorial no definido.</strong> Debe definir el sectorial del establecimiento para completar el perfil sectorial.
+                </div>
+            {% elif not establecimiento.perfil_sectorial %}
+                <div class="alert alert-info mb-3">
+                    Perfil sectorial pendiente de completar.
+                </div>
+            {% else %}
+                <ul class="list-group mb-3">
+                    <li class="list-group-item"><strong>Sectorial:</strong> {{ establecimiento.perfil_sectorial.get_sectorial_display }}</li>
+                    {% for key, value in establecimiento.perfil_sectorial.data.items %}
+                        <li class="list-group-item">
+                            <strong>{{ key|capfirst|underscore_to_space }}:</strong>
+                            {% if value|is_list %}
+                                {{ value|join:", " }}
+                            {% else %}
+                                {{ value }}
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+                <div class="text-end">
+                    <a href="{% url 'usuarios:perfil_sectorial' establecimiento.id %}" class="btn btn-warning btn-sm">
+                        Editar Perfil Sectorial
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
 
     <!-- Sección 3: Resumen de ofertas y demandas asociadas -->
     <div class="card mb-4">

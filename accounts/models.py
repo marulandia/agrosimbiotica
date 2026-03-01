@@ -855,3 +855,40 @@ class ResiduoDerivado(models.Model):
     
     def __str__(self):
         return f"{self.tipo_residuo} - {self.get_estado_display()}"
+
+
+class PerfilSectorial(models.Model):
+    SECTORIALES = [
+        ("agricultura", "Agricultura"),
+        ("ganaderia", "Ganadería"),
+        ("caza", "Caza"),
+        ("silvicultura", "Silvicultura"),
+        ("pesca", "Pesca"),
+        ("acuicultura", "Acuicultura"),
+    ]
+
+    establecimiento = models.OneToOneField(
+        "Establecimiento",
+        on_delete=models.CASCADE,
+        related_name="perfil_sectorial"
+    )
+
+    sectorial = models.CharField(
+        max_length=50,
+        choices=SECTORIALES
+    )
+
+    data = models.JSONField(
+        default=dict,
+        blank=True
+    )
+
+    creado_en = models.DateTimeField(auto_now_add=True)
+    actualizado_en = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Perfil Sectorial"
+        verbose_name_plural = "Perfiles Sectoriales"
+
+    def __str__(self):
+        return f"PerfilSectorial - {self.establecimiento} ({self.sectorial})"

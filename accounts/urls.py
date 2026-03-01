@@ -5,12 +5,7 @@ from django.urls import path
 
 from . import views
 from . import views_caracterizacion
-from .views import (
-    PerfilAgricolaCreateView,
-    PerfilAgricolaDetailView,
-    PerfilEstructuralCreateView,
-    PerfilEstructuralDetailView,
-)
+from .views import perfil_sectorial_view
 
 
 app_name = 'usuarios'
@@ -42,14 +37,12 @@ urlpatterns = [
     path('establecimiento/<int:establecimiento_id>/editar/', views.editar_establecimiento, name='editar_establecimiento'),
     path('establecimiento/<int:establecimiento_id>/eliminar/', views.eliminar_establecimiento, name='eliminar_establecimiento'),
 
-    # --- Perfiles estructurales ---
-    path('perfil/<str:perfil>/<int:establecimiento_id>/crear/', PerfilEstructuralCreateView.as_view(), name='perfil_estructural_create'),
-    path('perfil/<str:perfil>/<int:establecimiento_id>/', PerfilEstructuralDetailView.as_view(), name='perfil_estructural_detail'),
-    path('perfil-agricola/<int:establecimiento_id>/crear/', PerfilAgricolaCreateView.as_view(), name='perfil_agricola_create'),
-    path('perfil-agricola/<int:establecimiento_id>/', PerfilAgricolaDetailView.as_view(), name='perfil_agricola_detail'),
-    path('establecimiento/<int:establecimiento_id>/perfil/<str:perfil>/', views.perfil_estructural_view, name='perfil_estructural'),
-    path('establecimiento/<int:establecimiento_id>/perfil/<str:perfil>/editar/', views.perfil_estructural_edit, name='perfil_estructural_edit'),
-    path('establecimiento/<int:establecimiento_id>/perfil/<str:perfil>/eliminar/', views.perfil_estructural_delete, name='perfil_estructural_delete'),
+    # --- Perfil Sectorial (dinámico, único) ---
+    path(
+        "establecimiento/<int:establecimiento_id>/perfil-sectorial/",
+        perfil_sectorial_view,
+        name="perfil_sectorial",
+    ),
 
     # --- Produccion anual ---
     path('establecimiento/<int:establecimiento_id>/produccion/', views.produccion_anual_list, name='produccion_anual_list'),
