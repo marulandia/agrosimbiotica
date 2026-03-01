@@ -46,16 +46,21 @@ def caracterizacion_productiva(request, establecimiento_pk):
     
     # Obtener actividades económicas de la empresa
     actividades = empresa.actividades_economicas or []
-    
+
+    # Validar macrosector: sólo 'A' tiene caracterización productiva
+    if establecimiento.macrosector and establecimiento.macrosector != 'agricultura_ganaderia_silvicultura_pesca':
+        messages.info(request, 'CARACTERIZACIÓN PRODUCTIVA EN CONSTRUCCIÓN para este macrosector.')
+        return redirect('usuarios:perfil_empresa', pk=empresa.pk)
+
     if not actividades:
         messages.warning(request, 'Debes agregar actividades económicas a la empresa primero.')
         return redirect('usuarios:editar_empresa', pk=empresa.pk)
-    
+
     # Obtener caracterizaciones existentes para este establecimiento
     caracterizaciones = CaracterizacionProductiva.objects.filter(
         establecimiento=establecimiento
     )
-    
+
     context = {
         'empresa': empresa,
         'establecimiento': establecimiento,
