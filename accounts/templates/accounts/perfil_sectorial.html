@@ -56,12 +56,11 @@
                                         {% endfor %}
                                     </select>
                                 {% elif field.type == "multiselect" %}
-                                    <select name="{{ field.name }}" class="form-select" multiple>
+                                    <select name="{{ field.name }}" class="form-select">
+                                        <option value="">Seleccione...</option>
                                         {% for choice in field.choices %}
                                             <option value="{{ choice }}"
-                                                {% if section_data|get_item:field.name and choice in section_data|get_item:field.name %}
-                                                    selected
-                                                {% endif %}
+                                                {% if section_data|get_item:field.name == choice %}selected{% endif %}
                                             >
                                                 {{ choice }}
                                             </option>
