@@ -8,15 +8,65 @@
     <h2 class="mb-4">Perfil de Establecimiento</h2>
     <div class="row">
         <!-- Tarjeta: Perfil Sectorial Estructural (dinámico) -->
+        <!-- Tarjeta 1: Información general -->
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-light"><strong>Datos Generales</strong></div>
+                <div class="card-body">
+                    <h4 class="card-title">{{ establecimiento.nombre_establecimiento }}</h4>
+                    <p><strong>Empresa:</strong> {{ establecimiento.empresa.empresa }}</p>
+                    <p><strong>Tipo:</strong> {{ establecimiento.get_tipo_establecimiento_display }}</p>
+                    <p><strong>Región:</strong> {{ establecimiento.region|nombre_region }}</p>
+                    <p><strong>Provincia:</strong> {{ establecimiento.provincia|nombre_provincia }}</p>
+                    <p><strong>Comuna:</strong> {{ establecimiento.comuna|nombre_comuna }}</p>
+                    <p><strong>Dirección:</strong> {{ establecimiento.direccion }}</p>
+                    <div class="mt-3 d-flex flex-wrap gap-2">
+                        <a href="{% url 'usuarios:editar_establecimiento' establecimiento.id %}" class="btn btn-primary btn-sm">
+                            <i class="bi bi-pencil-square"></i> Editar
+                        </a>
+                        <a href="{% url 'usuarios:eliminar_establecimiento' establecimiento.id %}" class="btn btn-danger btn-sm">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Tarjeta 2: Información productiva -->
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white"><strong>Perfil Productivo</strong></div>
+                <div class="card-body">
+                    <p><strong>Macrosector:</strong> {{ macrosector_labels|dict_get:establecimiento.macrosector|default:establecimiento.macrosector }}</p>
+                    <p><strong>Sectorial:</strong> {{ sectorial_labels|dict_get:establecimiento.sectorial|default:establecimiento.sectorial }}</p>
+                    <p><strong>Actividades económicas:</strong>
+                        {% if establecimiento.actividades_economicas %}
+                            <ul>
+                            {% for act in establecimiento.actividades_economicas %}
+                                <li>{{ act }}</li>
+                            {% endfor %}
+                            </ul>
+                        {% else %}
+                            No registradas
+                        {% endif %}
+                    </p>
+                    <div class="mt-3 d-flex flex-wrap gap-2">
+                        <a href="{% url 'usuarios:editar_establecimiento' establecimiento.id %}" class="btn btn-warning btn-sm">
+                            <i class="bi bi-pencil-square"></i> Editar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Tarjeta 3: Actividad Económica (antes Perfil Sectorial Estructural) -->
         <div class="col-md-12">
             <div class="card mb-4">
                 <div class="card-header bg-secondary text-white">
-                    <strong>Perfil Sectorial Estructural</strong>
+                    <strong>PerfilSectorial</strong>
                 </div>
                 <div class="card-body">
                     {% if not establecimiento.sectorial %}
                         <div class="alert alert-warning mb-0">
-                            <strong>Sectorial no definido.</strong> Debe definir el sectorial del establecimiento para completar el perfil sectorial.
+                            <strong>Sectorial no definido.</strong> Debe definir el sectorial del establecimiento para completar el Perfil Sectorial.
                         </div>
                     {% else %}
                         <div class="d-flex flex-wrap gap-2 mb-3">
@@ -49,7 +99,7 @@
                             </ul>
                         {% else %}
                             <div class="alert alert-info mb-0">
-                                Perfil sectorial pendiente de completar.
+                                Actividad económica pendiente de completar.
                             </div>
                         {% endif %}
                     {% endif %}
