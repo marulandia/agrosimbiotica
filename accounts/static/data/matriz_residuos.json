@@ -160,24 +160,4 @@
     "manejo_mortalidad": [
       { "codigo": "peces_muertos", "nombre": "Peces muertos", "descripcion": "Mortalidad natural o sanitaria" }
     ]
-  },
-  "default": {
-    "procesamiento": [
-      { "codigo": "residuos_organicos", "nombre": "Residuos orgánicos", "descripcion": "Residuos de procesamiento" },
-      { "codigo": "envases_materias", "nombre": "Envases de materias primas", "descripcion": "Sacos, cajas, bidones" }
-    ],
-    "envasado": [
-      { "codigo": "carton", "nombre": "Cartón", "descripcion": "Cajas de cartón" },
-      { "codigo": "plasticos", "nombre": "Plásticos", "descripcion": "Film, bolsas" },
-      { "codigo": "vidrio", "nombre": "Vidrio", "descripcion": "Envases de vidrio" }
-    ],
-    "limpieza": [
-      { "codigo": "envases_limpieza", "nombre": "Envases de productos de limpieza", "descripcion": "Bidones, botellas" }
-    ],
-    "mantencion": [
-      { "codigo": "aceites_usados", "nombre": "Aceites usados", "descripcion": "Aceites lubricantes" },
-      { "codigo": "filtros", "nombre": "Filtros", "descripcion": "Filtros de equipos" },
-      { "codigo": "piezas_metal", "nombre": "Piezas metálicas", "descripcion": "Repuestos fuera de uso" }
-    ]
-  }
-}
+  }}

@@ -842,32 +842,14 @@ def campana_sectorial_view(request, establecimiento_id, campana_id=None):
             matriz_residuos = json.load(f)
 
     initial = {}
+    residuos_labores_marcadas = None
     if request.method == "POST":
         data = {}
+        labores_marcadas = set()
         for section in schema["sections"]:
             section_key = section.get("key") or section["name"].lower().replace(" ", "_")
             section_data = {}
-
-            # --- Sección Cultivos ---
-            if section_key == "produccion_cultivos" and especies_cultivos:
-                cultivos_seleccionados = []
-                for categoria in especies_cultivos.get("categorias", []):
-                    for cultivo in categoria.get("especies", []):
-                        cid = cultivo["id"]
-                        checked = request.POST.get(f"cultivo_{cid}_checked")
-                        if checked:
-                            cantidad = request.POST.get(f"cultivo_{cid}_cantidad")
-                            unidad = request.POST.get(f"cultivo_{cid}_unidad")
-                            cultivos_seleccionados.append({
-                                "id": cid,
-                                "nombre": cultivo["nombre"],
-                                "cantidad": cantidad,
-                                "unidad": unidad,
-                            })
-                section_data["cultivos"] = cultivos_seleccionados
-
-            # --- Sección Temporalidad (campos schema + labores x mes) ---
-            elif section_key == "temporalidad":
+            if section_key == "temporalidad":
                 # Campos propios del schema
                 for field in section["fields"]:
                     fname = field["name"]
@@ -891,8 +873,8 @@ def campana_sectorial_view(request, establecimiento_id, campana_id=None):
                                     meses.append(mes)
                             if meses:
                                 temporalidad_labores[labor_id] = meses
+                                labores_marcadas.add((categoria_key, labor['codigo']))
                     section_data["temporalidad_labores"] = temporalidad_labores
-
             # --- Sección Residuos (campos schema + tarjetas matriz) ---
             elif section_key == "residuos":
                 # Campos propios del schema
@@ -931,16 +913,504 @@ def campana_sectorial_view(request, establecimiento_id, campana_id=None):
                     section_data[fname] = value
 
             data[section_key] = section_data
+        # Filtrar residuos a mostrar según labores marcadas
+        if matriz_residuos and labores_marcadas:
+            residuos_labores_marcadas = {}
+            for sector_key, actividades in matriz_residuos.items():
+                for labor_key, residuos in actividades.items():
+                    if (sector_key, labor_key) in labores_marcadas:
+                        residuos_labores_marcadas.setdefault(sector_key, {})[labor_key] = residuos
         # Aquí guardarías la campaña (crear/actualizar)
         # Redirige al perfil del establecimiento
         return redirect(reverse("usuarios:detalle_establecimiento", args=[establecimiento.id]))
-
+    # GET: Renderizar formulario
     return render(request, "accounts/campana_sectorial.html", {
         "establecimiento": establecimiento,
         "schema": schema,
-        "initial": initial,
-        "return_url": reverse("usuarios:detalle_establecimiento", args=[establecimiento.id]),
         "especies_cultivos": especies_cultivos,
         "labores_actividad": labores_actividad,
         "matriz_residuos": matriz_residuos,
+        "residuos_labores_marcadas": residuos_labores_marcadas,
+        "initial": initial,
+        "return_url": reverse("usuarios:detalle_establecimiento", args=[establecimiento.id]),
+    })
+
+
+# =============================================
+# CRUD CAMPAÑA AGRICOLA
+# =============================================
+
+def campania_agricola_wizard(request):
+    paso = int(request.GET.get('paso', 1))
+    context = {'paso': paso}
+
+    # Paso 1: Datos de campania
+    if paso == 1:
+        if request.method == 'POST':
+            form = CampaniaAgricolaForm(request.POST)
+            if form.is_valid():
+                campania = form.save()
+                return redirect(f'?paso=2&campania_id={campania.id}')
+        else:
+            form = CampaniaAgricolaForm()
+        context['form'] = form
+        return render(request, 'accounts/campania_agricola/paso1_cabecera.html', context)
+
+    # Paso 2: Actividad y especies (dinamico desde JSON)
+    if paso == 2:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        especies_json_path = os.path.join(settings.BASE_DIR, 'accounts', 'static', 'data', 'especies_por_actividad.json')
+        with open(especies_json_path, encoding='utf-8') as f:
+            especies_data = json.load(f)
+        actividades = [(k, v['nombre']) for k, v in especies_data.items() if k != 'default']
+        if request.method == 'POST':
+            actividad = request.POST.get('actividad_codigo')
+            especies = request.POST.getlist('especies')
+            campania.actividad_codigo = actividad
+            campania.save()
+            for cod in especies:
+                nombre = next((e['nombre'] for e in especies_data[actividad]['especies'] if e['codigo'] == cod), cod)
+                CampaniaEspecie.objects.create(campania=campania, especie_codigo=cod, especie_nombre=nombre, superficie_ha=0)
+            return redirect(f'?paso=3&campania_id={campania.id}')
+        else:
+            actividad_actual = campania.actividad_codigo or ''
+            especies_opciones = especies_data.get(actividad_actual, {}).get('especies', []) if actividad_actual else []
+        context.update({
+            'campania': campania,
+            'actividades': actividades,
+            'especies_opciones': especies_opciones,
+        })
+        return render(request, 'accounts/campania_agricola/paso2_actividad_especies.html', context)
+
+    # Paso 3: Ficha por especie
+    if paso == 3:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        especies = campania.especies.all()
+        EspecieFormSet = modelformset_factory(CampaniaEspecie, form=CampaniaEspecieForm, extra=0)
+        if request.method == 'POST':
+            formset = EspecieFormSet(request.POST, queryset=especies)
+            if formset.is_valid():
+                formset.save()
+                return redirect(f'?paso=4&campania_id={campania.id}')
+        else:
+            formset = EspecieFormSet(queryset=especies)
+        context.update({'campania': campania, 'formset': formset})
+        return render(request, 'accounts/campania_agricola/paso3_ficha_especie.html', context)
+
+    # Paso 4: Temporalidad por especie
+    if paso == 4:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        especies = campania.especies.all()
+        TemporalidadFormSet = formset_factory(CampaniaEspecieTemporalidadForm, extra=0)
+        initial = []
+        for especie in especies:
+            temp = especie.temporalidades.first()
+            if temp:
+                initial.append({
+                    'mes_inicio_siembra': temp.mes_inicio_siembra,
+                    'mes_inicio_cosecha': temp.mes_inicio_cosecha,
+                    'mes_fin_cosecha': temp.mes_fin_cosecha,
+                    'meses_intensidad': temp.meses_intensidad,
+                    'cosecha_escalonada': temp.cosecha_escalonada,
+                })
+            else:
+                initial.append({})
+        if request.method == 'POST':
+            formset = TemporalidadFormSet(request.POST, initial=initial)
+            if formset.is_valid():
+                for i, form in enumerate(formset):
+                    especie = especies[i]
+                    temp, _ = CampaniaEspecieTemporalidad.objects.get_or_create(especie=especie)
+                    temp.mes_inicio_siembra = form.cleaned_data['mes_inicio_siembra']
+                    temp.mes_inicio_cosecha = form.cleaned_data['mes_inicio_cosecha']
+                    temp.mes_fin_cosecha = form.cleaned_data['mes_fin_cosecha']
+                    temp.meses_intensidad = form.cleaned_data['meses_intensidad']
+                    temp.cosecha_escalonada = form.cleaned_data['cosecha_escalonada']
+                    temp.save()
+                return redirect(f'?paso=5&campania_id={campania.id}')
+        else:
+            formset = TemporalidadFormSet(initial=initial)
+        especie_nombres = [e.especie_nombre for e in especies]
+        context.update({'campania': campania, 'formset': formset, 'especie_nombres': especie_nombres})
+        return render(request, 'accounts/campania_agricola/paso4_temporalidad.html', context)
+
+    # Paso 5: Labores realizadas
+    if paso == 5:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        labores_json_path = os.path.join(settings.BASE_DIR, 'accounts', 'static', 'data', 'labores_por_actividad.json')
+        with open(labores_json_path, encoding='utf-8') as f:
+            labores_data = json.load(f)
+        actividad = campania.actividad_codigo
+        labores_opciones = labores_data.get(actividad, {}).get('labores', [])
+        if request.method == 'POST':
+            labores_seleccionadas = request.POST.getlist('labores')
+            campania.labores.all().delete()
+            for labor in labores_opciones:
+                if labor['codigo'] in labores_seleccionadas:
+                    CampaniaLabor.objects.create(
+                        campania=campania,
+                        labor_codigo=labor['codigo'],
+                        labor_nombre=labor['nombre']
+                    )
+            return redirect(f'?paso=6&campania_id={campania.id}')
+        labores_actuales = set(campania.labores.values_list('labor_codigo', flat=True))
+        context.update({
+            'campania': campania,
+            'labores_opciones': labores_opciones,
+            'labores_actuales': labores_actuales,
+        })
+        return render(request, 'accounts/campania_agricola/paso5_labores.html', context)
+
+    # Paso 6: Residuos por labor
+    if paso == 6:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        matriz_json_path = os.path.join(settings.BASE_DIR, 'accounts', 'static', 'data', 'matriz_residuos.json')
+        with open(matriz_json_path, encoding='utf-8') as f:
+            matriz_data = json.load(f)
+        actividad = campania.actividad_codigo
+        labores = list(campania.labores.all())
+        residuos_por_labor = []
+        for labor in labores:
+            residuos = matriz_data.get(actividad, {}).get(labor.labor_codigo, [])
+            residuos_guardados = {r.residuo_codigo: r for r in campania.residuos.filter(labor_codigo=labor.labor_codigo)}
+            residuos_labor = []
+            for residuo in residuos:
+                r_guardado = residuos_guardados.get(residuo['codigo'])
+                residuos_labor.append({
+                    'codigo': residuo['codigo'],
+                    'nombre': residuo['nombre'],
+                    'descripcion': residuo.get('descripcion', ''),
+                    'generado': r_guardado.generado if r_guardado else False,
+                    'cantidad': r_guardado.cantidad if r_guardado else '',
+                    'unidad': r_guardado.unidad if r_guardado else '',
+                    'periodicidad': r_guardado.periodicidad if r_guardado else '',
+                    'metodo_estimacion': r_guardado.metodo_estimacion if r_guardado else '',
+                    'ler_codigo': r_guardado.ler_codigo if r_guardado else '',
+                    'ler_descripcion': r_guardado.ler_descripcion if r_guardado else '',
+                })
+            residuos_por_labor.append({'labor': labor, 'residuos': residuos_labor})
+        if request.method == 'POST':
+            campania.residuos.all().delete()
+            for labor in labores:
+                residuos = matriz_data.get(actividad, {}).get(labor.labor_codigo, [])
+                for residuo in residuos:
+                    codigo = residuo['codigo']
+                    generado = request.POST.get(f'generado_{labor.labor_codigo}_{codigo}') == 'on'
+                    if generado:
+                        CampaniaResiduo.objects.create(
+                            campania=campania,
+                            labor_codigo=labor.labor_codigo,
+                            residuo_codigo=codigo,
+                            residuo_nombre=residuo['nombre'],
+                            generado=generado,
+                            cantidad=request.POST.get(f'cantidad_{labor.labor_codigo}_{codigo}') or None,
+                            unidad=request.POST.get(f'unidad_{labor.labor_codigo}_{codigo}') or '',
+                            periodicidad=request.POST.get(f'periodicidad_{labor.labor_codigo}_{codigo}') or '',
+                            metodo_estimacion=request.POST.get(f'metodo_estimacion_{labor.labor_codigo}_{codigo}') or '',
+                            ler_codigo=request.POST.get(f'ler_codigo_{labor.labor_codigo}_{codigo}') or '',
+                            ler_descripcion=request.POST.get(f'ler_descripcion_{labor.labor_codigo}_{codigo}') or '',
+                        )
+            return redirect(f'?paso=7&campania_id={campania.id}')
+        context.update({'campania': campania, 'residuos_por_labor': residuos_por_labor})
+        return render(request, 'accounts/campania_agricola/paso6_residuos.html', context)
+
+    # Paso 7: Resumen
+    if paso == 7:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        context.update({'campania': campania})
+        return render(request, 'accounts/campania_agricola/paso7_resumen.html', context)
+
+
+@require_http_methods(["GET", "POST"])
+def perfil_sectorial_view(request, establecimiento_id):
+    establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_id)
+    sectorial = (establecimiento.sectorial or '').lower()
+    schema = get_schema_por_sectorial(sectorial)
+    if not schema:
+        return render(request, "accounts/perfil_sectorial_no_schema.html", {"sectorial": sectorial, "establecimiento": establecimiento})
+
+    try:
+        perfil = PerfilSectorial.objects.get(establecimiento=establecimiento)
+    except PerfilSectorial.DoesNotExist:
+        perfil = None
+
+    if request.method == "POST":
+        # Agrupar datos por sección (según schema)
+        data = {}
+        for section in schema["sections"]:
+            section_key = section.get("key") or section["name"].lower().replace(" ", "_")
+            section_data = {}
+            for field in section["fields"]:
+                fname = field["name"]
+                if field["type"] == "multiselect":
+                    value = request.POST.getlist(fname)
+                elif field["type"] == "checkbox":
+                    value = request.POST.get(fname) == "on"
+                else:
+                    value = request.POST.get(fname)
+                section_data[fname] = value
+            data[section_key] = section_data
+        # Validar sectorial coherente
+        if establecimiento.sectorial and establecimiento.sectorial.lower() != sectorial:
+            return render(request, "accounts/perfil_sectorial_error.html", {"msg": "Sectorial inconsistente", "establecimiento": establecimiento})
+        perfil, _ = PerfilSectorial.objects.update_or_create(
+            establecimiento=establecimiento,
+            defaults={"sectorial": sectorial, "data": data}
+        )
+        return redirect(reverse("usuarios:perfil_sectorial", args=[establecimiento.id]))
+
+    initial = perfil.data if perfil else {}
+    return render(request, "accounts/perfil_sectorial.html", {
+        "establecimiento": establecimiento,
+        "schema": schema,
+        "sectorial": sectorial,
+        "perfil": perfil,
+        "initial": initial,
+        "establecimiento_id": establecimiento.id,
+    })
+
+
+# =============================================
+# CRUD CAMPAÑA AGRICOLA
+# =============================================
+
+def campania_agricola_wizard(request):
+    paso = int(request.GET.get('paso', 1))
+    context = {'paso': paso}
+
+    # Paso 1: Datos de campania
+    if paso == 1:
+        if request.method == 'POST':
+            form = CampaniaAgricolaForm(request.POST)
+            if form.is_valid():
+                campania = form.save()
+                return redirect(f'?paso=2&campania_id={campania.id}')
+        else:
+            form = CampaniaAgricolaForm()
+        context['form'] = form
+        return render(request, 'accounts/campania_agricola/paso1_cabecera.html', context)
+
+    # Paso 2: Actividad y especies (dinamico desde JSON)
+    if paso == 2:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        especies_json_path = os.path.join(settings.BASE_DIR, 'accounts', 'static', 'data', 'especies_por_actividad.json')
+        with open(especies_json_path, encoding='utf-8') as f:
+            especies_data = json.load(f)
+        actividades = [(k, v['nombre']) for k, v in especies_data.items() if k != 'default']
+        if request.method == 'POST':
+            actividad = request.POST.get('actividad_codigo')
+            especies = request.POST.getlist('especies')
+            campania.actividad_codigo = actividad
+            campania.save()
+            for cod in especies:
+                nombre = next((e['nombre'] for e in especies_data[actividad]['especies'] if e['codigo'] == cod), cod)
+                CampaniaEspecie.objects.create(campania=campania, especie_codigo=cod, especie_nombre=nombre, superficie_ha=0)
+            return redirect(f'?paso=3&campania_id={campania.id}')
+        else:
+            actividad_actual = campania.actividad_codigo or ''
+            especies_opciones = especies_data.get(actividad_actual, {}).get('especies', []) if actividad_actual else []
+        context.update({
+            'campania': campania,
+            'actividades': actividades,
+            'especies_opciones': especies_opciones,
+        })
+        return render(request, 'accounts/campania_agricola/paso2_actividad_especies.html', context)
+
+    # Paso 3: Ficha por especie
+    if paso == 3:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        especies = campania.especies.all()
+        EspecieFormSet = modelformset_factory(CampaniaEspecie, form=CampaniaEspecieForm, extra=0)
+        if request.method == 'POST':
+            formset = EspecieFormSet(request.POST, queryset=especies)
+            if formset.is_valid():
+                formset.save()
+                return redirect(f'?paso=4&campania_id={campania.id}')
+        else:
+            formset = EspecieFormSet(queryset=especies)
+        context.update({'campania': campania, 'formset': formset})
+        return render(request, 'accounts/campania_agricola/paso3_ficha_especie.html', context)
+
+    # Paso 4: Temporalidad por especie
+    if paso == 4:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        especies = campania.especies.all()
+        TemporalidadFormSet = formset_factory(CampaniaEspecieTemporalidadForm, extra=0)
+        initial = []
+        for especie in especies:
+            temp = especie.temporalidades.first()
+            if temp:
+                initial.append({
+                    'mes_inicio_siembra': temp.mes_inicio_siembra,
+                    'mes_inicio_cosecha': temp.mes_inicio_cosecha,
+                    'mes_fin_cosecha': temp.mes_fin_cosecha,
+                    'meses_intensidad': temp.meses_intensidad,
+                    'cosecha_escalonada': temp.cosecha_escalonada,
+                })
+            else:
+                initial.append({})
+        if request.method == 'POST':
+            formset = TemporalidadFormSet(request.POST, initial=initial)
+            if formset.is_valid():
+                for i, form in enumerate(formset):
+                    especie = especies[i]
+                    temp, _ = CampaniaEspecieTemporalidad.objects.get_or_create(especie=especie)
+                    temp.mes_inicio_siembra = form.cleaned_data['mes_inicio_siembra']
+                    temp.mes_inicio_cosecha = form.cleaned_data['mes_inicio_cosecha']
+                    temp.mes_fin_cosecha = form.cleaned_data['mes_fin_cosecha']
+                    temp.meses_intensidad = form.cleaned_data['meses_intensidad']
+                    temp.cosecha_escalonada = form.cleaned_data['cosecha_escalonada']
+                    temp.save()
+                return redirect(f'?paso=5&campania_id={campania.id}')
+        else:
+            formset = TemporalidadFormSet(initial=initial)
+        especie_nombres = [e.especie_nombre for e in especies]
+        context.update({'campania': campania, 'formset': formset, 'especie_nombres': especie_nombres})
+        return render(request, 'accounts/campania_agricola/paso4_temporalidad.html', context)
+
+    # Paso 5: Labores realizadas
+    if paso == 5:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        labores_json_path = os.path.join(settings.BASE_DIR, 'accounts', 'static', 'data', 'labores_por_actividad.json')
+        with open(labores_json_path, encoding='utf-8') as f:
+            labores_data = json.load(f)
+        actividad = campania.actividad_codigo
+        labores_opciones = labores_data.get(actividad, {}).get('labores', [])
+        if request.method == 'POST':
+            labores_seleccionadas = request.POST.getlist('labores')
+            campania.labores.all().delete()
+            for labor in labores_opciones:
+                if labor['codigo'] in labores_seleccionadas:
+                    CampaniaLabor.objects.create(
+                        campania=campania,
+                        labor_codigo=labor['codigo'],
+                        labor_nombre=labor['nombre']
+                    )
+            return redirect(f'?paso=6&campania_id={campania.id}')
+        labores_actuales = set(campania.labores.values_list('labor_codigo', flat=True))
+        context.update({
+            'campania': campania,
+            'labores_opciones': labores_opciones,
+            'labores_actuales': labores_actuales,
+        })
+        return render(request, 'accounts/campania_agricola/paso5_labores.html', context)
+
+    # Paso 6: Residuos por labor
+    if paso == 6:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        matriz_json_path = os.path.join(settings.BASE_DIR, 'accounts', 'static', 'data', 'matriz_residuos.json')
+        with open(matriz_json_path, encoding='utf-8') as f:
+            matriz_data = json.load(f)
+        actividad = campania.actividad_codigo
+        labores = list(campania.labores.all())
+        residuos_por_labor = []
+        for labor in labores:
+            residuos = matriz_data.get(actividad, {}).get(labor.labor_codigo, [])
+            residuos_guardados = {r.residuo_codigo: r for r in campania.residuos.filter(labor_codigo=labor.labor_codigo)}
+            residuos_labor = []
+            for residuo in residuos:
+                r_guardado = residuos_guardados.get(residuo['codigo'])
+                residuos_labor.append({
+                    'codigo': residuo['codigo'],
+                    'nombre': residuo['nombre'],
+                    'descripcion': residuo.get('descripcion', ''),
+                    'generado': r_guardado.generado if r_guardado else False,
+                    'cantidad': r_guardado.cantidad if r_guardado else '',
+                    'unidad': r_guardado.unidad if r_guardado else '',
+                    'periodicidad': r_guardado.periodicidad if r_guardado else '',
+                    'metodo_estimacion': r_guardado.metodo_estimacion if r_guardado else '',
+                    'ler_codigo': r_guardado.ler_codigo if r_guardado else '',
+                    'ler_descripcion': r_guardado.ler_descripcion if r_guardado else '',
+                })
+            residuos_por_labor.append({'labor': labor, 'residuos': residuos_labor})
+        if request.method == 'POST':
+            campania.residuos.all().delete()
+            for labor in labores:
+                residuos = matriz_data.get(actividad, {}).get(labor.labor_codigo, [])
+                for residuo in residuos:
+                    codigo = residuo['codigo']
+                    generado = request.POST.get(f'generado_{labor.labor_codigo}_{codigo}') == 'on'
+                    if generado:
+                        CampaniaResiduo.objects.create(
+                            campania=campania,
+                            labor_codigo=labor.labor_codigo,
+                            residuo_codigo=codigo,
+                            residuo_nombre=residuo['nombre'],
+                            generado=generado,
+                            cantidad=request.POST.get(f'cantidad_{labor.labor_codigo}_{codigo}') or None,
+                            unidad=request.POST.get(f'unidad_{labor.labor_codigo}_{codigo}') or '',
+                            periodicidad=request.POST.get(f'periodicidad_{labor.labor_codigo}_{codigo}') or '',
+                            metodo_estimacion=request.POST.get(f'metodo_estimacion_{labor.labor_codigo}_{codigo}') or '',
+                            ler_codigo=request.POST.get(f'ler_codigo_{labor.labor_codigo}_{codigo}') or '',
+                            ler_descripcion=request.POST.get(f'ler_descripcion_{labor.labor_codigo}_{codigo}') or '',
+                        )
+            return redirect(f'?paso=7&campania_id={campania.id}')
+        context.update({'campania': campania, 'residuos_por_labor': residuos_por_labor})
+        return render(request, 'accounts/campania_agricola/paso6_residuos.html', context)
+
+    # Paso 7: Resumen
+    if paso == 7:
+        campania_id = request.GET.get('campania_id')
+        campania = CampaniaAgricola.objects.get(id=campania_id)
+        context.update({'campania': campania})
+        return render(request, 'accounts/campania_agricola/paso7_resumen.html', context)
+
+
+@require_http_methods(["GET", "POST"])
+def perfil_sectorial_view(request, establecimiento_id):
+    establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_id)
+    sectorial = (establecimiento.sectorial or '').lower()
+    schema = get_schema_por_sectorial(sectorial)
+    if not schema:
+        return render(request, "accounts/perfil_sectorial_no_schema.html", {"sectorial": sectorial, "establecimiento": establecimiento})
+
+    try:
+        perfil = PerfilSectorial.objects.get(establecimiento=establecimiento)
+    except PerfilSectorial.DoesNotExist:
+        perfil = None
+
+    if request.method == "POST":
+        # Agrupar datos por sección (según schema)
+        data = {}
+        for section in schema["sections"]:
+            section_key = section.get("key") or section["name"].lower().replace(" ", "_")
+            section_data = {}
+            for field in section["fields"]:
+                fname = field["name"]
+                if field["type"] == "multiselect":
+                    value = request.POST.getlist(fname)
+                elif field["type"] == "checkbox":
+                    value = request.POST.get(fname) == "on"
+                else:
+                    value = request.POST.get(fname)
+                section_data[fname] = value
+            data[section_key] = section_data
+        # Validar sectorial coherente
+        if establecimiento.sectorial and establecimiento.sectorial.lower() != sectorial:
+            return render(request, "accounts/perfil_sectorial_error.html", {"msg": "Sectorial inconsistente", "establecimiento": establecimiento})
+        perfil, _ = PerfilSectorial.objects.update_or_create(
+            establecimiento=establecimiento,
+            defaults={"sectorial": sectorial, "data": data}
+        )
+        return redirect(reverse("usuarios:perfil_sectorial", args=[establecimiento.id]))
+
+    initial = perfil.data if perfil else {}
+    return render(request, "accounts/perfil_sectorial.html", {
+        "establecimiento": establecimiento,
+        "schema": schema,
+        "sectorial": sectorial,
+        "perfil": perfil,
+        "initial": initial,
+        "establecimiento_id": establecimiento.id,
     })

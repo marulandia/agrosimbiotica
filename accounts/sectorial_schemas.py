@@ -648,17 +648,7 @@ CAMPANA_SCHEMAS = {
                 "name": "5️⃣ Residuos cuantificados",
                 "key": "residuos",
                 "fields": [
-                    {"name": "residuo_poda_rastrojo_kg", "label": "Poda y rastrojo (kg/año)", "type": "number"},
-                    {"name": "residuo_descartes_cosecha_kg", "label": "Descartes de cosecha (kg/año)", "type": "number"},
-                    {"name": "residuo_organico_proceso_kg", "label": "Orgánico de proceso (kg/año)", "type": "number", "optional": True},
-                    {"name": "residuo_jardin_poda_kg", "label": "Jardín/poda ornamental (kg/año)", "type": "number", "optional": True},
-                    {"name": "residuo_plasticos_agricolas_kg", "label": "Plásticos agrícolas (kg/año)", "type": "number"},
-                    {"name": "residuo_envases_embalajes_kg", "label": "Envases y embalajes (kg/año)", "type": "number"},
-                    {"name": "residuo_madera_pallets_kg", "label": "Madera/pallets (kg/año)", "type": "number", "optional": True},
-                    {"name": "residuo_metales_chatarra_kg", "label": "Metales/chatarra (kg/año)", "type": "number", "optional": True},
-                    {"name": "residuo_envases_contaminados_kg", "label": "Envases contaminados (kg/año)", "type": "number"},
-                    {"name": "residuo_aceites_usados_litros", "label": "Aceites usados (L/año)", "type": "number"},
-                    {"name": "residuo_baterias_unidades", "label": "Baterías (unidades/año)", "type": "number"},
+                    # ...preguntas de residuos eliminadas, ahora solo se preguntan en las tarjetas...
                     {"name": "residuo_otro_peligroso_texto", "label": "Otro peligroso (descripción)", "type": "textarea", "optional": True},
                     {"name": "residuo_otro_peligroso_cantidad", "label": "Cantidad otro peligroso", "type": "number", "optional": True},
                     {"name": "residuo_otro_peligroso_unidad", "label": "Unidad otro peligroso", "type": "select", "choices": ["kg", "L", "unidades"], "optional": True}
@@ -668,14 +658,7 @@ CAMPANA_SCHEMAS = {
                 "name": "6️⃣ Destino actual por flujo",
                 "key": "destinos",
                 "fields": [
-                    {"name": "destino_poda_rastrojo", "label": "Destino poda/rastrojo", "type": "select", "choices": ["retiro_municipal", "gestor_autorizado", "vertedero", "relleno_sanitario", "quema", "entierro", "compostaje", "reutilizacion_en_predio", "venta", "almacenamiento", "desconocido", "otro"]},
-                    {"name": "destino_descartes_cosecha", "label": "Destino descartes de cosecha", "type": "select", "choices": ["retiro_municipal", "gestor_autorizado", "vertedero", "relleno_sanitario", "quema", "entierro", "compostaje", "reutilizacion_en_predio", "venta", "almacenamiento", "desconocido", "otro"]},
-                    {"name": "destino_organico_proceso", "label": "Destino orgánico de proceso", "type": "select", "choices": ["retiro_municipal", "gestor_autorizado", "vertedero", "relleno_sanitario", "quema", "entierro", "compostaje", "reutilizacion_en_predio", "venta", "almacenamiento", "desconocido", "otro"]},
-                    {"name": "destino_plasticos_agricolas", "label": "Destino plásticos agrícolas", "type": "select", "choices": ["retiro_municipal", "gestor_autorizado", "vertedero", "relleno_sanitario", "quema", "entierro", "compostaje", "reutilizacion_en_predio", "venta", "almacenamiento", "desconocido", "otro"]},
-                    {"name": "destino_envases_embalajes", "label": "Destino envases/embalajes", "type": "select", "choices": ["retiro_municipal", "gestor_autorizado", "vertedero", "relleno_sanitario", "quema", "entierro", "compostaje", "reutilizacion_en_predio", "venta", "almacenamiento", "desconocido", "otro"]},
-                    {"name": "destino_envases_contaminados", "label": "Destino envases contaminados", "type": "select", "choices": ["retiro_municipal", "gestor_autorizado", "vertedero", "relleno_sanitario", "quema", "entierro", "compostaje", "reutilizacion_en_predio", "venta", "almacenamiento", "desconocido", "otro"]},
-                    {"name": "destino_aceites_usados", "label": "Destino aceites usados", "type": "select", "choices": ["retiro_municipal", "gestor_autorizado", "vertedero", "relleno_sanitario", "quema", "entierro", "compostaje", "reutilizacion_en_predio", "venta", "almacenamiento", "desconocido", "otro"]},
-                    {"name": "destino_baterias", "label": "Destino baterías", "type": "select", "choices": ["retiro_municipal", "gestor_autorizado", "vertedero", "relleno_sanitario", "quema", "entierro", "compostaje", "reutilizacion_en_predio", "venta", "almacenamiento", "desconocido", "otro"]}
+                    # ...campos de destino de residuos eliminados, ahora solo se preguntan en las tarjetas...
                 ]
             },
             {
