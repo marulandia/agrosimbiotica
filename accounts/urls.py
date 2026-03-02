@@ -65,6 +65,9 @@ urlpatterns = [
     # --- Campania agricola ---
     path('campania-agricola/wizard/', views.campania_agricola_wizard, name='campania_agricola_wizard'),
 
+    # --- Campaña sectorial dinámica ---
+    path('establecimiento/<int:establecimiento_id>/campana-sectorial/', views.campana_sectorial_view, name='campana_sectorial'),
+
     # --- Caracterizacion productiva (4 pasos) ---
     path('establecimiento/<int:establecimiento_pk>/caracterizacion/', views_caracterizacion.caracterizacion_productiva, name='caracterizacion_productiva'),
     path('establecimiento/<int:establecimiento_pk>/caracterizacion/iniciar/', views_caracterizacion.iniciar_caracterizacion, name='iniciar_caracterizacion'),

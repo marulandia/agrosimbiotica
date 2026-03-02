@@ -433,7 +433,7 @@ SECTORIAL_SCHEMAS = {
                     {"name": "separa_residuos", "label": "¿Separa residuos?", "type": "checkbox"},
                     {"name": "tipos_residuos_reconocidos", "label": "Tipos de residuos reconocidos", "type": "multiselect", "choices": ["estiercol", "purines", "mortalidad_animal", "plasticos_silos", "envases_veterinarios", "aceites_maquinaria", "metales_chatarra", "otros"]},
                     {"name": "destino_general_residuos", "label": "Destino general de residuos", "type": "select", "choices": ["aplicacion_en_suelo", "compostaje", "biodigestor", "retiro_municipal", "gestor_autorizado", "vertedero", "quema", "desconocido", "otro"]},
-                    {"name": "brechas_gestion_residuos", "label": "Brechas en la gestión de residuos", "type": "multiselect", "choices": ["falta_infraestructura", "falta_biodigestor", "alto_costo_transporte", "falta_gestor", "falta_conocimiento", "otro"]}
+                    {"name": "brechas_gestion_residuos", "label": "Brechas en la gestión de residuos", "type": "multiselect", "choices": ["falta_infraestructura", "falta_biodigestor", "alto_costo_transporte", "falta_gestor", "falta_conocimiento", "falta_espacio_acopio", "otro"]}
                 ]
             },
             {
@@ -592,6 +592,128 @@ SECTORIAL_TO_SCHEMA = {
     "acuicultura": "acuicultura",
 }
 
+
+# =============================
+# CAMPANA_SCHEMAS: formularios de campaña anual/ciclo por sectorial base
+# =============================
+CAMPANA_SCHEMAS = {
+    "agricultura": {
+        "title": "Campaña Agrícola Anual",
+        "sections": [
+            {
+                "name": "1️⃣ Identificación de la campaña",
+                "key": "identificacion",
+                "fields": [
+                    {"name": "anio", "label": "Año de campaña", "type": "number"},
+                    {"name": "temporada_nombre", "label": "Nombre de temporada (opcional)", "type": "text", "optional": True},
+                    {"name": "observaciones", "label": "Observaciones", "type": "textarea", "optional": True}
+                ]
+            },
+            {
+                "name": "2️⃣ Producción anual por cultivo",
+                "key": "produccion_cultivos",
+                "type": "table",
+                "fields": [
+                    {"name": "cultivo", "label": "Cultivo", "type": "text"},
+                    {"name": "superficie_ha", "label": "Superficie (ha)", "type": "number"},
+                    {"name": "produccion_kg", "label": "Producción (kg)", "type": "number"},
+                    {"name": "destino_principal", "label": "Destino principal", "type": "select", "choices": ["fresco", "industria", "mixto", "autoconsumo", "otro"]}
+                ]
+            },
+            {
+                "name": "3️⃣ Temporalidad",
+                "key": "temporalidad",
+                "fields": [
+                    {"name": "meses_operacion", "label": "Meses de operación", "type": "multiselect", "choices": [1,2,3,4,5,6,7,8,9,10,11,12]},
+                    {"name": "meses_punta", "label": "Meses de punta", "type": "multiselect", "choices": [1,2,3,4,5,6,7,8,9,10,11,12]},
+                    {"name": "frecuencia_cosecha", "label": "Frecuencia de cosecha", "type": "select", "choices": ["diaria", "semanal", "quincenal", "mensual", "por_evento"]},
+                    {"name": "ventana_max_acopio_organicos_dias", "label": "Ventana máx. acopio orgánicos (días)", "type": "number"},
+                    {"name": "ventana_max_acopio_inorganicos_dias", "label": "Ventana máx. acopio inorgánicos (días)", "type": "number"}
+                ]
+            },
+            {
+                "name": "4️⃣ Insumos/consumos anuales",
+                "key": "insumos",
+                "fields": [
+                    {"name": "diesel_litros_anual", "label": "Diésel (L/año)", "type": "number"},
+                    {"name": "bencina_litros_anual", "label": "Bencina (L/año)", "type": "number"},
+                    {"name": "electricidad_kwh_anual", "label": "Electricidad (kWh/año)", "type": "number", "optional": True},
+                    {"name": "agua_riego_m3_anual", "label": "Agua de riego (m³/año)", "type": "number", "optional": True},
+                    {"name": "fertilizantes_kg_anual", "label": "Fertilizantes (kg/año)", "type": "number"},
+                    {"name": "fitosanitarios_litros_anual", "label": "Fitosanitarios (L/año)", "type": "number"},
+                    {"name": "cal_enmiendas_kg_anual", "label": "Cal/enmiendas (kg/año)", "type": "number", "optional": True}
+                ]
+            },
+            {
+                "name": "5️⃣ Residuos cuantificados",
+                "key": "residuos",
+                "fields": [
+                    {"name": "residuo_poda_rastrojo_kg", "label": "Poda y rastrojo (kg/año)", "type": "number"},
+                    {"name": "residuo_descartes_cosecha_kg", "label": "Descartes de cosecha (kg/año)", "type": "number"},
+                    {"name": "residuo_organico_proceso_kg", "label": "Orgánico de proceso (kg/año)", "type": "number", "optional": True},
+                    {"name": "residuo_jardin_poda_kg", "label": "Jardín/poda ornamental (kg/año)", "type": "number", "optional": True},
+                    {"name": "residuo_plasticos_agricolas_kg", "label": "Plásticos agrícolas (kg/año)", "type": "number"},
+                    {"name": "residuo_envases_embalajes_kg", "label": "Envases y embalajes (kg/año)", "type": "number"},
+                    {"name": "residuo_madera_pallets_kg", "label": "Madera/pallets (kg/año)", "type": "number", "optional": True},
+                    {"name": "residuo_metales_chatarra_kg", "label": "Metales/chatarra (kg/año)", "type": "number", "optional": True},
+                    {"name": "residuo_envases_contaminados_kg", "label": "Envases contaminados (kg/año)", "type": "number"},
+                    {"name": "residuo_aceites_usados_litros", "label": "Aceites usados (L/año)", "type": "number"},
+                    {"name": "residuo_baterias_unidades", "label": "Baterías (unidades/año)", "type": "number"},
+                    {"name": "residuo_otro_peligroso_texto", "label": "Otro peligroso (descripción)", "type": "textarea", "optional": True},
+                    {"name": "residuo_otro_peligroso_cantidad", "label": "Cantidad otro peligroso", "type": "number", "optional": True},
+                    {"name": "residuo_otro_peligroso_unidad", "label": "Unidad otro peligroso", "type": "select", "choices": ["kg", "L", "unidades"], "optional": True}
+                ]
+            },
+            {
+                "name": "6️⃣ Destino actual por flujo",
+                "key": "destinos",
+                "fields": [
+                    {"name": "destino_poda_rastrojo", "label": "Destino poda/rastrojo", "type": "select", "choices": ["retiro_municipal", "gestor_autorizado", "vertedero", "relleno_sanitario", "quema", "entierro", "compostaje", "reutilizacion_en_predio", "venta", "almacenamiento", "desconocido", "otro"]},
+                    {"name": "destino_descartes_cosecha", "label": "Destino descartes de cosecha", "type": "select", "choices": ["retiro_municipal", "gestor_autorizado", "vertedero", "relleno_sanitario", "quema", "entierro", "compostaje", "reutilizacion_en_predio", "venta", "almacenamiento", "desconocido", "otro"]},
+                    {"name": "destino_organico_proceso", "label": "Destino orgánico de proceso", "type": "select", "choices": ["retiro_municipal", "gestor_autorizado", "vertedero", "relleno_sanitario", "quema", "entierro", "compostaje", "reutilizacion_en_predio", "venta", "almacenamiento", "desconocido", "otro"]},
+                    {"name": "destino_plasticos_agricolas", "label": "Destino plásticos agrícolas", "type": "select", "choices": ["retiro_municipal", "gestor_autorizado", "vertedero", "relleno_sanitario", "quema", "entierro", "compostaje", "reutilizacion_en_predio", "venta", "almacenamiento", "desconocido", "otro"]},
+                    {"name": "destino_envases_embalajes", "label": "Destino envases/embalajes", "type": "select", "choices": ["retiro_municipal", "gestor_autorizado", "vertedero", "relleno_sanitario", "quema", "entierro", "compostaje", "reutilizacion_en_predio", "venta", "almacenamiento", "desconocido", "otro"]},
+                    {"name": "destino_envases_contaminados", "label": "Destino envases contaminados", "type": "select", "choices": ["retiro_municipal", "gestor_autorizado", "vertedero", "relleno_sanitario", "quema", "entierro", "compostaje", "reutilizacion_en_predio", "venta", "almacenamiento", "desconocido", "otro"]},
+                    {"name": "destino_aceites_usados", "label": "Destino aceites usados", "type": "select", "choices": ["retiro_municipal", "gestor_autorizado", "vertedero", "relleno_sanitario", "quema", "entierro", "compostaje", "reutilizacion_en_predio", "venta", "almacenamiento", "desconocido", "otro"]},
+                    {"name": "destino_baterias", "label": "Destino baterías", "type": "select", "choices": ["retiro_municipal", "gestor_autorizado", "vertedero", "relleno_sanitario", "quema", "entierro", "compostaje", "reutilizacion_en_predio", "venta", "almacenamiento", "desconocido", "otro"]}
+                ]
+            },
+            {
+                "name": "7️⃣ Logística y acondicionamiento",
+                "key": "logistica",
+                "fields": [
+                    {"name": "tiene_area_acopio", "label": "¿Tiene área de acopio?", "type": "checkbox"},
+                    {"name": "tipo_area_acopio", "label": "Tipo de área de acopio", "type": "select", "choices": ["techada", "intemperie", "contenedor", "otro"]},
+                    {"name": "segregacion_en_origen", "label": "¿Segregación en origen?", "type": "checkbox"},
+                    {"name": "envasado_disponible", "label": "Envasado disponible", "type": "multiselect", "choices": ["sacos", "bins", "maxisacos", "contenedor", "otro"]},
+                    {"name": "carga_disponible", "label": "Carga disponible", "type": "select", "choices": ["manual", "maquinaria", "mixto"]},
+                    {"name": "observaciones_logistica", "label": "Observaciones de logística", "type": "textarea", "optional": True}
+                ]
+            },
+            {
+                "name": "8️⃣ Oferta valorizable",
+                "key": "oferta",
+                "fields": [
+                    {"name": "interesado_publicar_oferta", "label": "¿Interesado en publicar oferta?", "type": "checkbox"},
+                    {"name": "flujos_ofertables", "label": "Flujos ofertables", "type": "multiselect", "choices": ["poda_rastrojo", "descartes_cosecha", "organico_proceso", "plasticos_agricolas", "envases_embalajes", "madera_pallets", "metales_chatarra", "otro"]},
+                    {"name": "volumen_ofertable_total_kg", "label": "Volumen ofertable total (kg)", "type": "number"},
+                    {"name": "meses_disponibilidad_oferta", "label": "Meses de disponibilidad de oferta", "type": "multiselect", "choices": [1,2,3,4,5,6,7,8,9,10,11,12]},
+                    {"name": "condiciones_oferta", "label": "Condiciones de la oferta", "type": "textarea", "optional": True}
+                ]
+            },
+            {
+                "name": "9️⃣ Costos (anual)",
+                "key": "costos",
+                "fields": [
+                    {"name": "costo_gestion_residuos_clp_anual", "label": "Costo gestión residuos (CLP/año)", "type": "number"},
+                    {"name": "costo_transporte_residuos_clp_anual", "label": "Costo transporte residuos (CLP/año)", "type": "number"},
+                    {"name": "multas_sanciones_clp_anual", "label": "Multas/sanciones (CLP/año)", "type": "number", "optional": True}
+                ]
+            }
+        ]
+    },
+    # Otros schemas sectoriales se agregarán aquí...
+}
 
 def get_schema_por_sectorial(sectorial):
     schema_key = SECTORIAL_TO_SCHEMA.get(sectorial, sectorial)

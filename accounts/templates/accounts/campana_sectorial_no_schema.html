@@ -1,0 +1,10 @@
+{% extends 'home/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="alert alert-danger">
+        <h4 class="alert-heading">No hay formulario de campaña disponible</h4>
+        <p>No existe un esquema de campaña sectorial para el sector <strong>{{ sectorial }}</strong> de este establecimiento.</p>
+        <a href="{{ return_url|default:'/' }}" class="btn btn-primary mt-3">Volver</a>
+    </div>
+</div>
+{% endblock %}

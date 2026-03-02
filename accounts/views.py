@@ -793,3 +793,154 @@ def perfil_sectorial_view(request, establecimiento_id):
         "initial": initial,
         "establecimiento_id": establecimiento.id,
     })
+
+
+@login_required
+def campana_sectorial_view(request, establecimiento_id, campana_id=None):
+    from .sectorial_schemas import CAMPANA_SCHEMAS
+    establecimiento = get_object_or_404(Establecimiento, pk=establecimiento_id)
+    sectorial_real = establecimiento.sectorial
+    # Aliasing: usa la misma lógica que perfil sectorial
+    alias = {
+        # Agrícola
+        "cultivo_plantas_no_perennes": "agricultura",
+        "cultivo_plantas_perennes": "agricultura",
+        "propagacion_plantas": "agricultura",
+        "cultivo_productos_agricolas_con_ganaderia": "agricultura",
+        "apoyo_agricultura_ganaderia_poscosecha": "agricultura",
+        # Forestal
+        "silvicultura_otras_actividades_forestales": "silvicultura",
+        "extraccion_madera": "silvicultura",
+        "recoleccion_productos_forestales_no_madera": "silvicultura",
+        "servicios_apoyo_silvicultura": "silvicultura",
+        # Otros sectores pueden agregarse aquí
+    }
+    schema_base = alias.get(sectorial_real, sectorial_real)
+    schema = CAMPANA_SCHEMAS.get(schema_base)
+    if not schema:
+        return render(request, "accounts/campana_sectorial_no_schema.html", {"sectorial": sectorial_real, "establecimiento": establecimiento})
+
+    # Cargar especies/cultivos agrícolas si corresponde
+    especies_cultivos = None
+    if schema_base == "agricultura":
+        especies_path = os.path.join(settings.BASE_DIR, "accounts", "static", "data", "especies_cultivos_agricolas.json")
+        with open(especies_path, encoding="utf-8") as f:
+            especies_cultivos = json.load(f)
+
+    # Cargar labores por actividad para temporalidad
+    labores_actividad = None
+    labores_path = os.path.join(settings.BASE_DIR, "accounts", "static", "data", "labores_por_actividad.json")
+    if os.path.exists(labores_path):
+        with open(labores_path, encoding="utf-8") as f:
+            labores_actividad = json.load(f)
+
+    # Cargar matriz de residuos (todos los sectores)
+    matriz_residuos = None
+    matriz_residuos_path = os.path.join(settings.BASE_DIR, "accounts", "static", "data", "matriz_residuos.json")
+    if os.path.exists(matriz_residuos_path):
+        with open(matriz_residuos_path, encoding="utf-8") as f:
+            matriz_residuos = json.load(f)
+
+    initial = {}
+    if request.method == "POST":
+        data = {}
+        for section in schema["sections"]:
+            section_key = section.get("key") or section["name"].lower().replace(" ", "_")
+            section_data = {}
+
+            # --- Sección Cultivos ---
+            if section_key == "produccion_cultivos" and especies_cultivos:
+                cultivos_seleccionados = []
+                for categoria in especies_cultivos.get("categorias", []):
+                    for cultivo in categoria.get("especies", []):
+                        cid = cultivo["id"]
+                        checked = request.POST.get(f"cultivo_{cid}_checked")
+                        if checked:
+                            cantidad = request.POST.get(f"cultivo_{cid}_cantidad")
+                            unidad = request.POST.get(f"cultivo_{cid}_unidad")
+                            cultivos_seleccionados.append({
+                                "id": cid,
+                                "nombre": cultivo["nombre"],
+                                "cantidad": cantidad,
+                                "unidad": unidad,
+                            })
+                section_data["cultivos"] = cultivos_seleccionados
+
+            # --- Sección Temporalidad (campos schema + labores x mes) ---
+            elif section_key == "temporalidad":
+                # Campos propios del schema
+                for field in section["fields"]:
+                    fname = field["name"]
+                    if field["type"] == "multiselect":
+                        section_data[fname] = request.POST.getlist(fname)
+                    elif field["type"] == "checkbox":
+                        v = request.POST.get(fname)
+                        section_data[fname] = True if v == "True" else False if v == "False" else None
+                    else:
+                        section_data[fname] = request.POST.get(fname)
+                # Labores productivas por mes
+                if labores_actividad:
+                    temporalidad_labores = {}
+                    for categoria_key, categoria in labores_actividad.items():
+                        for labor in categoria["labores"]:
+                            labor_id = f"{categoria_key}__{labor['codigo']}"
+                            meses = []
+                            for mes in ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]:
+                                field_name = f"labor_{categoria_key}_{labor['codigo']}_{mes}"
+                                if request.POST.get(field_name):
+                                    meses.append(mes)
+                            if meses:
+                                temporalidad_labores[labor_id] = meses
+                    section_data["temporalidad_labores"] = temporalidad_labores
+
+            # --- Sección Residuos (campos schema + tarjetas matriz) ---
+            elif section_key == "residuos":
+                # Campos propios del schema
+                for field in section["fields"]:
+                    fname = field["name"]
+                    if field["type"] == "multiselect":
+                        section_data[fname] = request.POST.getlist(fname)
+                    elif field["type"] == "checkbox":
+                        v = request.POST.get(fname)
+                        section_data[fname] = True if v == "True" else False if v == "False" else None
+                    else:
+                        section_data[fname] = request.POST.get(fname)
+                # Tarjetas de residuos por sector/labor
+                if matriz_residuos:
+                    residuos_seleccion = {}
+                    for sector_key, actividades in matriz_residuos.items():
+                        for labor_key, residuos in actividades.items():
+                            for residuo in residuos:
+                                field_name = f"residuo_{sector_key}_{labor_key}_{residuo['codigo']}"
+                                valor = request.POST.get(field_name)
+                                if valor:
+                                    residuos_seleccion.setdefault(sector_key, {}).setdefault(labor_key, {})[residuo["codigo"]] = valor
+                    section_data["matriz_residuos"] = residuos_seleccion
+
+            # --- Secciones genéricas ---
+            else:
+                for field in section["fields"]:
+                    fname = field["name"]
+                    if field["type"] == "multiselect":
+                        value = request.POST.getlist(fname)
+                    elif field["type"] == "checkbox":
+                        v = request.POST.get(fname)
+                        value = True if v == "True" else False if v == "False" else None
+                    else:
+                        value = request.POST.get(fname)
+                    section_data[fname] = value
+
+            data[section_key] = section_data
+        # Aquí guardarías la campaña (crear/actualizar)
+        # Redirige al perfil del establecimiento
+        return redirect(reverse("usuarios:detalle_establecimiento", args=[establecimiento.id]))
+
+    return render(request, "accounts/campana_sectorial.html", {
+        "establecimiento": establecimiento,
+        "schema": schema,
+        "initial": initial,
+        "return_url": reverse("usuarios:detalle_establecimiento", args=[establecimiento.id]),
+        "especies_cultivos": especies_cultivos,
+        "labores_actividad": labores_actividad,
+        "matriz_residuos": matriz_residuos,
+    })

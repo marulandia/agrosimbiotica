@@ -54,6 +54,9 @@
                         <a href="{% url 'usuarios:perfil_sectorial' establecimiento.id %}" class="btn btn-primary">
                             {% if establecimiento.perfil_sectorial %}Editar{% else %}Completar{% endif %} Perfil Sectorial
                         </a>
+                        <a href="{% url 'usuarios:campana_sectorial' establecimiento.id %}" class="btn btn-success">
+                            Inscribir campaña anual
+                        </a>
                     </div>
                 </div>
             </div>
