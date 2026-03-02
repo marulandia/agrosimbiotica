@@ -760,14 +760,21 @@ def perfil_sectorial_view(request, establecimiento_id):
         perfil = None
 
     if request.method == "POST":
-        data = request.POST.dict()
-        data.pop("csrfmiddlewaretoken", None)
-        # Manejo multiselect: convierte listas de string a listas reales
+        # Agrupar datos por sección (según schema)
+        data = {}
         for section in schema["sections"]:
+            section_key = section.get("key") or section["name"].lower().replace(" ", "_")
+            section_data = {}
             for field in section["fields"]:
+                fname = field["name"]
                 if field["type"] == "multiselect":
-                    value = request.POST.getlist(field["name"])
-                    data[field["name"]] = value
+                    value = request.POST.getlist(fname)
+                elif field["type"] == "checkbox":
+                    value = request.POST.get(fname) == "on"
+                else:
+                    value = request.POST.get(fname)
+                section_data[fname] = value
+            data[section_key] = section_data
         # Validar sectorial coherente
         if establecimiento.sectorial and establecimiento.sectorial.lower() != sectorial:
             return render(request, "accounts/perfil_sectorial_error.html", {"msg": "Sectorial inconsistente", "establecimiento": establecimiento})
@@ -783,5 +790,6 @@ def perfil_sectorial_view(request, establecimiento_id):
         "schema": schema,
         "sectorial": sectorial,
         "perfil": perfil,
-        "initial": initial
+        "initial": initial,
+        "establecimiento_id": establecimiento.id,
     })

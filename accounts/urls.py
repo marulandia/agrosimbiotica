@@ -44,6 +44,18 @@ urlpatterns = [
         name="perfil_sectorial",
     ),
 
+    # --- Perfil Agrícola ---
+    path(
+        "establecimiento/<int:establecimiento_id>/perfil-agricola/crear/",
+        views.PerfilAgricolaCreateView.as_view(),
+        name="perfil_agricola_create",
+    ),
+    path(
+        "establecimiento/<int:establecimiento_id>/perfil-agricola/",
+        views.PerfilAgricolaDetailView.as_view(),
+        name="perfil_agricola_detail",
+    ),
+
     # --- Produccion anual ---
     path('establecimiento/<int:establecimiento_id>/produccion/', views.produccion_anual_list, name='produccion_anual_list'),
     path('establecimiento/<int:establecimiento_id>/produccion/nuevo/', views.produccion_anual_create, name='produccion_anual_create'),
