@@ -1,14 +1,35 @@
-# Agrosimbiótica - Sistema de Diagnóstico Biométrico de Sustentabilidad Agrobiodiversa (ASB)
+# Agrosimbiótica — Sistema de Diagnóstico de Sustentabilidad Agrobiodiversa (ASB)
 
 > **Idioma / Language**: [Español](#) | [English](README_EN.md)
 
-Una plataforma integral Django diseñada para empresas agrícolas en Chile que facilita la gestión sostenible, caracterización de procesos productivos, diagnóstico de residuos y participación en la economía circular.
+---
+
+## ¿De qué se trata este proyecto?
+
+**Agrosimbiótica** nació de una pregunta concreta: ¿cómo ayudar al sector agrícola chileno a entender, medir y mejorar su relación con los recursos que genera y descarta?
+
+El sector agroalimentario en Chile produce enormes volúmenes de residuos orgánicos e inorgánicos —cáscaras, fibras, aguas de proceso, biomasa, envases, plásticos agrícolas— que en su mayor parte terminan en vertederos o simplemente se queman. Al mismo tiempo, otras empresas del mismo sector necesitan exactamente esos materiales como insumos. Existe un desajuste entre quienes tienen excedentes y quienes tienen necesidades. Agrosimbiótica existe para cerrar esa brecha.
+
+La plataforma actúa como un **sistema nervioso de la economía circular agrícola**: conecta empresas, visibiliza flujos de materiales, evalúa madurez en sustentabilidad y facilita que los residuos de unos se conviertan en recursos de otros.
+
+---
+
+## Intención del proyecto
+
+La intención central es **acelerar la transición del sector agrícola chileno hacia prácticas de economía circular**, partiendo del diagnóstico honesto de cada empresa.
+
+No se trata de un sistema de cumplimiento normativo ni de certificación. Es una herramienta de **autoconocimiento productivo**: las empresas mapean lo que producen, identifican los residuos que generan en cada etapa de su cadena, se autoevalúan en dimensiones de sustentabilidad (gestión de residuos, cadena de valor, gobernanza, innovación, etc.) y reciben recomendaciones concretas para mejorar.
+
+En paralelo, la plataforma construye inteligencia colectiva: al agregar datos de múltiples empresas, permite benchmarks sectoriales, visualización geográfica de infraestructura disponible y un marketplace donde los flujos de materiales se pueden articular de forma directa entre actores del sector.
+
+El nombre **Agrosimbiótica** es deliberado: la simbiosis —la relación mutuamente beneficiosa entre organismos— es exactamente el modelo que se quiere replicar en el ecosistema productivo agrícola. Lo que es residuo para uno, es alimento para otro.
 
 ---
 
 ## Tabla de Contenidos
 
-- [Descripción General](#descripción-general)
+- [¿De qué se trata este proyecto?](#de-qué-se-trata-este-proyecto)
+- [Intención del proyecto](#intención-del-proyecto)
 - [Características Principales](#características-principales)
 - [Arquitectura y Módulos](#arquitectura-y-módulos)
 - [Tecnologías Utilizadas](#tecnologías-utilizadas)
@@ -23,17 +44,17 @@ Una plataforma integral Django diseñada para empresas agrícolas en Chile que f
 
 ## Descripción General
 
-**Agrosimbiótica** es un sistema web integral que permite a las empresas del sector agrícola chileno:
+**Agrosimbiótica** es un sistema web construido en Django que permite a empresas del sector agrícola y agroalimentario chileno:
 
-- Registrar perfiles empresariales y múltiples establecimientos
-- Realizar diagnósticos de producción y gestión de residuos
-- Caracterizar actividades económicas y procesos productivos
-- Gestionar el ciclo de vida de residuos generados
-- Participar en un marketplace de intercambio de residuos (economía circular)
-- Visualizar geográficamente infraestructura agrícola, gobernanza y proyectos de inversión
-- Generar benchmarks de desempeño y recomendaciones personalizadas basadas en dimensiones de sustentabilidad
+- Registrar perfiles empresariales y múltiples establecimientos con sus características productivas
+- Caracterizar sus actividades económicas, especies producidas y calendarios de producción
+- Diagnosticar y cuantificar los residuos generados en cada espacio operativo
+- Autoevaluarse en dimensiones de sustentabilidad y obtener un nivel de madurez
+- Comparar su desempeño con otras empresas del sector (benchmark)
+- Publicar y explorar ofertas y demandas de residuos en un marketplace de economía circular
+- Visualizar geográficamente la infraestructura de gestión de residuos, organizaciones gremiales, proyectos de inversión y elementos de gobernanza territorial
 
-La aplicación apoya al sector agrícola chileno en la implementación de prácticas de economía circular y gestión sostenible de recursos.
+La aplicación está completamente localizada para Chile: clasificaciones económicas ISIC, regiones, comunas, sector agroalimentario chileno y zona horaria America/Santiago.
 
 ---
 
