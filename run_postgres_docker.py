@@ -1,9 +1,10 @@
 import subprocess
 import sys
+import os
 
 CONTAINER_NAME = "postgres-agrosimbiotica"
-POSTGRES_USER = "agro"
-POSTGRES_PASSWORD = "REMOVIDO"
+POSTGRES_USER = os.environ.get("POSTGRES_USER", "agro")
+POSTGRES_PASSWORD = os.environ["POSTGRES_PASSWORD"]
 POSTGRES_DB = "agrodb"
 POSTGRES_IMAGE = "postgres:15"
 PORT = "5432"

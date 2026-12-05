@@ -25,11 +25,6 @@
     }
   ],
   "env": {
-    "PYTHONUNBUFFERED": "1",
-    "POSTGRES_DB": "agrodb",
-    "POSTGRES_USER": "agro",
-    "POSTGRES_PASSWORD": "REMOVIDO",
-    "POSTGRES_HOST": "db",
-    "POSTGRES_PORT": "5432"
+    "PYTHONUNBUFFERED": "1"
   }
 }

@@ -25,10 +25,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'REMOVIDO')
+SECRET_KEY = os.environ['DJANGO_SECRET_KEY']  # definir en .env (ver .env.example)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
 
 ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '.vercel.app,localhost,127.0.0.1').split(',')
 
@@ -95,35 +95,11 @@ else:
             'ENGINE': 'django.db.backends.postgresql',
             'NAME': os.environ.get('POSTGRES_DB', 'agrodb'),
             'USER': os.environ.get('POSTGRES_USER', 'agro'),
-            'PASSWORD': os.environ.get('POSTGRES_PASSWORD', 'REMOVIDO'),
+            'PASSWORD': os.environ['POSTGRES_PASSWORD'],
             'HOST': os.environ.get('POSTGRES_HOST', 'db'),  # 'db' para Docker, 'localhost' para local
             'PORT': os.environ.get('POSTGRES_PORT', '5432'),
         }
     }
-
-
-""" DATABASES = {}
-DATABASE_URL = os.environ.get('DATABASE_URL')
-if DATABASE_URL:
-    DATABASES['default'] = dj_database_url.parse(DATABASE_URL, conn_max_age=600)
-else:
-    DATABASES = {
-        'default': {
-            # 'ENGINE': 'django.db.backends.mysql',
-            # Cambia esto a otro motor de base de datos, por ejemplo:
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': 'asb_db',
-            'USER': 'root',
-            'PASSWORD': '1234',
-            'HOST': '127.0.0.1',
-            'PORT': '3306',
-            # 'OPTIONS': {
-            #     'charset': 'utf8mb4',
-            #     'init_command': "SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci'"
-            # }
-        }
-    }
- """
 
 
 # Password validation

@@ -14,7 +14,7 @@ services:
     environment:
       POSTGRES_DB: agrodb
       POSTGRES_USER: agro
-      POSTGRES_PASSWORD: REMOVIDO
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
       - "5432:5432"
     volumes:
@@ -55,7 +55,7 @@ COPY . /code/
 SECRET_KEY=tu-secret-key-aqui
 DEBUG=True
 ALLOWED_HOSTS=localhost,127.0.0.1
-DATABASE_URL=postgres://agro:REMOVIDO@db:5432/agrodb
+DATABASE_URL=postgres://agro:${POSTGRES_PASSWORD}@db:5432/agrodb
 ```
 
 ## 4. Levanta los servicios:

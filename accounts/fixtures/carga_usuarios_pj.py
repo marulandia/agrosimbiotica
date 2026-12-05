@@ -1,7 +1,8 @@
 from django.contrib.auth.models import User
 from accounts.models import EmpresaProfile
 
-DEFAULT_PASSWORD = "REMOVIDO"
+import os
+DEFAULT_PASSWORD = os.environ["SEED_DEFAULT_PASSWORD"]  # solo datos demo, definir en .env
 
 def run():
     usuarios = [
